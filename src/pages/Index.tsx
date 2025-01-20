@@ -1,11 +1,45 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { useState } from "react";
+import { colors } from "@/data/colors";
+import ColorCard from "@/components/ColorCard";
+import SearchInput from "@/components/SearchInput";
 
 const Index = () => {
+  const [searchTerm, setSearchTerm] = useState("");
+
+  const filteredColors = colors.filter(
+    (color) =>
+      color.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      color.hex.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">Welcome to Your Blank App</h1>
-        <p className="text-xl text-gray-600">Start building your amazing project here!</p>
+    <div className="min-h-screen bg-gray-50">
+      <div className="container py-8 px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-12">
+          <h1 className="text-4xl font-bold text-gray-900 mb-4">
+            Web UI Framework Color Bank
+          </h1>
+          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            Browse and copy beautiful colors for your next web project. Click any color
+            to copy its HEX code to your clipboard.
+          </p>
+        </div>
+
+        <div className="mb-8 flex justify-center">
+          <SearchInput value={searchTerm} onChange={setSearchTerm} />
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          {filteredColors.map((color) => (
+            <ColorCard key={color.hex} color={color} />
+          ))}
+        </div>
+
+        {filteredColors.length === 0 && (
+          <div className="text-center text-gray-500 mt-8">
+            No colors found matching your search.
+          </div>
+        )}
       </div>
     </div>
   );

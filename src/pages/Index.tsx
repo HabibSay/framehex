@@ -2,14 +2,17 @@ import { useState } from "react";
 import { colors } from "@/data/colors";
 import ColorCard from "@/components/ColorCard";
 import SearchInput from "@/components/SearchInput";
+import FrameworkSelect from "@/components/FrameworkSelect";
 
 const Index = () => {
   const [searchTerm, setSearchTerm] = useState("");
+  const [selectedFramework, setSelectedFramework] = useState("all");
 
   const filteredColors = colors.filter(
     (color) =>
-      color.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      color.hex.toLowerCase().includes(searchTerm.toLowerCase())
+      (selectedFramework === "all" || color.framework === selectedFramework) &&
+      (color.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        color.hex.toLowerCase().includes(searchTerm.toLowerCase()))
   );
 
   return (
@@ -25,7 +28,11 @@ const Index = () => {
           </p>
         </div>
 
-        <div className="mb-8 flex justify-center">
+        <div className="mb-8 flex flex-col sm:flex-row justify-center items-center gap-4">
+          <FrameworkSelect
+            value={selectedFramework}
+            onChange={setSelectedFramework}
+          />
           <SearchInput value={searchTerm} onChange={setSearchTerm} />
         </div>
 

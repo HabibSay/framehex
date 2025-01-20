@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { colors } from "@/data/colors";
+import { colors, frameworks } from "@/data/colors";
 import ColorCard from "@/components/ColorCard";
 import SearchInput from "@/components/SearchInput";
 import FrameworkSelect from "@/components/FrameworkSelect";
@@ -15,6 +15,8 @@ const Index = () => {
         color.hex.toLowerCase().includes(searchTerm.toLowerCase()))
   );
 
+  const selectedFrameworkData = frameworks.find(f => f.id === selectedFramework);
+
   return (
     <div className="min-h-screen bg-gray-50">
       <div className="container py-8 px-4 sm:px-6 lg:px-8">
@@ -26,6 +28,16 @@ const Index = () => {
             Browse and copy beautiful colors for your next web project. Click any color
             to copy its HEX code to your clipboard.
           </p>
+          {selectedFrameworkData?.sourceUrl && (
+            <a
+              href={selectedFrameworkData.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block mt-4 text-blue-600 hover:text-blue-800 underline"
+            >
+              View {selectedFrameworkData.name} Color Documentation
+            </a>
+          )}
         </div>
 
         <div className="mb-8 flex flex-col sm:flex-row justify-center items-center gap-4">

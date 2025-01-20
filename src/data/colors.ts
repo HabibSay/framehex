@@ -5,6 +5,12 @@ export interface ColorData {
   framework: string;
 }
 
+export interface Framework {
+  id: string;
+  name: string;
+  sourceUrl: string;
+}
+
 export const colors: ColorData[] = [
   // Shadcn UI Colors
   { name: "Slate", hex: "#64748b", category: "neutral", framework: "shadcn" },
@@ -89,19 +95,19 @@ export const colors: ColorData[] = [
   { name: "Status Error", hex: "#FF4040", category: "feedback", framework: "grommet" }
 ];
 
-export const frameworks = [
-  { id: "all", name: "All Frameworks" },
-  { id: "shadcn", name: "shadcn/ui" },
-  { id: "material", name: "Material UI" },
-  { id: "chakra", name: "Chakra UI" },
-  { id: "tailwind", name: "Tailwind CSS" },
-  { id: "radix", name: "Radix UI" },
-  { id: "evergreen", name: "Evergreen" },
-  { id: "hero", name: "Hero UI" },
-  { id: "fluent", name: "Fluent UI" },
-  { id: "prime", name: "PrimeReact" },
-  { id: "open", name: "Open Color" },
-  { id: "spectrum", name: "React Spectrum" },
-  { id: "tocas", name: "Tocas UI" },
-  { id: "grommet", name: "Grommet" }
+export const frameworks: Framework[] = [
+  { id: "all", name: "All Frameworks", sourceUrl: "" },
+  { id: "shadcn", name: "shadcn/ui", sourceUrl: "https://ui.shadcn.com/colors" },
+  { id: "material", name: "Material UI", sourceUrl: "https://mui.com/material-ui/customization/color/" },
+  { id: "chakra", name: "Chakra UI", sourceUrl: "https://www.chakra-ui.com/docs/theming/colors" },
+  { id: "tailwind", name: "Tailwind CSS", sourceUrl: "https://tailwindcss.com/docs/customizing-colors" },
+  { id: "radix", name: "Radix UI", sourceUrl: "https://www.radix-ui.com/colors" },
+  { id: "evergreen", name: "Evergreen", sourceUrl: "https://evergreen.segment.com/foundations/colors" },
+  { id: "hero", name: "Hero UI", sourceUrl: "https://www.heroui.com/docs/customization/colors" },
+  { id: "fluent", name: "Fluent UI", sourceUrl: "https://react.fluentui.dev/?path=/docs/theme-colors--docs" },
+  { id: "prime", name: "PrimeReact", sourceUrl: "https://primereact.org/colors/" },
+  { id: "open", name: "Open Color", sourceUrl: "https://yeun.github.io/open-color/" },
+  { id: "spectrum", name: "React Spectrum", sourceUrl: "https://react-spectrum.adobe.com/react-spectrum/styling.html#color-values" },
+  { id: "tocas", name: "Tocas UI", sourceUrl: "https://tocas-ui.com/5.0/en-us/colors.html" },
+  { id: "grommet", name: "Grommet", sourceUrl: "https://v2.grommet.io/color" }
 ];

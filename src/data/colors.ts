@@ -1,3 +1,6 @@
+import { shadcnColors } from "./frameworks/shadcn";
+import { materialColors } from "./frameworks/material";
+
 export interface ColorData {
   name: string;
   hex: string;
@@ -12,78 +15,10 @@ export interface Framework {
 }
 
 export const colors: ColorData[] = [
-  // Shadcn UI Colors - Complete set with all shades
-  { name: "Slate 50", hex: "#f8fafc", category: "neutral", framework: "shadcn" },
-  { name: "Slate 100", hex: "#f1f5f9", category: "neutral", framework: "shadcn" },
-  { name: "Slate 200", hex: "#e2e8f0", category: "neutral", framework: "shadcn" },
-  { name: "Slate 300", hex: "#cbd5e1", category: "neutral", framework: "shadcn" },
-  { name: "Slate 400", hex: "#94a3b8", category: "neutral", framework: "shadcn" },
-  { name: "Slate 500", hex: "#64748b", category: "neutral", framework: "shadcn" },
-  { name: "Slate 600", hex: "#475569", category: "neutral", framework: "shadcn" },
-  { name: "Slate 700", hex: "#334155", category: "neutral", framework: "shadcn" },
-  { name: "Slate 800", hex: "#1e293b", category: "neutral", framework: "shadcn" },
-  { name: "Slate 900", hex: "#0f172a", category: "neutral", framework: "shadcn" },
-  { name: "Slate 950", hex: "#020617", category: "neutral", framework: "shadcn" },
-
-  { name: "Stone 50", hex: "#fafaf9", category: "neutral", framework: "shadcn" },
-  { name: "Stone 100", hex: "#f5f5f4", category: "neutral", framework: "shadcn" },
-  { name: "Stone 200", hex: "#e7e5e4", category: "neutral", framework: "shadcn" },
-  { name: "Stone 300", hex: "#d6d3d1", category: "neutral", framework: "shadcn" },
-  { name: "Stone 400", hex: "#a8a29e", category: "neutral", framework: "shadcn" },
-  { name: "Stone 500", hex: "#78716c", category: "neutral", framework: "shadcn" },
-  { name: "Stone 600", hex: "#57534e", category: "neutral", framework: "shadcn" },
-  { name: "Stone 700", hex: "#44403c", category: "neutral", framework: "shadcn" },
-  { name: "Stone 800", hex: "#292524", category: "neutral", framework: "shadcn" },
-  { name: "Stone 900", hex: "#1c1917", category: "neutral", framework: "shadcn" },
-  { name: "Stone 950", hex: "#0c0a09", category: "neutral", framework: "shadcn" },
-
-  { name: "Red 50", hex: "#fef2f2", category: "primary", framework: "shadcn" },
-  { name: "Red 100", hex: "#fee2e2", category: "primary", framework: "shadcn" },
-  { name: "Red 200", hex: "#fecaca", category: "primary", framework: "shadcn" },
-  { name: "Red 300", hex: "#fca5a5", category: "primary", framework: "shadcn" },
-  { name: "Red 400", hex: "#f87171", category: "primary", framework: "shadcn" },
-  { name: "Red 500", hex: "#ef4444", category: "primary", framework: "shadcn" },
-  { name: "Red 600", hex: "#dc2626", category: "primary", framework: "shadcn" },
-  { name: "Red 700", hex: "#b91c1c", category: "primary", framework: "shadcn" },
-  { name: "Red 800", hex: "#991b1b", category: "primary", framework: "shadcn" },
-  { name: "Red 900", hex: "#7f1d1d", category: "primary", framework: "shadcn" },
-  { name: "Red 950", hex: "#450a0a", category: "primary", framework: "shadcn" },
-
-  { name: "Rose 50", hex: "#fff1f2", category: "primary", framework: "shadcn" },
-  { name: "Rose 100", hex: "#ffe4e6", category: "primary", framework: "shadcn" },
-  { name: "Rose 200", hex: "#fecdd3", category: "primary", framework: "shadcn" },
-  { name: "Rose 300", hex: "#fda4af", category: "primary", framework: "shadcn" },
-  { name: "Rose 400", hex: "#fb7185", category: "primary", framework: "shadcn" },
-  { name: "Rose 500", hex: "#f43f5e", category: "primary", framework: "shadcn" },
-  { name: "Rose 600", hex: "#e11d48", category: "primary", framework: "shadcn" },
-  { name: "Rose 700", hex: "#be123c", category: "primary", framework: "shadcn" },
-  { name: "Rose 800", hex: "#9f1239", category: "primary", framework: "shadcn" },
-  { name: "Rose 900", hex: "#881337", category: "primary", framework: "shadcn" },
-  { name: "Rose 950", hex: "#4c0519", category: "primary", framework: "shadcn" },
-
-  // Material UI Colors with all shades
-  { name: "Primary 50", hex: "#e3f2fd", category: "primary", framework: "material" },
-  { name: "Primary 100", hex: "#bbdefb", category: "primary", framework: "material" },
-  { name: "Primary 200", hex: "#90caf9", category: "primary", framework: "material" },
-  { name: "Primary 300", hex: "#64b5f6", category: "primary", framework: "material" },
-  { name: "Primary 400", hex: "#42a5f5", category: "primary", framework: "material" },
-  { name: "Primary 500", hex: "#2196f3", category: "primary", framework: "material" },
-  { name: "Primary 600", hex: "#1e88e5", category: "primary", framework: "material" },
-  { name: "Primary 700", hex: "#1976d2", category: "primary", framework: "material" },
-  { name: "Primary 800", hex: "#1565c0", category: "primary", framework: "material" },
-  { name: "Primary 900", hex: "#0d47a1", category: "primary", framework: "material" },
-
-  { name: "Secondary 50", hex: "#f3e5f5", category: "primary", framework: "material" },
-  { name: "Secondary 100", hex: "#e1bee7", category: "primary", framework: "material" },
-  { name: "Secondary 200", hex: "#ce93d8", category: "primary", framework: "material" },
-  { name: "Secondary 300", hex: "#ba68c8", category: "primary", framework: "material" },
-  { name: "Secondary 400", hex: "#ab47bc", category: "primary", framework: "material" },
-  { name: "Secondary 500", hex: "#9c27b0", category: "primary", framework: "material" },
-  { name: "Secondary 600", hex: "#8e24aa", category: "primary", framework: "material" },
-  { name: "Secondary 700", hex: "#7b1fa2", category: "primary", framework: "material" },
-  { name: "Secondary 800", hex: "#6a1b9a", category: "primary", framework: "material" },
-  { name: "Secondary 900", hex: "#4a148c", category: "primary", framework: "material" },
-
+  ...shadcnColors,
+  ...materialColors,
+  
+  // Chakra UI Colors
   { name: "Teal 500", hex: "#319795", category: "primary", framework: "chakra" },
   { name: "Purple 500", hex: "#805ad5", category: "primary", framework: "chakra" },
   { name: "Pink 500", hex: "#d53f8c", category: "primary", framework: "chakra" },
@@ -151,7 +86,6 @@ export const colors: ColorData[] = [
   { name: "Status OK", hex: "#00C781", category: "feedback", framework: "grommet" },
   { name: "Status Warning", hex: "#FFAA15", category: "feedback", framework: "grommet" },
   { name: "Status Error", hex: "#FF4040", category: "feedback", framework: "grommet" }
-
 ];
 
 export const frameworks: Framework[] = [

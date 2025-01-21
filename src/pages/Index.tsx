@@ -49,8 +49,8 @@ const Index = () => {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-          {filteredColors.map((color) => (
-            <ColorCard key={color.hex} color={color} />
+          {filteredColors.map((color, index) => (
+            <ColorCard key={`${color.framework}-${color.name}-${color.hex}-${index}`} color={color} />
           ))}
         </div>
 

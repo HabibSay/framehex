@@ -15,6 +15,16 @@ const Index = () => {
         color.hex.toLowerCase().includes(searchTerm.toLowerCase()))
   );
 
+  // Group colors by their base name (without the shade number)
+  const groupedColors = filteredColors.reduce((acc, color) => {
+    const baseName = color.name.split(" ")[0];
+    if (!acc[baseName]) {
+      acc[baseName] = [];
+    }
+    acc[baseName].push(color);
+    return acc;
+  }, {} as Record<string, typeof filteredColors>);
+
   const selectedFrameworkData = frameworks.find(f => f.id === selectedFramework);
 
   return (
@@ -48,11 +58,19 @@ const Index = () => {
           <SearchInput value={searchTerm} onChange={setSearchTerm} />
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-          {filteredColors.map((color, index) => (
-            <ColorCard key={`${color.framework}-${color.name}-${color.hex}-${index}`} color={color} />
-          ))}
-        </div>
+        {Object.entries(groupedColors).map(([baseName, colorGroup]) => (
+          <div key={baseName} className="mb-12">
+            <h2 className="text-2xl font-semibold text-gray-800 mb-4">{baseName}</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+              {colorGroup.map((color, index) => (
+                <ColorCard
+                  key={`${color.framework}-${color.name}-${color.hex}-${index}`}
+                  color={color}
+                />
+              ))}
+            </div>
+          </div>
+        ))}
 
         {filteredColors.length === 0 && (
           <div className="text-center text-gray-500 mt-8">

@@ -1,5 +1,8 @@
 import { shadcnColors } from "./frameworks/shadcn";
 import { materialColors } from "./frameworks/material";
+import { chakraColors } from "./frameworks/chakra";
+import { tailwindColors } from "./frameworks/tailwind";
+import { radixColors } from "./frameworks/radix";
 
 export interface ColorData {
   name: string;
@@ -17,28 +20,10 @@ export interface Framework {
 export const colors: ColorData[] = [
   ...shadcnColors,
   ...materialColors,
+  ...chakraColors,
+  ...tailwindColors,
+  ...radixColors,
   
-  // Chakra UI Colors
-  { name: "Teal 500", hex: "#319795", category: "primary", framework: "chakra" },
-  { name: "Purple 500", hex: "#805ad5", category: "primary", framework: "chakra" },
-  { name: "Pink 500", hex: "#d53f8c", category: "primary", framework: "chakra" },
-  { name: "Blue 500", hex: "#3182ce", category: "primary", framework: "chakra" },
-  { name: "Green 500", hex: "#38a169", category: "primary", framework: "chakra" },
-  
-  // Tailwind Colors
-  { name: "Sky", hex: "#0ea5e9", category: "primary", framework: "tailwind" },
-  { name: "Emerald", hex: "#10b981", category: "primary", framework: "tailwind" },
-  { name: "Violet", hex: "#8b5cf6", category: "primary", framework: "tailwind" },
-  { name: "Rose", hex: "#f43f5e", category: "primary", framework: "tailwind" },
-  { name: "Amber", hex: "#f59e0b", category: "primary", framework: "tailwind" },
-  
-  // Radix Colors
-  { name: "Blue 9", hex: "#1c7ed6", category: "primary", framework: "radix" },
-  { name: "Green 9", hex: "#37b24d", category: "primary", framework: "radix" },
-  { name: "Purple 9", hex: "#7048e8", category: "primary", framework: "radix" },
-  { name: "Red 9", hex: "#e03131", category: "primary", framework: "radix" },
-  { name: "Yellow 9", hex: "#f08c00", category: "primary", framework: "radix" },
-
   // Evergreen Colors
   { name: "Blue 500", hex: "#1070ca", category: "primary", framework: "evergreen" },
   { name: "Green 500", hex: "#47b881", category: "primary", framework: "evergreen" },
@@ -51,7 +36,6 @@ export const colors: ColorData[] = [
   { name: "Warning", hex: "#d97706", category: "feedback", framework: "hero" },
   { name: "Danger", hex: "#dc2626", category: "feedback", framework: "hero" },
 
-  // Fluent UI Colors
   { name: "Theme Primary", hex: "#0078d4", category: "primary", framework: "fluent" },
   { name: "Theme Light", hex: "#c7e0f4", category: "primary", framework: "fluent" },
   { name: "Theme Dark", hex: "#005a9e", category: "primary", framework: "fluent" },

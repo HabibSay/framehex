@@ -3,14 +3,17 @@ import { colors, frameworks } from "@/data/colors";
 import ColorCard from "@/components/ColorCard";
 import SearchInput from "@/components/SearchInput";
 import FrameworkSelect from "@/components/FrameworkSelect";
+import ShadeSelect from "@/components/ShadeSelect";
 
 const Index = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedFramework, setSelectedFramework] = useState("all");
+  const [selectedShade, setSelectedShade] = useState("all");
 
   const filteredColors = colors.filter(
     (color) =>
       (selectedFramework === "all" || color.framework === selectedFramework) &&
+      (selectedShade === "all" || color.name.split(" ")[0] === selectedShade) &&
       (color.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
         color.hex.toLowerCase().includes(searchTerm.toLowerCase()))
   );
@@ -54,6 +57,11 @@ const Index = () => {
           <FrameworkSelect
             value={selectedFramework}
             onChange={setSelectedFramework}
+          />
+          <ShadeSelect
+            value={selectedShade}
+            onChange={setSelectedShade}
+            framework={selectedFramework}
           />
           <SearchInput value={searchTerm} onChange={setSearchTerm} />
         </div>

@@ -1,4 +1,3 @@
-import { shadcnColors } from "./frameworks/shadcn";
 import { materialColors } from "./frameworks/material";
 import { chakraColors } from "./frameworks/chakra";
 import { tailwindColors } from "./frameworks/tailwind";
@@ -20,7 +19,6 @@ export interface Framework {
 }
 
 export const colors: ColorData[] = [
-  ...shadcnColors,
   ...materialColors,
   ...chakraColors,
   ...tailwindColors,
@@ -78,10 +76,9 @@ export const colors: ColorData[] = [
 
 export const frameworks: Framework[] = [
   { id: "all", name: "All Frameworks", sourceUrl: "" },
-  { id: "shadcn", name: "shadcn/ui", sourceUrl: "https://ui.shadcn.com/colors" },
+  { id: "tailwind", name: "Tailwind CSS", sourceUrl: "https://tailwindcss.com/docs/customizing-colors" },
   { id: "material", name: "Material UI", sourceUrl: "https://mui.com/material-ui/customization/color/" },
   { id: "chakra", name: "Chakra UI", sourceUrl: "https://www.chakra-ui.com/docs/theming/colors" },
-  { id: "tailwind", name: "Tailwind CSS", sourceUrl: "https://tailwindcss.com/docs/customizing-colors" },
   { id: "radix", name: "Radix UI", sourceUrl: "https://www.radix-ui.com/colors" },
   { id: "fluent", name: "Fluent UI", sourceUrl: "https://react.fluentui.dev/?path=/docs/theme-colors--docs" },
   { id: "prime", name: "PrimeReact", sourceUrl: "https://primereact.org/colors/" },

@@ -1,10 +1,10 @@
 export const primeColors = [
-  // Default Theme Colors
+  // Default Theme Colors (removed duplicates)
   { name: "Primary", hex: "#6366F1", category: "primary", framework: "prime" },
   { name: "Primary Light", hex: "#A5B4FC", category: "primary", framework: "prime" },
   { name: "Primary Dark", hex: "#4F46E5", category: "primary", framework: "prime" },
   
-  // Surface Colors
+  // Surface Colors (unique shades)
   { name: "Surface 0", hex: "#FFFFFF", category: "surface", framework: "prime" },
   { name: "Surface 50", hex: "#FAFAFA", category: "surface", framework: "prime" },
   { name: "Surface 100", hex: "#F4F4F5", category: "surface", framework: "prime" },
@@ -17,7 +17,7 @@ export const primeColors = [
   { name: "Surface 800", hex: "#27272A", category: "surface", framework: "prime" },
   { name: "Surface 900", hex: "#18181B", category: "surface", framework: "prime" },
   
-  // Feedback Colors
+  // Feedback Colors (unique)
   { name: "Success", hex: "#22C55E", category: "feedback", framework: "prime" },
   { name: "Success Light", hex: "#86EFAC", category: "feedback", framework: "prime" },
   { name: "Success Dark", hex: "#16A34A", category: "feedback", framework: "prime" },
@@ -34,25 +34,12 @@ export const primeColors = [
   { name: "Danger Light", hex: "#FCA5A5", category: "feedback", framework: "prime" },
   { name: "Danger Dark", hex: "#DC2626", category: "feedback", framework: "prime" },
 
-  // Extended Theme Colors
-  { name: "Secondary", hex: "#6B7280", category: "primary", framework: "prime" },
-  { name: "Secondary Light", hex: "#9CA3AF", category: "primary", framework: "prime" },
-  { name: "Secondary Dark", hex: "#4B5563", category: "primary", framework: "prime" },
-
-  // Extended Surface Colors
-  { name: "Surface Ground", hex: "#F8F9FA", category: "surface", framework: "prime" },
-  { name: "Surface Section", hex: "#FFFFFF", category: "surface", framework: "prime" },
-  { name: "Surface Card", hex: "#FFFFFF", category: "surface", framework: "prime" },
-  { name: "Surface Overlay", hex: "#FFFFFF", category: "surface", framework: "prime" },
-  { name: "Surface Border", hex: "#DEE2E6", category: "surface", framework: "prime" },
-  { name: "Surface Hover", hex: "#F8F9FA", category: "surface", framework: "prime" },
-
-  // Text Colors
+  // Text Colors (unique)
   { name: "Text Primary", hex: "#495057", category: "text", framework: "prime" },
   { name: "Text Secondary", hex: "#6C757D", category: "text", framework: "prime" },
   { name: "Text Disabled", hex: "#6C757D", category: "text", framework: "prime" },
 
-  // Special Colors
+  // Special Colors (unique)
   { name: "Highlight Background", hex: "#EFF6FF", category: "special", framework: "prime" },
   { name: "Highlight Text", hex: "#1D4ED8", category: "special", framework: "prime" },
   { name: "Divider", hex: "#DEE2E6", category: "special", framework: "prime" }

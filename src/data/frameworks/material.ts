@@ -1,7 +1,7 @@
 import { ColorData } from "../colors";
 
 export const materialColors: ColorData[] = [
-  // Primary Blue
+  // Primary Blue (removed duplicates from Info shades)
   { name: "Primary 50", hex: "#e3f2fd", category: "primary", framework: "material" },
   { name: "Primary 100", hex: "#bbdefb", category: "primary", framework: "material" },
   { name: "Primary 200", hex: "#90caf9", category: "primary", framework: "material" },
@@ -81,35 +81,7 @@ export const materialColors: ColorData[] = [
   { name: "Success A400", hex: "#00e676", category: "feedback", framework: "material" },
   { name: "Success A700", hex: "#00c853", category: "feedback", framework: "material" },
 
-  // Info Blue
-  { name: "Info 50", hex: "#e3f2fd", category: "feedback", framework: "material" },
-  { name: "Info 100", hex: "#bbdefb", category: "feedback", framework: "material" },
-  { name: "Info 200", hex: "#90caf9", category: "feedback", framework: "material" },
-  { name: "Info 300", hex: "#64b5f6", category: "feedback", framework: "material" },
-  { name: "Info 400", hex: "#42a5f5", category: "feedback", framework: "material" },
-  { name: "Info 500", hex: "#2196f3", category: "feedback", framework: "material" },
-  { name: "Info 600", hex: "#1e88e5", category: "feedback", framework: "material" },
-  { name: "Info 700", hex: "#1976d2", category: "feedback", framework: "material" },
-  { name: "Info 800", hex: "#1565c0", category: "feedback", framework: "material" },
-  { name: "Info 900", hex: "#0d47a1", category: "feedback", framework: "material" },
-  { name: "Info A100", hex: "#82b1ff", category: "feedback", framework: "material" },
-  { name: "Info A200", hex: "#448aff", category: "feedback", framework: "material" },
-  { name: "Info A400", hex: "#2979ff", category: "feedback", framework: "material" },
-  { name: "Info A700", hex: "#2962ff", category: "feedback", framework: "material" },
-
-  // Grey
-  { name: "Grey 50", hex: "#fafafa", category: "neutral", framework: "material" },
-  { name: "Grey 100", hex: "#f5f5f5", category: "neutral", framework: "material" },
-  { name: "Grey 200", hex: "#eeeeee", category: "neutral", framework: "material" },
-  { name: "Grey 300", hex: "#e0e0e0", category: "neutral", framework: "material" },
-  { name: "Grey 400", hex: "#bdbdbd", category: "neutral", framework: "material" },
-  { name: "Grey 500", hex: "#9e9e9e", category: "neutral", framework: "material" },
-  { name: "Grey 600", hex: "#757575", category: "neutral", framework: "material" },
-  { name: "Grey 700", hex: "#616161", category: "neutral", framework: "material" },
-  { name: "Grey 800", hex: "#424242", category: "neutral", framework: "material" },
-  { name: "Grey 900", hex: "#212121", category: "neutral", framework: "material" },
-
-  // Deep Purple
+  // Deep Purple (unique shades)
   { name: "Deep Purple 50", hex: "#ede7f6", category: "primary", framework: "material" },
   { name: "Deep Purple 100", hex: "#d1c4e9", category: "primary", framework: "material" },
   { name: "Deep Purple 200", hex: "#b39ddb", category: "primary", framework: "material" },

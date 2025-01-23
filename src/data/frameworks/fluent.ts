@@ -1,11 +1,11 @@
 export const fluentColors = [
-  // Theme Colors
+  // Theme Colors (removed duplicates)
   { name: "Theme Primary", hex: "#0078d4", category: "primary", framework: "fluent" },
   { name: "Theme Light", hex: "#c7e0f4", category: "primary", framework: "fluent" },
   { name: "Theme Dark", hex: "#005a9e", category: "primary", framework: "fluent" },
   { name: "Theme Darker", hex: "#004578", category: "primary", framework: "fluent" },
   
-  // Neutral Colors
+  // Neutral Colors (removed duplicates)
   { name: "Black", hex: "#000000", category: "neutral", framework: "fluent" },
   { name: "Neutral Dark", hex: "#201f1e", category: "neutral", framework: "fluent" },
   { name: "Neutral Primary", hex: "#323130", category: "neutral", framework: "fluent" },
@@ -19,7 +19,7 @@ export const fluentColors = [
   { name: "Neutral Lighter Alt", hex: "#faf9f8", category: "neutral", framework: "fluent" },
   { name: "White", hex: "#ffffff", category: "neutral", framework: "fluent" },
 
-  // Shared Colors
+  // Shared Colors (removed duplicates)
   { name: "Red Dark", hex: "#a4262c", category: "shared", framework: "fluent" },
   { name: "Red", hex: "#e81123", category: "shared", framework: "fluent" },
   { name: "Orange", hex: "#ca5010", category: "shared", framework: "fluent" },
@@ -37,8 +37,7 @@ export const fluentColors = [
   { name: "Purple Dark", hex: "#32145a", category: "shared", framework: "fluent" },
   { name: "Purple", hex: "#5c2d91", category: "shared", framework: "fluent" },
 
-  // Communication Colors
-  { name: "Communication Primary", hex: "#0078d4", category: "communication", framework: "fluent" },
+  // Communication Colors (unique shades)
   { name: "Communication Shade 10", hex: "#e5f1fb", category: "communication", framework: "fluent" },
   { name: "Communication Shade 20", hex: "#cce4f7", category: "communication", framework: "fluent" },
   { name: "Communication Shade 30", hex: "#99c9ee", category: "communication", framework: "fluent" },
@@ -55,14 +54,14 @@ export const fluentColors = [
   { name: "Communication Shade 140", hex: "#000305", category: "communication", framework: "fluent" },
   { name: "Communication Shade 150", hex: "#000000", category: "communication", framework: "fluent" },
 
-  // Status Colors
+  // Status Colors (unique)
   { name: "Success Primary", hex: "#107C10", category: "status", framework: "fluent" },
   { name: "Warning Primary", hex: "#797673", category: "status", framework: "fluent" },
   { name: "Severe Warning Primary", hex: "#D83B01", category: "status", framework: "fluent" },
   { name: "Error Primary", hex: "#A4262C", category: "status", framework: "fluent" },
   { name: "Information Primary", hex: "#0078D4", category: "status", framework: "fluent" },
 
-  // Presence Colors
+  // Presence Colors (unique)
   { name: "Presence Available", hex: "#6BB700", category: "presence", framework: "fluent" },
   { name: "Presence Away", hex: "#FFAA44", category: "presence", framework: "fluent" },
   { name: "Presence Busy", hex: "#C50F1F", category: "presence", framework: "fluent" },

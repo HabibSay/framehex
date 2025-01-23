@@ -3,6 +3,8 @@ import { materialColors } from "./frameworks/material";
 import { chakraColors } from "./frameworks/chakra";
 import { tailwindColors } from "./frameworks/tailwind";
 import { radixColors } from "./frameworks/radix";
+import { fluentColors } from "./frameworks/fluent";
+import { primeColors } from "./frameworks/prime";
 
 export interface ColorData {
   name: string;
@@ -23,6 +25,8 @@ export const colors: ColorData[] = [
   ...chakraColors,
   ...tailwindColors,
   ...radixColors,
+  ...fluentColors,
+  ...primeColors,
   
   // Evergreen Colors
   { name: "Blue 500", hex: "#1070ca", category: "primary", framework: "evergreen" },
@@ -79,8 +83,6 @@ export const frameworks: Framework[] = [
   { id: "chakra", name: "Chakra UI", sourceUrl: "https://www.chakra-ui.com/docs/theming/colors" },
   { id: "tailwind", name: "Tailwind CSS", sourceUrl: "https://tailwindcss.com/docs/customizing-colors" },
   { id: "radix", name: "Radix UI", sourceUrl: "https://www.radix-ui.com/colors" },
-  { id: "evergreen", name: "Evergreen", sourceUrl: "https://evergreen.segment.com/foundations/colors" },
-  { id: "hero", name: "Hero UI", sourceUrl: "https://www.heroui.com/docs/customization/colors" },
   { id: "fluent", name: "Fluent UI", sourceUrl: "https://react.fluentui.dev/?path=/docs/theme-colors--docs" },
   { id: "prime", name: "PrimeReact", sourceUrl: "https://primereact.org/colors/" },
   { id: "open", name: "Open Color", sourceUrl: "https://yeun.github.io/open-color/" },

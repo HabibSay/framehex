@@ -32,5 +32,28 @@ export const primeColors = [
   
   { name: "Danger", hex: "#EF4444", category: "feedback", framework: "prime" },
   { name: "Danger Light", hex: "#FCA5A5", category: "feedback", framework: "prime" },
-  { name: "Danger Dark", hex: "#DC2626", category: "feedback", framework: "prime" }
+  { name: "Danger Dark", hex: "#DC2626", category: "feedback", framework: "prime" },
+
+  // Extended Theme Colors
+  { name: "Secondary", hex: "#6B7280", category: "primary", framework: "prime" },
+  { name: "Secondary Light", hex: "#9CA3AF", category: "primary", framework: "prime" },
+  { name: "Secondary Dark", hex: "#4B5563", category: "primary", framework: "prime" },
+
+  // Extended Surface Colors
+  { name: "Surface Ground", hex: "#F8F9FA", category: "surface", framework: "prime" },
+  { name: "Surface Section", hex: "#FFFFFF", category: "surface", framework: "prime" },
+  { name: "Surface Card", hex: "#FFFFFF", category: "surface", framework: "prime" },
+  { name: "Surface Overlay", hex: "#FFFFFF", category: "surface", framework: "prime" },
+  { name: "Surface Border", hex: "#DEE2E6", category: "surface", framework: "prime" },
+  { name: "Surface Hover", hex: "#F8F9FA", category: "surface", framework: "prime" },
+
+  // Text Colors
+  { name: "Text Primary", hex: "#495057", category: "text", framework: "prime" },
+  { name: "Text Secondary", hex: "#6C757D", category: "text", framework: "prime" },
+  { name: "Text Disabled", hex: "#6C757D", category: "text", framework: "prime" },
+
+  // Special Colors
+  { name: "Highlight Background", hex: "#EFF6FF", category: "special", framework: "prime" },
+  { name: "Highlight Text", hex: "#1D4ED8", category: "special", framework: "prime" },
+  { name: "Divider", hex: "#DEE2E6", category: "special", framework: "prime" }
 ];

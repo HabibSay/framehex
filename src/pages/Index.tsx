@@ -18,14 +18,6 @@ const Index = () => {
         color.hex.toLowerCase().includes(searchTerm.toLowerCase()))
   );
 
-  // Calculate total shades for the selected framework
-  const getTotalShades = () => {
-    if (selectedFramework === "all") {
-      return colors.length;
-    }
-    return colors.filter(color => color.framework === selectedFramework).length;
-  };
-
   // Calculate unique shade categories for the selected framework
   const getUniqueShadeCategories = () => {
     const frameworkColors = colors.filter(
@@ -56,16 +48,28 @@ const Index = () => {
           <h1 className="text-4xl font-bold text-gray-900 mb-4">
             Web UI Framework Color Bank
           </h1>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+          <p className="text-lg text-gray-600 max-w-2xl mx-auto mb-6">
             Browse and copy beautiful colors for your next web project. Click any color
             to copy its HEX code to your clipboard.
           </p>
+          {selectedFramework !== "all" && (
+            <div className="flex items-center justify-center gap-2 mb-4">
+              <span className="px-4 py-2 bg-white rounded-lg shadow-sm border border-gray-200">
+                <span className="font-medium text-gray-900">
+                  {getUniqueShadeCategories()}
+                </span>
+                <span className="ml-1 text-gray-600">
+                  unique color {getUniqueShadeCategories() === 1 ? 'category' : 'categories'}
+                </span>
+              </span>
+            </div>
+          )}
           {selectedFrameworkData?.sourceUrl && (
             <a
               href={selectedFrameworkData.sourceUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block mt-4 text-blue-600 hover:text-blue-800 underline"
+              className="inline-block text-blue-600 hover:text-blue-800 underline"
             >
               View {selectedFrameworkData.name} Color Documentation
             </a>
@@ -73,15 +77,10 @@ const Index = () => {
         </div>
 
         <div className="mb-8 flex flex-col sm:flex-row justify-center items-center gap-4">
-          <div className="flex flex-col items-center gap-2">
-            <FrameworkSelect
-              value={selectedFramework}
-              onChange={setSelectedFramework}
-            />
-            <div className="text-sm text-gray-600">
-              {getTotalShades()} shades in {getUniqueShadeCategories()} categories
-            </div>
-          </div>
+          <FrameworkSelect
+            value={selectedFramework}
+            onChange={setSelectedFramework}
+          />
           <ShadeSelect
             value={selectedShade}
             onChange={setSelectedShade}

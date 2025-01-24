@@ -18,6 +18,25 @@ const Index = () => {
         color.hex.toLowerCase().includes(searchTerm.toLowerCase()))
   );
 
+  // Calculate total shades for the selected framework
+  const getTotalShades = () => {
+    if (selectedFramework === "all") {
+      return colors.length;
+    }
+    return colors.filter(color => color.framework === selectedFramework).length;
+  };
+
+  // Calculate unique shade categories for the selected framework
+  const getUniqueShadeCategories = () => {
+    const frameworkColors = colors.filter(
+      color => selectedFramework === "all" || color.framework === selectedFramework
+    );
+    const uniqueCategories = new Set(
+      frameworkColors.map(color => color.name.split(" ")[0])
+    );
+    return uniqueCategories.size;
+  };
+
   // Group colors by their base name (without the shade number)
   const groupedColors = filteredColors.reduce((acc, color) => {
     const baseName = color.name.split(" ")[0];
@@ -54,10 +73,15 @@ const Index = () => {
         </div>
 
         <div className="mb-8 flex flex-col sm:flex-row justify-center items-center gap-4">
-          <FrameworkSelect
-            value={selectedFramework}
-            onChange={setSelectedFramework}
-          />
+          <div className="flex flex-col items-center gap-2">
+            <FrameworkSelect
+              value={selectedFramework}
+              onChange={setSelectedFramework}
+            />
+            <div className="text-sm text-gray-600">
+              {getTotalShades()} shades in {getUniqueShadeCategories()} categories
+            </div>
+          </div>
           <ShadeSelect
             value={selectedShade}
             onChange={setSelectedShade}

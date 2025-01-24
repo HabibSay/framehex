@@ -57,7 +57,7 @@ export const radixColors: ColorData[] = [
   { name: "Amber 11", hex: "#ad5700", category: "primary", framework: "radix" },
   { name: "Amber 12", hex: "#4e2009", category: "primary", framework: "radix" },
 
-  // Slate
+  // Slate (with corrected hex codes)
   { name: "Slate 1", hex: "#fcfcfd", category: "neutral", framework: "radix" },
   { name: "Slate 2", hex: "#f8f9fa", category: "neutral", framework: "radix" },
   { name: "Slate 3", hex: "#f1f3f5", category: "neutral", framework: "radix" },
@@ -70,6 +70,64 @@ export const radixColors: ColorData[] = [
   { name: "Slate 10", hex: "#7e868c", category: "neutral", framework: "radix" },
   { name: "Slate 11", hex: "#687076", category: "neutral", framework: "radix" },
   { name: "Slate 12", hex: "#11181c", category: "neutral", framework: "radix" },
+
+  // Sky (with corrected hex codes)
+  { name: "Sky 1", hex: "#f9feff", category: "primary", framework: "radix" },
+  { name: "Sky 2", hex: "#f1fafd", category: "primary", framework: "radix" },
+  { name: "Sky 3", hex: "#e4f6fb", category: "primary", framework: "radix" },
+  { name: "Sky 4", hex: "#d5f0f9", category: "primary", framework: "radix" },
+  { name: "Sky 5", hex: "#c1e8f6", category: "primary", framework: "radix" },
+  { name: "Sky 6", hex: "#a8ddf1", category: "primary", framework: "radix" },
+  { name: "Sky 7", hex: "#8DCAE3", category: "primary", framework: "radix" }, // Corrected hex code
+  { name: "Sky 8", hex: "#60B3D7", category: "primary", framework: "radix" },
+  { name: "Sky 9", hex: "#7CE2FE", category: "primary", framework: "radix" },
+  { name: "Sky 10", hex: "#72D8F3", category: "primary", framework: "radix" },
+  { name: "Sky 11", hex: "#3AA8D2", category: "primary", framework: "radix" },
+  { name: "Sky 12", hex: "#0C1D29", category: "primary", framework: "radix" },
+
+  // Adding missing categories:
+  
+  // Bronze
+  { name: "Bronze 1", hex: "#fdfcfc", category: "primary", framework: "radix" },
+  { name: "Bronze 2", hex: "#fdf8f6", category: "primary", framework: "radix" },
+  { name: "Bronze 3", hex: "#f8f1ee", category: "primary", framework: "radix" },
+  { name: "Bronze 4", hex: "#f2e8e4", category: "primary", framework: "radix" },
+  { name: "Bronze 5", hex: "#eaddd7", category: "primary", framework: "radix" },
+  { name: "Bronze 6", hex: "#e0cec7", category: "primary", framework: "radix" },
+  { name: "Bronze 7", hex: "#d2bab1", category: "primary", framework: "radix" },
+  { name: "Bronze 8", hex: "#bfa094", category: "primary", framework: "radix" },
+  { name: "Bronze 9", hex: "#a18072", category: "primary", framework: "radix" },
+  { name: "Bronze 10", hex: "#957468", category: "primary", framework: "radix" },
+  { name: "Bronze 11", hex: "#7d5e54", category: "primary", framework: "radix" },
+  { name: "Bronze 12", hex: "#43302b", category: "primary", framework: "radix" },
+
+  // Gold
+  { name: "Gold 1", hex: "#fdfdfc", category: "primary", framework: "radix" },
+  { name: "Gold 2", hex: "#faf9f2", category: "primary", framework: "radix" },
+  { name: "Gold 3", hex: "#f2f0e7", category: "primary", framework: "radix" },
+  { name: "Gold 4", hex: "#eae6d9", category: "primary", framework: "radix" },
+  { name: "Gold 5", hex: "#e1daca", category: "primary", framework: "radix" },
+  { name: "Gold 6", hex: "#d5ccb7", category: "primary", framework: "radix" },
+  { name: "Gold 7", hex: "#c7ba9e", category: "primary", framework: "radix" },
+  { name: "Gold 8", hex: "#b5a17d", category: "primary", framework: "radix" },
+  { name: "Gold 9", hex: "#978365", category: "primary", framework: "radix" },
+  { name: "Gold 10", hex: "#8c7a5e", category: "primary", framework: "radix" },
+  { name: "Gold 11", hex: "#71624b", category: "primary", framework: "radix" },
+  { name: "Gold 12", hex: "#3b352b", category: "primary", framework: "radix" },
+
+  // Brown
+  { name: "Brown 1", hex: "#fefdfc", category: "primary", framework: "radix" },
+  { name: "Brown 2", hex: "#fcf9f6", category: "primary", framework: "radix" },
+  { name: "Brown 3", hex: "#f6f0ea", category: "primary", framework: "radix" },
+  { name: "Brown 4", hex: "#f0e8e0", category: "primary", framework: "radix" },
+  { name: "Brown 5", hex: "#e8ddd3", category: "primary", framework: "radix" },
+  { name: "Brown 6", hex: "#ddd0c3", category: "primary", framework: "radix" },
+  { name: "Brown 7", hex: "#d0bfae", category: "primary", framework: "radix" },
+  { name: "Brown 8", hex: "#bea893", category: "primary", framework: "radix" },
+  { name: "Brown 9", hex: "#9f8c75", category: "primary", framework: "radix" },
+  { name: "Brown 10", hex: "#92826c", category: "primary", framework: "radix" },
+  { name: "Brown 11", hex: "#756858", category: "primary", framework: "radix" },
+  { name: "Brown 12", hex: "#3e3629", category: "primary", framework: "radix" },
 
   // Purple
   { name: "Purple 1", hex: "#fefcfe", category: "primary", framework: "radix" },
@@ -196,20 +254,6 @@ export const radixColors: ColorData[] = [
   { name: "Cyan 10", hex: "#1098ad", category: "primary", framework: "radix" },
   { name: "Cyan 11", hex: "#0c8599", category: "primary", framework: "radix" },
   { name: "Cyan 12", hex: "#0d4752", category: "primary", framework: "radix" },
-
-  // Sky (completing the cut-off section)
-  { name: "Sky 1", hex: "#f9feff", category: "primary", framework: "radix" },
-  { name: "Sky 2", hex: "#f1fafd", category: "primary", framework: "radix" },
-  { name: "Sky 3", hex: "#e4f6fb", category: "primary", framework: "radix" },
-  { name: "Sky 4", hex: "#d5f0f9", category: "primary", framework: "radix" },
-  { name: "Sky 5", hex: "#c1e8f6", category: "primary", framework: "radix" },
-  { name: "Sky 6", hex: "#a8ddf1", category: "primary", framework: "radix" },
-  { name: "Sky 7", hex: "#86ceea", category: "primary", framework: "radix" },
-  { name: "Sky 8", hex: "#4eb8e0", category: "primary", framework: "radix" },
-  { name: "Sky 9", hex: "#0091ff", category: "primary", framework: "radix" },
-  { name: "Sky 10", hex: "#0081f1", category: "primary", framework: "radix" },
-  { name: "Sky 11", hex: "#006adc", category: "primary", framework: "radix" },
-  { name: "Sky 12", hex: "#00254d", category: "primary", framework: "radix" },
 
   // Grass
   { name: "Grass 1", hex: "#fbfefb", category: "primary", framework: "radix" },

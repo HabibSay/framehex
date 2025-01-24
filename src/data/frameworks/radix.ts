@@ -195,5 +195,61 @@ export const radixColors: ColorData[] = [
   { name: "Cyan 9", hex: "#15aabf", category: "primary", framework: "radix" },
   { name: "Cyan 10", hex: "#1098ad", category: "primary", framework: "radix" },
   { name: "Cyan 11", hex: "#0c8599", category: "primary", framework: "radix" },
-  { name: "Cyan 12", hex: "#0d4752", category: "primary", framework: "radix" }
+  { name: "Cyan 12", hex: "#0d4752", category: "primary", framework: "radix" },
+
+  // Sky (completing the cut-off section)
+  { name: "Sky 1", hex: "#f9feff", category: "primary", framework: "radix" },
+  { name: "Sky 2", hex: "#f1fafd", category: "primary", framework: "radix" },
+  { name: "Sky 3", hex: "#e4f6fb", category: "primary", framework: "radix" },
+  { name: "Sky 4", hex: "#d5f0f9", category: "primary", framework: "radix" },
+  { name: "Sky 5", hex: "#c1e8f6", category: "primary", framework: "radix" },
+  { name: "Sky 6", hex: "#a8ddf1", category: "primary", framework: "radix" },
+  { name: "Sky 7", hex: "#86ceea", category: "primary", framework: "radix" },
+  { name: "Sky 8", hex: "#4eb8e0", category: "primary", framework: "radix" },
+  { name: "Sky 9", hex: "#0091ff", category: "primary", framework: "radix" },
+  { name: "Sky 10", hex: "#0081f1", category: "primary", framework: "radix" },
+  { name: "Sky 11", hex: "#006adc", category: "primary", framework: "radix" },
+  { name: "Sky 12", hex: "#00254d", category: "primary", framework: "radix" },
+
+  // Grass
+  { name: "Grass 1", hex: "#fbfefb", category: "primary", framework: "radix" },
+  { name: "Grass 2", hex: "#f3fcf3", category: "primary", framework: "radix" },
+  { name: "Grass 3", hex: "#ebf9eb", category: "primary", framework: "radix" },
+  { name: "Grass 4", hex: "#dff3df", category: "primary", framework: "radix" },
+  { name: "Grass 5", hex: "#ceebce", category: "primary", framework: "radix" },
+  { name: "Grass 6", hex: "#b7dfb7", category: "primary", framework: "radix" },
+  { name: "Grass 7", hex: "#97cf97", category: "primary", framework: "radix" },
+  { name: "Grass 8", hex: "#65ba65", category: "primary", framework: "radix" },
+  { name: "Grass 9", hex: "#46a758", category: "primary", framework: "radix" },
+  { name: "Grass 10", hex: "#3d9a50", category: "primary", framework: "radix" },
+  { name: "Grass 11", hex: "#297c3b", category: "primary", framework: "radix" },
+  { name: "Grass 12", hex: "#1b311e", category: "primary", framework: "radix" },
+
+  // Ruby
+  { name: "Ruby 1", hex: "#fffcfd", category: "primary", framework: "radix" },
+  { name: "Ruby 2", hex: "#fff7f9", category: "primary", framework: "radix" },
+  { name: "Ruby 3", hex: "#feeff3", category: "primary", framework: "radix" },
+  { name: "Ruby 4", hex: "#fde4ea", category: "primary", framework: "radix" },
+  { name: "Ruby 5", hex: "#fbd4de", category: "primary", framework: "radix" },
+  { name: "Ruby 6", hex: "#f8c2d0", category: "primary", framework: "radix" },
+  { name: "Ruby 7", hex: "#f3abc0", category: "primary", framework: "radix" },
+  { name: "Ruby 8", hex: "#ee8fad", category: "primary", framework: "radix" },
+  { name: "Ruby 9", hex: "#e54666", category: "primary", framework: "radix" },
+  { name: "Ruby 10", hex: "#dc3b5d", category: "primary", framework: "radix" },
+  { name: "Ruby 11", hex: "#ca244d", category: "primary", framework: "radix" },
+  { name: "Ruby 12", hex: "#3b1219", category: "primary", framework: "radix" },
+
+  // Iris
+  { name: "Iris 1", hex: "#fdfdff", category: "primary", framework: "radix" },
+  { name: "Iris 2", hex: "#f8f8ff", category: "primary", framework: "radix" },
+  { name: "Iris 3", hex: "#f0f1fe", category: "primary", framework: "radix" },
+  { name: "Iris 4", hex: "#e6e7ff", category: "primary", framework: "radix" },
+  { name: "Iris 5", hex: "#dadcff", category: "primary", framework: "radix" },
+  { name: "Iris 6", hex: "#cbcdff", category: "primary", framework: "radix" },
+  { name: "Iris 7", hex: "#b8baf8", category: "primary", framework: "radix" },
+  { name: "Iris 8", hex: "#9b9ef0", category: "primary", framework: "radix" },
+  { name: "Iris 9", hex: "#5b5bd6", category: "primary", framework: "radix" },
+  { name: "Iris 10", hex: "#5151cd", category: "primary", framework: "radix" },
+  { name: "Iris 11", hex: "#4747b7", category: "primary", framework: "radix" },
+  { name: "Iris 12", hex: "#1c1c4d", category: "primary", framework: "radix" }
 ];

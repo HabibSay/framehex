@@ -1,46 +1,145 @@
 export const primeColors = [
-  // Default Theme Colors (removed duplicates)
-  { name: "Primary", hex: "#6366F1", category: "primary", framework: "prime" },
-  { name: "Primary Light", hex: "#A5B4FC", category: "primary", framework: "prime" },
-  { name: "Primary Dark", hex: "#4F46E5", category: "primary", framework: "prime" },
-  
-  // Surface Colors (unique shades)
-  { name: "Surface 0", hex: "#FFFFFF", category: "surface", framework: "prime" },
-  { name: "Surface 50", hex: "#FAFAFA", category: "surface", framework: "prime" },
-  { name: "Surface 100", hex: "#F4F4F5", category: "surface", framework: "prime" },
-  { name: "Surface 200", hex: "#E4E4E7", category: "surface", framework: "prime" },
-  { name: "Surface 300", hex: "#D4D4D8", category: "surface", framework: "prime" },
-  { name: "Surface 400", hex: "#A1A1AA", category: "surface", framework: "prime" },
-  { name: "Surface 500", hex: "#71717A", category: "surface", framework: "prime" },
-  { name: "Surface 600", hex: "#52525B", category: "surface", framework: "prime" },
-  { name: "Surface 700", hex: "#3F3F46", category: "surface", framework: "prime" },
-  { name: "Surface 800", hex: "#27272A", category: "surface", framework: "prime" },
-  { name: "Surface 900", hex: "#18181B", category: "surface", framework: "prime" },
-  
-  // Feedback Colors (unique)
-  { name: "Success", hex: "#22C55E", category: "feedback", framework: "prime" },
-  { name: "Success Light", hex: "#86EFAC", category: "feedback", framework: "prime" },
-  { name: "Success Dark", hex: "#16A34A", category: "feedback", framework: "prime" },
-  
-  { name: "Info", hex: "#3B82F6", category: "feedback", framework: "prime" },
-  { name: "Info Light", hex: "#93C5FD", category: "feedback", framework: "prime" },
-  { name: "Info Dark", hex: "#2563EB", category: "feedback", framework: "prime" },
-  
-  { name: "Warning", hex: "#F59E0B", category: "feedback", framework: "prime" },
-  { name: "Warning Light", hex: "#FCD34D", category: "feedback", framework: "prime" },
-  { name: "Warning Dark", hex: "#D97706", category: "feedback", framework: "prime" },
-  
-  { name: "Danger", hex: "#EF4444", category: "feedback", framework: "prime" },
-  { name: "Danger Light", hex: "#FCA5A5", category: "feedback", framework: "prime" },
-  { name: "Danger Dark", hex: "#DC2626", category: "feedback", framework: "prime" },
+  // Blue Colors
+  { name: "Blue 50", hex: "#f5f9ff", category: "blue", framework: "prime" },
+  { name: "Blue 100", hex: "#d0e1fd", category: "blue", framework: "prime" },
+  { name: "Blue 200", hex: "#abc9fb", category: "blue", framework: "prime" },
+  { name: "Blue 300", hex: "#85b2f9", category: "blue", framework: "prime" },
+  { name: "Blue 400", hex: "#609af8", category: "blue", framework: "prime" },
+  { name: "Blue 500", hex: "#3b82f6", category: "blue", framework: "prime" },
+  { name: "Blue 600", hex: "#326fd1", category: "blue", framework: "prime" },
+  { name: "Blue 700", hex: "#295bac", category: "blue", framework: "prime" },
+  { name: "Blue 800", hex: "#204887", category: "blue", framework: "prime" },
+  { name: "Blue 900", hex: "#183462", category: "blue", framework: "prime" },
 
-  // Text Colors (unique)
-  { name: "Text Primary", hex: "#495057", category: "text", framework: "prime" },
-  { name: "Text Secondary", hex: "#6C757D", category: "text", framework: "prime" },
-  { name: "Text Disabled", hex: "#6C757D", category: "text", framework: "prime" },
+  // Green Colors
+  { name: "Green 50", hex: "#f4fcf7", category: "green", framework: "prime" },
+  { name: "Green 100", hex: "#caf1d8", category: "green", framework: "prime" },
+  { name: "Green 200", hex: "#a0e6ba", category: "green", framework: "prime" },
+  { name: "Green 300", hex: "#76db9b", category: "green", framework: "prime" },
+  { name: "Green 400", hex: "#4cd07d", category: "green", framework: "prime" },
+  { name: "Green 500", hex: "#22c55e", category: "green", framework: "prime" },
+  { name: "Green 600", hex: "#1da750", category: "green", framework: "prime" },
+  { name: "Green 700", hex: "#188a42", category: "green", framework: "prime" },
+  { name: "Green 800", hex: "#136c34", category: "green", framework: "prime" },
+  { name: "Green 900", hex: "#0e4f26", category: "green", framework: "prime" },
 
-  // Special Colors (unique)
-  { name: "Highlight Background", hex: "#EFF6FF", category: "special", framework: "prime" },
-  { name: "Highlight Text", hex: "#1D4ED8", category: "special", framework: "prime" },
-  { name: "Divider", hex: "#DEE2E6", category: "special", framework: "prime" }
+  // Yellow Colors
+  { name: "Yellow 50", hex: "#fefbf3", category: "yellow", framework: "prime" },
+  { name: "Yellow 100", hex: "#faedc4", category: "yellow", framework: "prime" },
+  { name: "Yellow 200", hex: "#f6de95", category: "yellow", framework: "prime" },
+  { name: "Yellow 300", hex: "#f2d066", category: "yellow", framework: "prime" },
+  { name: "Yellow 400", hex: "#eec137", category: "yellow", framework: "prime" },
+  { name: "Yellow 500", hex: "#eab308", category: "yellow", framework: "prime" },
+  { name: "Yellow 600", hex: "#c79807", category: "yellow", framework: "prime" },
+  { name: "Yellow 700", hex: "#a47d06", category: "yellow", framework: "prime" },
+  { name: "Yellow 800", hex: "#816204", category: "yellow", framework: "prime" },
+  { name: "Yellow 900", hex: "#5e4803", category: "yellow", framework: "prime" },
+
+  // Cyan Colors
+  { name: "Cyan 50", hex: "#f3fbfd", category: "cyan", framework: "prime" },
+  { name: "Cyan 100", hex: "#c3edf5", category: "cyan", framework: "prime" },
+  { name: "Cyan 200", hex: "#94e0ed", category: "cyan", framework: "prime" },
+  { name: "Cyan 300", hex: "#65d2e4", category: "cyan", framework: "prime" },
+  { name: "Cyan 400", hex: "#35c4dc", category: "cyan", framework: "prime" },
+  { name: "Cyan 500", hex: "#06b6d4", category: "cyan", framework: "prime" },
+  { name: "Cyan 600", hex: "#059bb4", category: "cyan", framework: "prime" },
+  { name: "Cyan 700", hex: "#047f94", category: "cyan", framework: "prime" },
+  { name: "Cyan 800", hex: "#036475", category: "cyan", framework: "prime" },
+  { name: "Cyan 900", hex: "#024955", category: "cyan", framework: "prime" },
+
+  // Pink Colors
+  { name: "Pink 50", hex: "#fef6fa", category: "pink", framework: "prime" },
+  { name: "Pink 100", hex: "#fad3e7", category: "pink", framework: "prime" },
+  { name: "Pink 200", hex: "#f7b0d3", category: "pink", framework: "prime" },
+  { name: "Pink 300", hex: "#f38ec0", category: "pink", framework: "prime" },
+  { name: "Pink 400", hex: "#f06bac", category: "pink", framework: "prime" },
+  { name: "Pink 500", hex: "#ec4899", category: "pink", framework: "prime" },
+  { name: "Pink 600", hex: "#c93d82", category: "pink", framework: "prime" },
+  { name: "Pink 700", hex: "#a5326b", category: "pink", framework: "prime" },
+  { name: "Pink 800", hex: "#822854", category: "pink", framework: "prime" },
+  { name: "Pink 900", hex: "#5e1d3d", category: "pink", framework: "prime" },
+
+  // Indigo Colors
+  { name: "Indigo 50", hex: "#f7f7fe", category: "indigo", framework: "prime" },
+  { name: "Indigo 100", hex: "#dadafc", category: "indigo", framework: "prime" },
+  { name: "Indigo 200", hex: "#bcbdf9", category: "indigo", framework: "prime" },
+  { name: "Indigo 300", hex: "#9ea0f6", category: "indigo", framework: "prime" },
+  { name: "Indigo 400", hex: "#8183f4", category: "indigo", framework: "prime" },
+  { name: "Indigo 500", hex: "#6366f1", category: "indigo", framework: "prime" },
+  { name: "Indigo 600", hex: "#5457cd", category: "indigo", framework: "prime" },
+  { name: "Indigo 700", hex: "#4547a9", category: "indigo", framework: "prime" },
+  { name: "Indigo 800", hex: "#363885", category: "indigo", framework: "prime" },
+  { name: "Indigo 900", hex: "#282960", category: "indigo", framework: "prime" },
+
+  // Teal Colors
+  { name: "Teal 50", hex: "#f3fbfb", category: "teal", framework: "prime" },
+  { name: "Teal 100", hex: "#c7eeea", category: "teal", framework: "prime" },
+  { name: "Teal 200", hex: "#9ae0d9", category: "teal", framework: "prime" },
+  { name: "Teal 300", hex: "#6dd3c8", category: "teal", framework: "prime" },
+  { name: "Teal 400", hex: "#41c5b7", category: "teal", framework: "prime" },
+  { name: "Teal 500", hex: "#14b8a6", category: "teal", framework: "prime" },
+  { name: "Teal 600", hex: "#119c8d", category: "teal", framework: "prime" },
+  { name: "Teal 700", hex: "#0e8174", category: "teal", framework: "prime" },
+  { name: "Teal 800", hex: "#0b655b", category: "teal", framework: "prime" },
+  { name: "Teal 900", hex: "#084a42", category: "teal", framework: "prime" },
+
+  // Orange Colors
+  { name: "Orange 50", hex: "#fff8f3", category: "orange", framework: "prime" },
+  { name: "Orange 100", hex: "#feddc7", category: "orange", framework: "prime" },
+  { name: "Orange 200", hex: "#fcc39b", category: "orange", framework: "prime" },
+  { name: "Orange 300", hex: "#fba86f", category: "orange", framework: "prime" },
+  { name: "Orange 400", hex: "#fa8e42", category: "orange", framework: "prime" },
+  { name: "Orange 500", hex: "#f97316", category: "orange", framework: "prime" },
+  { name: "Orange 600", hex: "#d46213", category: "orange", framework: "prime" },
+  { name: "Orange 700", hex: "#ae510f", category: "orange", framework: "prime" },
+  { name: "Orange 800", hex: "#893f0c", category: "orange", framework: "prime" },
+  { name: "Orange 900", hex: "#642e09", category: "orange", framework: "prime" },
+
+  // BlueGray Colors
+  { name: "BlueGray 50", hex: "#f7f8f9", category: "bluegray", framework: "prime" },
+  { name: "BlueGray 100", hex: "#dadee3", category: "bluegray", framework: "prime" },
+  { name: "BlueGray 200", hex: "#bcc3cd", category: "bluegray", framework: "prime" },
+  { name: "BlueGray 300", hex: "#9fa9b7", category: "bluegray", framework: "prime" },
+  { name: "BlueGray 400", hex: "#818ea1", category: "bluegray", framework: "prime" },
+  { name: "BlueGray 500", hex: "#64748b", category: "bluegray", framework: "prime" },
+  { name: "BlueGray 600", hex: "#556376", category: "bluegray", framework: "prime" },
+  { name: "BlueGray 700", hex: "#465161", category: "bluegray", framework: "prime" },
+  { name: "BlueGray 800", hex: "#37404c", category: "bluegray", framework: "prime" },
+  { name: "BlueGray 900", hex: "#282e38", category: "bluegray", framework: "prime" },
+
+  // Purple Colors
+  { name: "Purple 50", hex: "#fbf7ff", category: "purple", framework: "prime" },
+  { name: "Purple 100", hex: "#ead6fd", category: "purple", framework: "prime" },
+  { name: "Purple 200", hex: "#dab6fc", category: "purple", framework: "prime" },
+  { name: "Purple 300", hex: "#c996fa", category: "purple", framework: "prime" },
+  { name: "Purple 400", hex: "#b975f9", category: "purple", framework: "prime" },
+  { name: "Purple 500", hex: "#a855f7", category: "purple", framework: "prime" },
+  { name: "Purple 600", hex: "#8f48d2", category: "purple", framework: "prime" },
+  { name: "Purple 700", hex: "#763cad", category: "purple", framework: "prime" },
+  { name: "Purple 800", hex: "#5c2f88", category: "purple", framework: "prime" },
+  { name: "Purple 900", hex: "#432263", category: "purple", framework: "prime" },
+
+  // Red Colors
+  { name: "Red 50", hex: "#fff5f5", category: "red", framework: "prime" },
+  { name: "Red 100", hex: "#ffd0ce", category: "red", framework: "prime" },
+  { name: "Red 200", hex: "#ffaca7", category: "red", framework: "prime" },
+  { name: "Red 300", hex: "#ff8780", category: "red", framework: "prime" },
+  { name: "Red 400", hex: "#ff6259", category: "red", framework: "prime" },
+  { name: "Red 500", hex: "#ff3d32", category: "red", framework: "prime" },
+  { name: "Red 600", hex: "#d9342b", category: "red", framework: "prime" },
+  { name: "Red 700", hex: "#b32b23", category: "red", framework: "prime" },
+  { name: "Red 800", hex: "#8c221c", category: "red", framework: "prime" },
+  { name: "Red 900", hex: "#661814", category: "red", framework: "prime" },
+
+  // Primary Colors
+  { name: "Primary 50", hex: "#f3fbfd", category: "primary", framework: "prime" },
+  { name: "Primary 100", hex: "#c3edf5", category: "primary", framework: "prime" },
+  { name: "Primary 200", hex: "#94e0ed", category: "primary", framework: "prime" },
+  { name: "Primary 300", hex: "#65d2e4", category: "primary", framework: "prime" },
+  { name: "Primary 400", hex: "#35c4dc", category: "primary", framework: "prime" },
+  { name: "Primary 500", hex: "#06b6d4", category: "primary", framework: "prime" },
+  { name: "Primary 600", hex: "#059bb4", category: "primary", framework: "prime" },
+  { name: "Primary 700", hex: "#047f94", category: "primary", framework: "prime" },
+  { name: "Primary 800", hex: "#036475", category: "primary", framework: "prime" },
+  { name: "Primary 900", hex: "#024955", category: "primary", framework: "prime" }
 ];

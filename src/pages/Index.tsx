@@ -4,18 +4,22 @@ import ColorCard from "@/components/ColorCard";
 import SearchInput from "@/components/SearchInput";
 import FrameworkSelect from "@/components/FrameworkSelect";
 import ShadeSelect from "@/components/ShadeSelect";
+import ThemeSelect from "@/components/ThemeSelect";
 
 const Index = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedFramework, setSelectedFramework] = useState("all");
   const [selectedShade, setSelectedShade] = useState("all");
+  const [selectedTheme, setSelectedTheme] = useState("light");
 
   const filteredColors = colors.filter(
     (color) =>
       (selectedFramework === "all" || color.framework === selectedFramework) &&
       (selectedShade === "all" || color.name.split(" ")[0] === selectedShade) &&
       (color.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        color.hex.toLowerCase().includes(searchTerm.toLowerCase()))
+        color.hex.toLowerCase().includes(searchTerm.toLowerCase())) &&
+      (!color.name.toLowerCase().includes("dark-") || selectedTheme === "dark") &&
+      (!color.name.toLowerCase().includes("light-") || selectedTheme === "light")
   );
 
   // Calculate unique shade categories for the selected framework
@@ -86,6 +90,12 @@ const Index = () => {
             onChange={setSelectedShade}
             framework={selectedFramework}
           />
+          {selectedFramework === "spectrum" && (
+            <ThemeSelect
+              value={selectedTheme}
+              onChange={setSelectedTheme}
+            />
+          )}
           <SearchInput value={searchTerm} onChange={setSearchTerm} />
         </div>
 

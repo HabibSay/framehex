@@ -12,15 +12,25 @@ const Index = () => {
   const [selectedShade, setSelectedShade] = useState("all");
   const [selectedTheme, setSelectedTheme] = useState("light");
 
-  const filteredColors = colors.filter(
-    (color) =>
-      (selectedFramework === "all" || color.framework === selectedFramework) &&
-      (selectedShade === "all" || color.name.split(" ")[0] === selectedShade) &&
-      (color.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        color.hex.toLowerCase().includes(searchTerm.toLowerCase())) &&
-      (!color.name.toLowerCase().includes("dark-") || selectedTheme === "dark") &&
-      (!color.name.toLowerCase().includes("light-") || selectedTheme === "light")
-  );
+  const filteredColors = colors.filter((color) => {
+    // Basic filtering conditions
+    const frameworkMatch = selectedFramework === "all" || color.framework === selectedFramework;
+    const shadeMatch = selectedShade === "all" || color.name.split(" ")[0] === selectedShade;
+    const searchMatch = color.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      color.hex.toLowerCase().includes(searchTerm.toLowerCase());
+
+    // Special handling for Spectrum colors
+    if (color.framework === "spectrum") {
+      const isLightColor = color.category.startsWith("Light");
+      const isDarkColor = color.category.startsWith("Dark");
+      return frameworkMatch && shadeMatch && searchMatch && 
+        ((selectedTheme === "light" && isLightColor) || 
+         (selectedTheme === "dark" && isDarkColor));
+    }
+
+    // For other frameworks, return based on basic conditions
+    return frameworkMatch && shadeMatch && searchMatch;
+  });
 
   // Calculate unique shade categories for the selected framework
   const getUniqueShadeCategories = () => {

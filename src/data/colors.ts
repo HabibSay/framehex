@@ -5,6 +5,7 @@ import { radixColors } from "./frameworks/radix";
 import { fluentColors } from "./frameworks/fluent";
 import { primeColors } from "./frameworks/prime";
 import { openColors } from "./frameworks/open";
+import { spectrumColors } from "./frameworks/spectrum";
 
 export interface ColorData {
   name: string;
@@ -27,6 +28,7 @@ export const colors: ColorData[] = [
   ...fluentColors,
   ...primeColors,
   ...openColors,
+  ...spectrumColors,
   
   // Evergreen Colors
   { name: "Blue 500", hex: "#1070ca", category: "primary", framework: "evergreen" },

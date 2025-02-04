@@ -7,7 +7,7 @@ import ShadeSelect from "@/components/ShadeSelect";
 import ThemeSelect from "@/components/ThemeSelect";
 import { Button } from "@/components/ui/button";
 
-const ITEMS_PER_PAGE = 50; // Number of color groups to show initially
+const ITEMS_PER_PAGE = 20; // 4 rows × 5 colors per row
 
 const Index = () => {
   const [searchTerm, setSearchTerm] = useState("");
@@ -57,11 +57,17 @@ const Index = () => {
     return acc;
   }, {} as Record<string, typeof filteredColors>);
 
-  // Get sorted entries for consistent ordering
-  const sortedEntries = Object.entries(groupedColors).sort(([a], [b]) => a.localeCompare(b));
+  // Get sorted entries and randomize them if showing all frameworks
+  const sortedEntries = Object.entries(groupedColors)
+    .sort(([a], [b]) => a.localeCompare(b));
+  
+  // Randomize the order when showing all frameworks
+  const randomizedEntries = selectedFramework === "all" 
+    ? [...sortedEntries].sort(() => Math.random() - 0.5)
+    : sortedEntries;
   
   // Slice the entries based on the current visibleItems count
-  const visibleEntries = sortedEntries.slice(0, visibleItems);
+  const visibleEntries = randomizedEntries.slice(0, visibleItems);
 
   const handleLoadMore = () => {
     setVisibleItems(prev => prev + ITEMS_PER_PAGE);
@@ -137,7 +143,7 @@ const Index = () => {
           </div>
         ))}
 
-        {sortedEntries.length > visibleItems && (
+        {randomizedEntries.length > visibleItems && (
           <div className="flex justify-center mt-8 mb-12">
             <Button
               onClick={handleLoadMore}

@@ -7,14 +7,15 @@ import ShadeSelect from "@/components/ShadeSelect";
 import ThemeSelect from "@/components/ThemeSelect";
 import { Button } from "@/components/ui/button";
 
-const ITEMS_PER_PAGE = 20; // 4 rows × 5 colors per row
+const INITIAL_RANDOM_COLORS = 20; // 4 rows × 5 colors per row
+const LOAD_MORE_COUNT = 5; // Number of additional colors to load
 
 const Index = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedFramework, setSelectedFramework] = useState("all");
   const [selectedShade, setSelectedShade] = useState("all");
   const [selectedTheme, setSelectedTheme] = useState("light");
-  const [visibleItems, setVisibleItems] = useState(ITEMS_PER_PAGE);
+  const [randomColorsCount, setRandomColorsCount] = useState(INITIAL_RANDOM_COLORS);
 
   const filteredColors = colors.filter((color) => {
     // Basic filtering conditions
@@ -49,28 +50,37 @@ const Index = () => {
 
   // Group colors by their base name (without the shade number)
   const groupedColors = filteredColors.reduce((acc, color) => {
-    const baseName = color.name.split(" ")[0];
-    if (!acc[baseName]) {
-      acc[baseName] = [];
+    if (selectedFramework === "all") {
+      // When "All Frameworks" is selected, put everything under "Random Colors"
+      if (!acc["Random Colors"]) {
+        acc["Random Colors"] = [];
+      }
+      acc["Random Colors"].push(color);
+    } else {
+      const baseName = color.name.split(" ")[0];
+      if (!acc[baseName]) {
+        acc[baseName] = [];
+      }
+      acc[baseName].push(color);
     }
-    acc[baseName].push(color);
     return acc;
   }, {} as Record<string, typeof filteredColors>);
 
-  // Get sorted entries and randomize them if showing all frameworks
-  const sortedEntries = Object.entries(groupedColors)
-    .sort(([a], [b]) => a.localeCompare(b));
+  // Get sorted entries
+  const sortedEntries = Object.entries(groupedColors).sort(([a], [b]) => a.localeCompare(b));
   
-  // Randomize the order when showing all frameworks
-  const randomizedEntries = selectedFramework === "all" 
-    ? [...sortedEntries].sort(() => Math.random() - 0.5)
-    : sortedEntries;
-  
-  // Slice the entries based on the current visibleItems count
-  const visibleEntries = randomizedEntries.slice(0, visibleItems);
+  // Process entries based on framework selection
+  const processedEntries = sortedEntries.map(([category, colorList]) => {
+    if (category === "Random Colors") {
+      // Shuffle the color list and take the first randomColorsCount items
+      const shuffledColors = [...colorList].sort(() => Math.random() - 0.5).slice(0, randomColorsCount);
+      return [category, shuffledColors];
+    }
+    return [category, colorList];
+  });
 
   const handleLoadMore = () => {
-    setVisibleItems(prev => prev + ITEMS_PER_PAGE);
+    setRandomColorsCount(prev => prev + LOAD_MORE_COUNT);
   };
 
   const selectedFrameworkData = frameworks.find(f => f.id === selectedFramework);
@@ -129,7 +139,7 @@ const Index = () => {
           <SearchInput value={searchTerm} onChange={setSearchTerm} />
         </div>
 
-        {visibleEntries.map(([baseName, colorGroup]) => (
+        {processedEntries.map(([baseName, colorGroup]) => (
           <div key={baseName} className="mb-12">
             <h2 className="text-2xl font-semibold text-gray-800 mb-4">{baseName}</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
@@ -143,7 +153,7 @@ const Index = () => {
           </div>
         ))}
 
-        {randomizedEntries.length > visibleItems && (
+        {selectedFramework === "all" && filteredColors.length > randomColorsCount && (
           <div className="flex justify-center mt-8 mb-12">
             <Button
               onClick={handleLoadMore}

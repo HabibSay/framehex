@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { colors, frameworks } from "@/data/colors";
+import { colors, frameworks, type ColorData } from "@/data/colors";
 import ColorCard from "@/components/ColorCard";
 import SearchInput from "@/components/SearchInput";
 import FrameworkSelect from "@/components/FrameworkSelect";
@@ -9,6 +9,8 @@ import { Button } from "@/components/ui/button";
 
 const INITIAL_RANDOM_COLORS = 20; // 4 rows × 5 colors per row
 const LOAD_MORE_COUNT = 5; // Number of additional colors to load
+
+type GroupedColors = Record<string, ColorData[]>;
 
 const Index = () => {
   const [searchTerm, setSearchTerm] = useState("");
@@ -49,7 +51,7 @@ const Index = () => {
   };
 
   // Group colors by their base name (without the shade number)
-  const groupedColors = filteredColors.reduce((acc, color) => {
+  const groupedColors = filteredColors.reduce<GroupedColors>((acc, color) => {
     if (selectedFramework === "all") {
       // When "All Frameworks" is selected, put everything under "Random Colors"
       if (!acc["Random Colors"]) {
@@ -64,13 +66,13 @@ const Index = () => {
       acc[baseName].push(color);
     }
     return acc;
-  }, {} as Record<string, typeof filteredColors>);
+  }, {});
 
   // Get sorted entries
   const sortedEntries = Object.entries(groupedColors).sort(([a], [b]) => a.localeCompare(b));
   
   // Process entries based on framework selection
-  const processedEntries = sortedEntries.map(([category, colorList]) => {
+  const processedEntries = sortedEntries.map(([category, colorList]): [string, ColorData[]] => {
     if (category === "Random Colors") {
       // Shuffle the color list and take the first randomColorsCount items
       const shuffledColors = [...colorList].sort(() => Math.random() - 0.5).slice(0, randomColorsCount);

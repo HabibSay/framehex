@@ -21,8 +21,8 @@ const Index = () => {
 
     // Special handling for Spectrum colors
     if (color.framework === "spectrum") {
-      const isLightColor = color.category.startsWith("Light");
-      const isDarkColor = color.category.startsWith("Dark");
+      const isLightColor = color.category.startsWith("Light/");
+      const isDarkColor = color.category.startsWith("Dark/");
       return frameworkMatch && shadeMatch && searchMatch && 
         ((selectedTheme === "light" && isLightColor) || 
          (selectedTheme === "dark" && isDarkColor));

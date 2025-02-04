@@ -5,12 +5,16 @@ import SearchInput from "@/components/SearchInput";
 import FrameworkSelect from "@/components/FrameworkSelect";
 import ShadeSelect from "@/components/ShadeSelect";
 import ThemeSelect from "@/components/ThemeSelect";
+import { Button } from "@/components/ui/button";
+
+const ITEMS_PER_PAGE = 50; // Number of color groups to show initially
 
 const Index = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedFramework, setSelectedFramework] = useState("all");
   const [selectedShade, setSelectedShade] = useState("all");
   const [selectedTheme, setSelectedTheme] = useState("light");
+  const [visibleItems, setVisibleItems] = useState(ITEMS_PER_PAGE);
 
   const filteredColors = colors.filter((color) => {
     // Basic filtering conditions
@@ -52,6 +56,16 @@ const Index = () => {
     acc[baseName].push(color);
     return acc;
   }, {} as Record<string, typeof filteredColors>);
+
+  // Get sorted entries for consistent ordering
+  const sortedEntries = Object.entries(groupedColors).sort(([a], [b]) => a.localeCompare(b));
+  
+  // Slice the entries based on the current visibleItems count
+  const visibleEntries = sortedEntries.slice(0, visibleItems);
+
+  const handleLoadMore = () => {
+    setVisibleItems(prev => prev + ITEMS_PER_PAGE);
+  };
 
   const selectedFrameworkData = frameworks.find(f => f.id === selectedFramework);
 
@@ -109,7 +123,7 @@ const Index = () => {
           <SearchInput value={searchTerm} onChange={setSearchTerm} />
         </div>
 
-        {Object.entries(groupedColors).map(([baseName, colorGroup]) => (
+        {visibleEntries.map(([baseName, colorGroup]) => (
           <div key={baseName} className="mb-12">
             <h2 className="text-2xl font-semibold text-gray-800 mb-4">{baseName}</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
@@ -122,6 +136,18 @@ const Index = () => {
             </div>
           </div>
         ))}
+
+        {sortedEntries.length > visibleItems && (
+          <div className="flex justify-center mt-8 mb-12">
+            <Button
+              onClick={handleLoadMore}
+              variant="outline"
+              className="px-6 py-2"
+            >
+              Load More Colors
+            </Button>
+          </div>
+        )}
 
         {filteredColors.length === 0 && (
           <div className="text-center text-gray-500 mt-8">

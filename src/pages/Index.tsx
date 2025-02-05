@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { colors, frameworks, type ColorData } from "@/data/colors";
 import ColorCard from "@/components/ColorCard";
 import SearchInput from "@/components/SearchInput";
@@ -71,16 +71,18 @@ const Index = () => {
 
   // Get sorted entries
   const sortedEntries = Object.entries(groupedColors).sort(([a], [b]) => a.localeCompare(b));
-  
-  // Process entries based on framework selection
-  const processedEntries = sortedEntries.map(([category, colorList]): [string, ColorData[]] => {
-    if (category === "Random Colors") {
+
+  useEffect(() => {
+    if (selectedFramework === "all" && groupedColors["Random Colors"]) {
+      const colorList = groupedColors["Random Colors"];
+      
       if (existingRandomColors.length === 0) {
         // Initial load - shuffle all colors and store them
-        const shuffledColors = [...colorList].sort(() => Math.random() - 0.5).slice(0, randomColorsCount);
+        const shuffledColors = [...colorList]
+          .sort(() => Math.random() - 0.5)
+          .slice(0, randomColorsCount);
         setExistingRandomColors(shuffledColors);
-        return [category, shuffledColors];
-      } else {
+      } else if (randomColorsCount > existingRandomColors.length) {
         // Load more - keep existing colors and only shuffle new ones
         const remainingColors = colorList.filter(
           color => !existingRandomColors.some(
@@ -92,10 +94,15 @@ const Index = () => {
         const newRandomColors = [...remainingColors]
           .sort(() => Math.random() - 0.5)
           .slice(0, randomColorsCount - existingRandomColors.length);
-        const combinedColors = [...existingRandomColors, ...newRandomColors];
-        setExistingRandomColors(combinedColors);
-        return [category, combinedColors];
+        setExistingRandomColors([...existingRandomColors, ...newRandomColors]);
       }
+    }
+  }, [selectedFramework, randomColorsCount, groupedColors]);
+  
+  // Process entries based on framework selection
+  const processedEntries = sortedEntries.map(([category, colorList]): [string, ColorData[]] => {
+    if (category === "Random Colors") {
+      return [category, existingRandomColors];
     }
     return [category, colorList];
   });

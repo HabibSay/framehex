@@ -20,6 +20,12 @@ const Index = () => {
   const [randomColorsCount, setRandomColorsCount] = useState(INITIAL_RANDOM_COLORS);
   const [existingRandomColors, setExistingRandomColors] = useState<ColorData[]>([]);
 
+  // Handle framework change
+  const handleFrameworkChange = (framework: string) => {
+    setSelectedFramework(framework);
+    setSelectedShade("all"); // Reset shade to "all" when framework changes
+  };
+
   const filteredColors = colors.filter((color) => {
     // Basic filtering conditions
     const frameworkMatch = selectedFramework === "all" || color.framework === selectedFramework;
@@ -151,7 +157,7 @@ const Index = () => {
         <div className="mb-8 flex flex-col sm:flex-row justify-center items-center gap-4">
           <FrameworkSelect
             value={selectedFramework}
-            onChange={setSelectedFramework}
+            onChange={handleFrameworkChange}
           />
           <ShadeSelect
             value={selectedShade}

@@ -18,6 +18,7 @@ const Index = () => {
   const [selectedShade, setSelectedShade] = useState("all");
   const [selectedTheme, setSelectedTheme] = useState("light");
   const [randomColorsCount, setRandomColorsCount] = useState(INITIAL_RANDOM_COLORS);
+  const [existingRandomColors, setExistingRandomColors] = useState<ColorData[]>([]);
 
   const filteredColors = colors.filter((color) => {
     // Basic filtering conditions
@@ -74,9 +75,27 @@ const Index = () => {
   // Process entries based on framework selection
   const processedEntries = sortedEntries.map(([category, colorList]): [string, ColorData[]] => {
     if (category === "Random Colors") {
-      // Shuffle the color list and take the first randomColorsCount items
-      const shuffledColors = [...colorList].sort(() => Math.random() - 0.5).slice(0, randomColorsCount);
-      return [category, shuffledColors];
+      if (existingRandomColors.length === 0) {
+        // Initial load - shuffle all colors and store them
+        const shuffledColors = [...colorList].sort(() => Math.random() - 0.5).slice(0, randomColorsCount);
+        setExistingRandomColors(shuffledColors);
+        return [category, shuffledColors];
+      } else {
+        // Load more - keep existing colors and only shuffle new ones
+        const remainingColors = colorList.filter(
+          color => !existingRandomColors.some(
+            existing => existing.framework === color.framework && 
+                       existing.name === color.name && 
+                       existing.hex === color.hex
+          )
+        );
+        const newRandomColors = [...remainingColors]
+          .sort(() => Math.random() - 0.5)
+          .slice(0, randomColorsCount - existingRandomColors.length);
+        const combinedColors = [...existingRandomColors, ...newRandomColors];
+        setExistingRandomColors(combinedColors);
+        return [category, combinedColors];
+      }
     }
     return [category, colorList];
   });

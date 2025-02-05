@@ -1,4 +1,3 @@
-
 import { toast } from "sonner";
 import { ColorData } from "@/data/colors";
 import {
@@ -60,7 +59,7 @@ const ColorCard = ({ color }: ColorCardProps) => {
       </div>
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="sm:max-w-[900px] h-[80vh] flex flex-col">
+        <DialogContent className="sm:max-w-[700px] h-[80vh] flex flex-col">
           <DialogHeader>
             <DialogTitle className="text-2xl font-bold">{color.name}</DialogTitle>
           </DialogHeader>
@@ -68,7 +67,7 @@ const ColorCard = ({ color }: ColorCardProps) => {
           <div className="flex-1 overflow-y-auto">
             <div className="flex gap-6">
               {/* Left side - Color Preview */}
-              <div className="w-1/3 space-y-4 sticky top-0">
+              <div className="w-2/3 space-y-4 sticky top-0">
                 <div 
                   className="w-full aspect-square rounded-lg shadow-inner"
                   style={{ backgroundColor: color.hex }}
@@ -85,7 +84,7 @@ const ColorCard = ({ color }: ColorCardProps) => {
               </div>
 
               {/* Right side - Information */}
-              <div className="w-2/3 space-y-6">
+              <div className="w-1/3 space-y-6">
                 <div>
                   <h4 className="text-sm font-medium text-gray-500">Framework Source</h4>
                   <p className="mt-1 text-lg capitalize">{color.framework}</p>

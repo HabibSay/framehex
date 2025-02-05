@@ -60,109 +60,112 @@ const ColorCard = ({ color }: ColorCardProps) => {
       </div>
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="sm:max-w-[500px]">
+        <DialogContent className="sm:max-w-[900px] h-[80vh] flex flex-col">
           <DialogHeader>
             <DialogTitle className="text-2xl font-bold">{color.name}</DialogTitle>
           </DialogHeader>
           
-          <div className="space-y-6 py-4">
-            {/* Big color preview */}
-            <div 
-              className="w-full h-40 rounded-lg shadow-inner"
-              style={{ backgroundColor: color.hex }}
-            />
-            
-            {/* Color information */}
-            <div className="space-y-4">
-              <div>
-                <h4 className="text-sm font-medium text-gray-500">Framework Source</h4>
-                <p className="mt-1 text-lg capitalize">{color.framework}</p>
-              </div>
-              
-              <div>
-                <h4 className="text-sm font-medium text-gray-500">Category</h4>
-                <p className="mt-1 text-lg capitalize">{color.category}</p>
-              </div>
-
-              <div>
-                <h4 className="text-sm font-medium text-gray-500">Hex Code</h4>
+          <div className="flex-1 overflow-y-auto">
+            <div className="flex gap-6">
+              {/* Left side - Color Preview */}
+              <div className="w-1/3 space-y-4 sticky top-0">
                 <div 
-                  className="mt-1 text-lg font-mono bg-gray-100 p-2 rounded cursor-pointer hover:bg-gray-200 transition-colors"
-                  onClick={copyToClipboard}
-                >
-                  {color.hex}
+                  className="w-full aspect-square rounded-lg shadow-inner"
+                  style={{ backgroundColor: color.hex }}
+                />
+                <div>
+                  <h4 className="text-sm font-medium text-gray-500">Hex Code</h4>
+                  <div 
+                    className="mt-1 text-lg font-mono bg-gray-100 p-2 rounded cursor-pointer hover:bg-gray-200 transition-colors"
+                    onClick={copyToClipboard}
+                  >
+                    {color.hex}
+                  </div>
                 </div>
               </div>
 
-              <div>
-                <h4 className="text-sm font-medium text-gray-500">Live Examples</h4>
-                <div className="mt-3 space-y-4">
-                  {/* Example 1: Text Color */}
-                  <div className="rounded-lg border p-4">
-                    <h5 className="text-sm font-medium text-gray-500 mb-2">Text Color</h5>
-                    <p style={{ color: color.hex }} className="text-lg font-medium">
-                      This is how your text would look using this color
-                    </p>
-                  </div>
+              {/* Right side - Information */}
+              <div className="w-2/3 space-y-6">
+                <div>
+                  <h4 className="text-sm font-medium text-gray-500">Framework Source</h4>
+                  <p className="mt-1 text-lg capitalize">{color.framework}</p>
+                </div>
+                
+                <div>
+                  <h4 className="text-sm font-medium text-gray-500">Category</h4>
+                  <p className="mt-1 text-lg capitalize">{color.category}</p>
+                </div>
 
-                  {/* Example 2: Background with Contrasting Text */}
-                  <div 
-                    className="rounded-lg p-4"
-                    style={{ 
-                      backgroundColor: color.hex,
-                    }}
-                  >
-                    <h5 className="text-sm font-medium mb-2" style={{ color: textColor }}>
-                      Background Color
-                    </h5>
-                    <p className="text-lg" style={{ color: textColor }}>
-                      Text with proper contrast on this background
-                    </p>
-                  </div>
+                <div>
+                  <h4 className="text-sm font-medium text-gray-500">Live Examples</h4>
+                  <div className="mt-3 space-y-4">
+                    {/* Example 1: Text Color */}
+                    <div className="rounded-lg border p-4">
+                      <h5 className="text-sm font-medium text-gray-500 mb-2">Text Color</h5>
+                      <p style={{ color: color.hex }} className="text-lg font-medium">
+                        This is how your text would look using this color
+                      </p>
+                    </div>
 
-                  {/* Example 3: Border and Accent */}
-                  <div className="rounded-lg border p-4">
-                    <h5 className="text-sm font-medium text-gray-500 mb-2">Border & Accent</h5>
+                    {/* Example 2: Background with Contrasting Text */}
                     <div 
-                      className="p-3 rounded-lg transition-all duration-300"
+                      className="rounded-lg p-4"
                       style={{ 
-                        border: `2px solid ${color.hex}`,
-                        boxShadow: `0 2px 4px ${color.hex}40`
+                        backgroundColor: color.hex,
                       }}
                     >
-                      <p className="text-gray-600">
-                        Example of using the color for borders and subtle shadows
+                      <h5 className="text-sm font-medium mb-2" style={{ color: textColor }}>
+                        Background Color
+                      </h5>
+                      <p className="text-lg" style={{ color: textColor }}>
+                        Text with proper contrast on this background
                       </p>
+                    </div>
+
+                    {/* Example 3: Border and Accent */}
+                    <div className="rounded-lg border p-4">
+                      <h5 className="text-sm font-medium text-gray-500 mb-2">Border & Accent</h5>
+                      <div 
+                        className="p-3 rounded-lg transition-all duration-300"
+                        style={{ 
+                          border: `2px solid ${color.hex}`,
+                          boxShadow: `0 2px 4px ${color.hex}40`
+                        }}
+                      >
+                        <p className="text-gray-600">
+                          Example of using the color for borders and subtle shadows
+                        </p>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
 
-              <div>
-                <h4 className="text-sm font-medium text-gray-500">Suggested Uses</h4>
-                <ul className="mt-1 list-disc list-inside space-y-1">
-                  {color.category === "primary" && (
-                    <>
-                      <li>Primary buttons and CTAs</li>
-                      <li>Main navigation elements</li>
-                      <li>Important UI highlights</li>
-                    </>
-                  )}
-                  {color.category === "neutral" && (
-                    <>
-                      <li>Text and typography</li>
-                      <li>Backgrounds and borders</li>
-                      <li>Secondary UI elements</li>
-                    </>
-                  )}
-                  {color.category === "feedback" && (
-                    <>
-                      <li>Status indicators</li>
-                      <li>Alert messages</li>
-                      <li>System feedback</li>
-                    </>
-                  )}
-                </ul>
+                <div>
+                  <h4 className="text-sm font-medium text-gray-500">Suggested Uses</h4>
+                  <ul className="mt-1 list-disc list-inside space-y-1">
+                    {color.category === "primary" && (
+                      <>
+                        <li>Primary buttons and CTAs</li>
+                        <li>Main navigation elements</li>
+                        <li>Important UI highlights</li>
+                      </>
+                    )}
+                    {color.category === "neutral" && (
+                      <>
+                        <li>Text and typography</li>
+                        <li>Backgrounds and borders</li>
+                        <li>Secondary UI elements</li>
+                      </>
+                    )}
+                    {color.category === "feedback" && (
+                      <>
+                        <li>Status indicators</li>
+                        <li>Alert messages</li>
+                        <li>System feedback</li>
+                      </>
+                    )}
+                  </ul>
+                </div>
               </div>
             </div>
           </div>
@@ -173,3 +176,4 @@ const ColorCard = ({ color }: ColorCardProps) => {
 };
 
 export default ColorCard;
+

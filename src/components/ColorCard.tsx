@@ -64,10 +64,10 @@ const ColorCard = ({ color }: ColorCardProps) => {
             <DialogTitle className="text-2xl font-bold">{color.name}</DialogTitle>
           </DialogHeader>
           
-          <div className="flex-1 overflow-y-auto h-screen">
+          <div className="flex h-screen overflow-hidden">
             <div className="flex gap-6 h-full">
               {/* Left side - Color Preview */}
-              <div className="w-2/4 space-y-4 sticky top-0 self-start">
+              <div className="w-2/4 space-y-4 sticky top-0 h-screen overflow-y-auto p-4 bg-white">
                 <div 
                   className="w-full aspect-square rounded-lg shadow-inner"
                   style={{ backgroundColor: color.hex }}
@@ -84,7 +84,7 @@ const ColorCard = ({ color }: ColorCardProps) => {
               </div>
 
               {/* Right side - Information */}
-              <div className="w-2/4 space-y-6">
+              <div className="w-2/4 space-y-6 overflow-y-auto p-4">
                 <div>
                   <h4 className="text-sm font-medium text-gray-500">Framework Source</h4>
                   <p className="mt-1 text-lg capitalize">{color.framework}</p>

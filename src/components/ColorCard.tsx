@@ -95,6 +95,50 @@ const ColorCard = ({ color }: ColorCardProps) => {
               </div>
 
               <div>
+                <h4 className="text-sm font-medium text-gray-500">Live Examples</h4>
+                <div className="mt-3 space-y-4">
+                  {/* Example 1: Text Color */}
+                  <div className="rounded-lg border p-4">
+                    <h5 className="text-sm font-medium text-gray-500 mb-2">Text Color</h5>
+                    <p style={{ color: color.hex }} className="text-lg font-medium">
+                      This is how your text would look using this color
+                    </p>
+                  </div>
+
+                  {/* Example 2: Background with Contrasting Text */}
+                  <div 
+                    className="rounded-lg p-4"
+                    style={{ 
+                      backgroundColor: color.hex,
+                    }}
+                  >
+                    <h5 className="text-sm font-medium mb-2" style={{ color: textColor }}>
+                      Background Color
+                    </h5>
+                    <p className="text-lg" style={{ color: textColor }}>
+                      Text with proper contrast on this background
+                    </p>
+                  </div>
+
+                  {/* Example 3: Border and Accent */}
+                  <div className="rounded-lg border p-4">
+                    <h5 className="text-sm font-medium text-gray-500 mb-2">Border & Accent</h5>
+                    <div 
+                      className="p-3 rounded-lg transition-all duration-300"
+                      style={{ 
+                        border: `2px solid ${color.hex}`,
+                        boxShadow: `0 2px 4px ${color.hex}40`
+                      }}
+                    >
+                      <p className="text-gray-600">
+                        Example of using the color for borders and subtle shadows
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
                 <h4 className="text-sm font-medium text-gray-500">Suggested Uses</h4>
                 <ul className="mt-1 list-disc list-inside space-y-1">
                   {color.category === "primary" && (
@@ -129,4 +173,3 @@ const ColorCard = ({ color }: ColorCardProps) => {
 };
 
 export default ColorCard;
-

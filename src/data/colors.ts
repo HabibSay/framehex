@@ -1,8 +1,8 @@
+
 import { materialColors } from "./frameworks/material";
 import { chakraColors } from "./frameworks/chakra";
 import { tailwindColors } from "./frameworks/tailwind";
 import { radixColors } from "./frameworks/radix";
-import { fluentColors } from "./frameworks/fluent";
 import { primeColors } from "./frameworks/prime";
 import { openColors } from "./frameworks/open";
 import { spectrumColors } from "./frameworks/spectrum";
@@ -25,7 +25,6 @@ export const colors: ColorData[] = [
   ...chakraColors,
   ...tailwindColors,
   ...radixColors,
-  ...fluentColors,
   ...primeColors,
   ...openColors,
   ...spectrumColors,
@@ -95,7 +94,6 @@ export const frameworks: Framework[] = [
   { id: "material", name: "Material UI", sourceUrl: "https://mui.com/material-ui/customization/color/" },
   { id: "chakra", name: "Chakra UI", sourceUrl: "https://www.chakra-ui.com/docs/theming/colors" },
   { id: "radix", name: "Radix UI", sourceUrl: "https://www.radix-ui.com/colors" },
-  { id: "fluent", name: "Fluent UI", sourceUrl: "https://react.fluentui.dev/?path=/docs/theme-colors--docs" },
   { id: "prime", name: "PrimeReact", sourceUrl: "https://primereact.org/colors/" },
   { id: "open", name: "Open Color", sourceUrl: "https://yeun.github.io/open-color/" },
   { id: "spectrum", name: "React Spectrum", sourceUrl: "https://react-spectrum.adobe.com/react-spectrum/styling.html#color-values" },

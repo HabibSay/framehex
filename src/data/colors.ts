@@ -97,6 +97,6 @@ export const frameworks: Framework[] = [
   { id: "prime", name: "PrimeReact", sourceUrl: "https://primereact.org/colors/" },
   { id: "open", name: "Open Color", sourceUrl: "https://yeun.github.io/open-color/" },
   { id: "spectrum", name: "React Spectrum", sourceUrl: "https://react-spectrum.adobe.com/react-spectrum/styling.html#color-values" },
-  { id: "tocas", name: "Tocas UI", sourceUrl: "https://tocas-ui.com/5.0/en-us/colors.html" },
-  { id: "grommet", name: "Grommet", sourceUrl: "https://v2.grommet.io/color" }
+  { id: "tocas", name: "Tocas UI", sourceUrl: "https://tocas-ui.com/5.0/en-us/colors.html" }
 ];
+

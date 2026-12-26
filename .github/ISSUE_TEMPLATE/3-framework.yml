@@ -1,0 +1,35 @@
+name: New framework
+description: Suggest a UI framework whose colors should be on the wall
+labels: [enhancement]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Name of the framework
+    validations:
+      required: true
+  - type: input
+    id: package
+    attributes:
+      label: npm package that contains the colors
+      placeholder: "@mantine/core"
+    validations:
+      required: true
+  - type: input
+    id: docs
+    attributes:
+      label: Page that documents the colors
+      placeholder: https://mantine.dev/theming/colors/
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: License of the package
+      placeholder: MIT
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Your help
+      options:
+        - label: I would like to add it myself

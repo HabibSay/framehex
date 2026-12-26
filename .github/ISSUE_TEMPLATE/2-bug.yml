@@ -1,0 +1,25 @@
+name: Something does not work
+description: The site shows an error, or does not do what you expect
+labels: [bug]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happens?
+      description: Say what you did, what you saw, and what you expected. A screenshot helps.
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Address of the page
+      placeholder: https://habibsay.github.io/huewall/?view=compare&color=tailwind-blue-500
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Browser and device
+      placeholder: Safari on an iPhone
+    validations:
+      required: true

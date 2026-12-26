@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import Browse from "@/components/Browse";
 import ColorPanel from "@/components/ColorPanel";
 import Compare from "@/components/Compare";
+import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import PaletteTray from "@/components/PaletteTray";
 import { useColorBank } from "@/hooks/useColorBank";
@@ -30,6 +31,7 @@ const Index = () => {
         ) : (
           <Compare selected={selected} matches={matches} onSelect={select} />
         )}
+        <Footer />
       </main>
       <ColorPanel
         color={selected}

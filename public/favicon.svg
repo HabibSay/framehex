@@ -1,9 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-  <clipPath id="tile"><rect width="48" height="48" rx="11" /></clipPath>
-  <g clip-path="url(#tile)">
-    <path fill="#2b7fff" d="M0 0h24v24H0z" />
-    <path fill="#00bc7d" d="M24 0h24v24H24z" />
-    <path fill="#fe9a00" d="M0 24h24v24H0z" />
-    <path fill="#f6339a" d="M24 24h24v24H24z" />
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" shape-rendering="crispEdges">
+<path fill="#ffdf20" d="M0 0h15v9h-15z"/>
+<path fill="#ff8904" d="M0 9h15v9h-15z"/>
+<path fill="#fb2c36" d="M0 18h15v9h-15z"/>
+<path fill="#c70036" d="M0 27h15v9h-15z"/>
+<path fill="#460809" d="M0 36h15v9h-15z"/>
+<path fill="#a2f4fd" d="M30 0h15v9h-15z"/>
+<path fill="#00bcff" d="M30 9h15v9h-15z"/>
+<path fill="#155dfc" d="M30 18h15v9h-15z"/>
+<path fill="#372aac" d="M30 27h15v9h-15z"/>
+<path fill="#1e1a4d" d="M30 36h15v9h-15z"/>
+<path fill="#2b7fff" d="M15 18h15v9h-15z"/>
 </svg>

@@ -7,7 +7,7 @@ process.env.VITE_SITE_URL ??= "";
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  // Set when the site is not at the root of its domain, as on GitHub Pages: "/color-harmony-library"
+  // Set when the site is not at the root of its domain, as on GitHub Pages: "/huewall"
   base: `${process.env.BASE_PATH ?? ""}/`,
   server: {
     host: "::",

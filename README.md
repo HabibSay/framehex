@@ -1,4 +1,6 @@
-# Web UI Framework Color Bank
+# Huewall
+
+https://habibsay.github.io/huewall/
 
 Browse, search and copy the official color palettes of 15 web UI frameworks:
 Tailwind CSS, Material UI, Angular Material, Chakra UI, Radix UI, PrimeReact,
@@ -38,7 +40,7 @@ Pages, Source, "GitHub Actions".
 
 The app is a static site, so any other host works too:
 
-- `BASE_PATH` is the folder the site is in, such as `/color-harmony-library`.
+- `BASE_PATH` is the folder the site is in, such as `/huewall`.
   Leave it out at the root of a domain.
 - `VITE_SITE_URL` is the full address of the site, without a slash at the end.
   Link previews need it to find their image.

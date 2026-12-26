@@ -6,7 +6,7 @@ const NotFound = () => (
     <PageTitle>Page not found</PageTitle>
     <p className="text-lg">There is nothing at this address. It may have been mistyped.</p>
     <Link to="/" className="button flex items-center bg-ink text-ground">
-      Back to the color bank
+      Back to Huewall
     </Link>
   </main>
 );

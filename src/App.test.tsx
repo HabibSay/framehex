@@ -145,10 +145,22 @@ describe("the URL", () => {
     expect(selectedName()).toBe("Blue 500");
   });
 
+  it("shows the selected color in the logo of the browser tab", async () => {
+    const icon = document.head.appendChild(document.createElement("link"));
+    icon.rel = "icon";
+    icon.type = "image/svg+xml";
+    const { unmount } = open("/?color=tailwind-pink-500");
+    expect(decodeURIComponent(icon.href)).toContain('fill="#f6339a"');
+    search("#123456");
+    expect(decodeURIComponent(icon.href)).toContain('fill="#123456"');
+    unmount();
+    icon.remove();
+  });
+
   it("shows a page for unknown addresses", async () => {
     open("/nope");
     expect(title()).toBe("Page not found");
-    await userEvent.click(screen.getByRole("link", { name: "Back to the color bank" }));
+    await userEvent.click(screen.getByRole("link", { name: "Back to Huewall" }));
     expect(title()).toBe(fullTitle);
   });
 });

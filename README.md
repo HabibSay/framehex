@@ -124,6 +124,8 @@ The site is only static files, so any other host works too:
 - Is a color wrong, or a framework missing?
   [Open an issue](https://github.com/HabibSay/huewall/issues).
 - Do you find Huewall useful? Star the repository, so that others can find it.
+- Do you want to support its development?
+  [Become a sponsor](https://github.com/sponsors/HabibSay).
 
 ## License
 

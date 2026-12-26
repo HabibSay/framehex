@@ -124,3 +124,8 @@ The site is only static files, so any other host works too:
 - Is a color wrong, or a framework missing?
   [Open an issue](https://github.com/HabibSay/huewall/issues).
 - Do you find Huewall useful? Star the repository, so that others can find it.
+
+## License
+
+The code of Huewall is under the [MIT license](LICENSE). The palettes stay under
+the licenses of the projects they come from.

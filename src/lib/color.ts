@@ -10,7 +10,7 @@ export const COLOR_FORMATS = [
 
 export type ColorFormat = (typeof COLOR_FORMATS)[number]["id"];
 
-type Triplet = [number, number, number];
+export type Triplet = [number, number, number];
 
 /** Drops trailing zeros: 60.0 -> "60", 0.1880 -> "0.188" */
 const round = (value: number, digits: number) => String(Number(value.toFixed(digits)));
@@ -24,7 +24,7 @@ const hexToLinearRgb = (hex: string) =>
     return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
   }) as Triplet;
 
-const hexToOklab = (hex: string): Triplet => {
+export const hexToOklab = (hex: string): Triplet => {
   const [r, g, b] = hexToLinearRgb(hex);
   const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
   const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
@@ -77,13 +77,17 @@ export const formatColor = (color: ColorData, format: ColorFormat) => {
   }
 };
 
-/** Black or white, whichever has the higher WCAG contrast ratio (always at least 4.5:1) */
-export const getContrastColor = (hex: string) => {
+/** WCAG contrast ratios of white and black text on a color */
+export const getContrastRatios = (hex: string) => {
   const [r, g, b] = hexToLinearRgb(hex);
   const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  const contrastWithBlack = (luminance + 0.05) / 0.05;
-  const contrastWithWhite = 1.05 / (luminance + 0.05);
-  return contrastWithBlack > contrastWithWhite ? "#000000" : "#ffffff";
+  return { white: 1.05 / (luminance + 0.05), black: (luminance + 0.05) / 0.05 };
+};
+
+/** Black or white, whichever is easier to read (always at least 4.5:1) */
+export const getContrastColor = (hex: string) => {
+  const { white, black } = getContrastRatios(hex);
+  return black > white ? "#000000" : "#ffffff";
 };
 
 /**
@@ -97,16 +101,4 @@ export const parseHex = (text: string) => {
     return `#${[...value.slice(1)].map((digit) => digit + digit).join("")}`;
   }
   return null;
-};
-
-/** Closest colors first, compared in OKLab so the order matches what the eye sees */
-export const sortByDistance = (colors: ColorData[], hex: string) => {
-  const target = hexToOklab(hex);
-  return colors
-    .map((color) => {
-      const lab = hexToOklab(color.hex);
-      return { color, distance: Math.hypot(...lab.map((value, i) => value - target[i])) };
-    })
-    .sort((a, b) => a.distance - b.distance)
-    .map(({ color }) => color);
 };

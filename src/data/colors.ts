@@ -28,8 +28,12 @@ export interface Framework {
 // "Deep Purple A100" -> "Deep Purple", "Cool Gray 50" -> "Cool Gray", "Black" -> "Black"
 export const getColorFamily = (name: string) => name.replace(/ A?\d+$/, "");
 
-/** Unique and stable: "tailwind-blue-500", "spectrum-dark-blue-500" */
-export const getColorId = ({ framework, category, name }: ColorData) => {
+/** A color typed by the visitor, as opposed to one from the bank */
+export const CUSTOM_FRAMEWORK = "custom";
+
+/** Unique and stable: "tailwind-blue-500", "spectrum-dark-blue-500", "custom-3b82f6" */
+export const getColorId = ({ framework, category, name, hex }: ColorData) => {
+  if (framework === CUSTOM_FRAMEWORK) return `custom-${hex.slice(1)}`;
   const theme = category.includes("/") ? `${category.split("/")[0]}-` : "";
   return `${framework}-${theme}${name}`.toLowerCase().replace(/ /g, "-");
 };
@@ -66,5 +70,5 @@ export const frameworks: Framework[] = [
 ];
 
 export const getFrameworkName = (id: string) =>
-  frameworks.find((framework) => framework.id === id)?.name ?? id;
+  id === CUSTOM_FRAMEWORK ? "Your color" : (frameworks.find((framework) => framework.id === id)?.name ?? id);
 

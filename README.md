@@ -6,11 +6,16 @@ React Spectrum, Ant Design, Bootstrap, IBM Carbon, Mantine and Tocas UI.
 
 ## Features
 
-- Copy any color as HEX, RGB, HSL, OKLCH or a CSS variable
+- A wall of every color, sorted by everyday names: click a name, a shade or any
+  tile, or move with the arrow keys
+- Copy any color as HEX, RGB, HSL, OKLCH or a CSS variable, and check its
+  contrast with white and black text
 - Search by name, or type a HEX code to find the closest colors
-- Save favorites in the browser and export them as CSS, Tailwind v4 or JSON
-- Card view or compact view, light and dark mode
-- Filters are kept in the URL, so any view can be bookmarked or shared
+- Compare a color with its closest match in every framework
+- Save a palette in the browser and export it as CSS, Tailwind v4 or JSON
+- Light and dark mode
+- The view and the selected color are kept in the URL, so they can be bookmarked
+  or shared
 
 ## Development
 
@@ -39,4 +44,5 @@ as text; none of their code is run. Review the diff and run the tests before
 committing.
 
 To add a framework, describe it in `scripts/update-palettes.mjs` and list it in
-`src/data/colors.ts`.
+`src/data/colors.ts`. Its families find their place on the wall by themselves,
+from their name or their hue (`getZone` in `src/lib/bank.ts`).

@@ -1,6 +1,6 @@
 import { ThemeProvider } from "next-themes";
 import { BrowserRouter, Routes, Route } from "react-router";
-import { Toaster } from "@/components/ui/sonner";
+import Toaster from "@/components/Toaster";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 

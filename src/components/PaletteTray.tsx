@@ -17,14 +17,26 @@ const PaletteTray = ({ palette, onSelect, onRemove, onClear }: PaletteTrayProps)
     aria-label="My palette"
     className="z-10 col-start-1 row-start-2 flex min-w-0 flex-wrap items-center gap-x-5 gap-y-3 self-end bg-field px-4 pb-28 pt-5 desk:sticky desk:bottom-0 desk:row-start-1 desk:px-8 desk:py-3.5"
   >
-    <h2 className="type-wide text-[17px] font-bold">My palette</h2>
+    <div className="flex items-center justify-between max-desk:w-full desk:flex-col desk:items-start">
+      <h2 className="type-wide text-[17px] font-bold leading-[22px]">My palette</h2>
+      {/* Not in the list, which scrolls. On a wide screen it reaches into the padding, to be easier to hit */}
+      {palette.length > 1 && (
+        <button
+          type="button"
+          onClick={onClear}
+          className="h-11 underline underline-offset-[3px] desk:-mb-3.5 desk:h-10 desk:pb-3.5"
+        >
+          Remove all
+        </button>
+      )}
+    </div>
     {palette.length === 0 ? (
       <p className="flex min-h-12 items-center">
         Choose a color, then “Add to my palette”. Export them together from here.
       </p>
     ) : (
       <>
-        <ul className="flex min-w-0 flex-[999_1_300px] flex-wrap gap-1.5 [scrollbar-width:thin] desk:flex-[999_1_140px] desk:flex-nowrap desk:overflow-x-auto">
+        <ul className="flex w-full min-w-0 flex-wrap gap-1.5 [scrollbar-width:thin] desk:flex-[999_1_140px] desk:flex-nowrap desk:overflow-x-auto">
           {palette.map((color) => (
             <li
               key={color.id}
@@ -49,17 +61,6 @@ const PaletteTray = ({ palette, onSelect, onRemove, onClear }: PaletteTrayProps)
               </button>
             </li>
           ))}
-          {palette.length > 1 && (
-            <li className="flex shrink-0">
-              <button
-                type="button"
-                onClick={onClear}
-                className="tile min-h-12 whitespace-nowrap px-2 underline underline-offset-[3px]"
-              >
-                Remove all
-              </button>
-            </li>
-          )}
         </ul>
         <div role="group" aria-label="Copy my palette" className="flex flex-wrap items-center gap-1">
           <span className="mr-1.5">Copy as</span>

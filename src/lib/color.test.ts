@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { colors, getColorId, type ColorData } from "@/data/colors";
-import { formatColor, getContrastColor, hexToRgb, parseHex, sortByDistance } from "./color";
+import { formatColor, getContrastColor, hexToRgb, parseHex } from "./color";
 import { exportPalette } from "./export";
 
 const make = (hex: string, name = "Blue 500"): ColorData => ({ name, hex, category: "primary", framework: "tailwind" });
@@ -51,13 +51,6 @@ describe("parseHex", () => {
   );
 });
 
-describe("sortByDistance", () => {
-  it("puts an exact match first and unrelated colors last", () => {
-    const sorted = sortByDistance([make("#ff0000", "Red 500"), make("#3b82f7", "Blue 501"), make("#3b82f6")], "#3b82f6");
-    expect(sorted.map(({ name }) => name)).toEqual(["Blue 500", "Blue 501", "Red 500"]);
-  });
-});
-
 describe("exportPalette", () => {
   const palette = [make("#3b82f6"), make("#ff0000", "Red 500")];
 
@@ -67,6 +60,11 @@ describe("exportPalette", () => {
       "@theme {\n  --color-tailwind-blue-500: #3b82f6;\n  --color-tailwind-red-500: #ff0000;\n}"
     );
     expect(JSON.parse(exportPalette(palette, "json"))).toEqual({ "tailwind-blue-500": "#3b82f6", "tailwind-red-500": "#ff0000" });
+  });
+
+  it("names a typed color after its code", () => {
+    const typed = { name: "#ff5722", hex: "#ff5722", category: "custom", framework: "custom" };
+    expect(exportPalette([typed], "tailwind")).toBe("@theme {\n  --color-custom-ff5722: #ff5722;\n}");
   });
 
   it("keeps every color of the bank apart", () => {

@@ -1,20 +1,19 @@
-import { Moon, Sun } from "lucide-react";
+import { Contrast } from "lucide-react";
 import { useTheme } from "next-themes";
-import { Button } from "@/components/ui/button";
 
 const ThemeToggle = () => {
   const { resolvedTheme, setTheme } = useTheme();
   const isDark = resolvedTheme === "dark";
 
   return (
-    <Button
-      variant="ghost"
-      size="icon"
+    <button
+      type="button"
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       onClick={() => setTheme(isDark ? "light" : "dark")}
+      className="grid h-11 w-11 place-items-center rounded-md max-md:ml-auto"
     >
-      {isDark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
-    </Button>
+      <Contrast className="h-6 w-6" />
+    </button>
   );
 };
 

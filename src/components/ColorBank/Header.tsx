@@ -15,8 +15,8 @@ const Header = ({ uniqueShadeCategories, selectedFramework }: HeaderProps) => {
         Web UI Framework Color Bank
       </h1>
       <p className="text-lg text-gray-600 max-w-2xl mx-auto mb-6">
-        Browse and copy beautiful colors for your next web project. Click any color
-        to copy its HEX code to your clipboard.
+        Browse and copy beautiful colors for your next web project. Click a color
+        to see its details, or its HEX code to copy it.
       </p>
       {selectedFramework !== "all" && (
         <div className="flex items-center justify-center gap-2 mb-4">

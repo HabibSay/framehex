@@ -115,3 +115,6 @@ export const frameworks: Framework[] = [
   { id: "tocas", name: "Tocas UI", sourceUrl: "https://tocas-ui.com/5.0/en-us/colors.html" }
 ];
 
+export const getFrameworkName = (id: string) =>
+  frameworks.find((framework) => framework.id === id)?.name ?? id;
+

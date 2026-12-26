@@ -1,5 +1,5 @@
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { colors, getColorFamily, type ColorData } from "@/data/colors";
 
 const INITIAL_RANDOM_COLORS = 20;
@@ -7,20 +7,32 @@ const LOAD_MORE_COUNT = 5;
 
 type GroupedColors = Record<string, ColorData[]>;
 
+const shuffle = (list: ColorData[]) => {
+  const shuffled = [...list];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+};
+
 export const useColorFiltering = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedFramework, setSelectedFramework] = useState("all");
   const [selectedShade, setSelectedShade] = useState("all");
   const [selectedTheme, setSelectedTheme] = useState("light");
   const [randomColorsCount, setRandomColorsCount] = useState(INITIAL_RANDOM_COLORS);
-  const [existingRandomColors, setExistingRandomColors] = useState<ColorData[]>([]);
+  // Shuffled once, so colors already on screen keep their place when loading more
+  const [shuffledColors] = useState(() => shuffle(colors));
 
   const handleFrameworkChange = (framework: string) => {
     setSelectedFramework(framework);
     setSelectedShade("all");
+    setSelectedTheme("light");
   };
 
-  const filteredColors = colors.filter((color) => {
+  const sourceColors = selectedFramework === "all" ? shuffledColors : colors;
+  const filteredColors = sourceColors.filter((color) => {
     const frameworkMatch = selectedFramework === "all" || color.framework === selectedFramework;
     const shadeMatch = selectedShade === "all" || getColorFamily(color.name) === selectedShade;
     const searchMatch = color.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -63,31 +75,6 @@ export const useColorFiltering = () => {
     return acc;
   }, {});
 
-  useEffect(() => {
-    if (selectedFramework === "all" && groupedColors["Random Colors"]) {
-      const colorList = groupedColors["Random Colors"];
-      
-      if (existingRandomColors.length === 0) {
-        const shuffledColors = [...colorList]
-          .sort(() => Math.random() - 0.5)
-          .slice(0, randomColorsCount);
-        setExistingRandomColors(shuffledColors);
-      } else if (randomColorsCount > existingRandomColors.length) {
-        const remainingColors = colorList.filter(
-          color => !existingRandomColors.some(
-            existing => existing.framework === color.framework && 
-                       existing.name === color.name && 
-                       existing.hex === color.hex
-          )
-        );
-        const newRandomColors = [...remainingColors]
-          .sort(() => Math.random() - 0.5)
-          .slice(0, randomColorsCount - existingRandomColors.length);
-        setExistingRandomColors([...existingRandomColors, ...newRandomColors]);
-      }
-    }
-  }, [selectedFramework, randomColorsCount, groupedColors]);
-
   const handleLoadMore = () => {
     setRandomColorsCount(prev => prev + LOAD_MORE_COUNT);
   };
@@ -96,7 +83,7 @@ export const useColorFiltering = () => {
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([category, colorList]): [string, ColorData[]] => {
       if (category === "Random Colors") {
-        return [category, existingRandomColors];
+        return [category, colorList.slice(0, randomColorsCount)];
       }
       return [category, colorList];
     });

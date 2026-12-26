@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: Deploy
 
 on:
   push:
@@ -7,8 +7,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 # One deployment at a time; a newer push replaces the one that waits
 concurrency:
@@ -16,13 +14,15 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  cloudflare:
     runs-on: ubuntu-latest
     environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      name: cloudflare-pages
+      url: https://huewall.pages.dev
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
@@ -30,17 +30,53 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm test
-      # Knows the address of the site, also after a rename or with a custom domain
-      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
-        id: pages
       - run: npm run build
+      - name: Send the site to Cloudflare Pages
         env:
-          BASE_PATH: ${{ steps.pages.outputs.base_path }}
-          VITE_SITE_URL: ${{ steps.pages.outputs.base_url }}
-      # GitHub Pages serves this file for unknown addresses: the app then shows its own page
-      - run: cp dist/index.html dist/404.html
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER: wrangler@4.177.0
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Add the secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID to the repository"
+            exit 1
+          fi
+          # The first deployment creates the project
+          projects=$(npx --yes "$WRANGLER" pages project list --json)
+          if ! jq -e 'any(.[]; ."Project Name" == "huewall")' <<< "$projects" > /dev/null; then
+            npx --yes "$WRANGLER" pages project create huewall --production-branch main
+          fi
+          npx --yes "$WRANGLER" pages deploy dist --project-name huewall --branch main
+      # A new address can need a few minutes. Without this version there, old links must not go to it
+      - name: Check that the new version is online
+        run: |
+          script=$(grep -o 'assets/index-[^"]*\.js' dist/index.html)
+          for attempt in {1..30}; do
+            if curl -sf --max-time 10 https://huewall.pages.dev/ | grep -qF "$script"; then exit 0; fi
+            sleep 10
+          done
+          echo "::error::https://huewall.pages.dev does not show this version"
+          exit 1
+
+  # The first address of the site was on GitHub Pages: this sends old links to the new one
+  redirect:
+    needs: cloudflare
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # GitHub Pages serves this file for every other address
+      - run: cp .github/pages/index.html .github/pages/404.html
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
-          path: dist
+          path: .github/pages
       - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
         id: deployment

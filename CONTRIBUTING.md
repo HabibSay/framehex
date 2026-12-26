@@ -11,7 +11,7 @@ the form that fits. For a problem with a color or a page, include the address of
 the page: it holds the color and the view you were looking at.
 
 If you find a security problem, do not open an issue. Write to the email address
-at the bottom of the [site](https://habibsay.github.io/huewall/) instead.
+at the bottom of the [site](https://huewall.pages.dev/) instead.
 
 ## Choose something to work on
 

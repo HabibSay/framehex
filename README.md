@@ -1,69 +1,42 @@
-# Welcome to your Lovable project
+# Web UI Framework Color Bank
 
-## Project info
+Browse, search and copy the official color palettes of 12 web UI frameworks:
+Tailwind CSS, Material UI, Chakra UI, Radix UI, PrimeReact, Open Color,
+React Spectrum, Ant Design, Bootstrap, IBM Carbon, Mantine and Tocas UI.
 
-**URL**: https://lovable.dev/projects/addd3b90-7397-455b-8c7d-bcb126f63a9b
+## Features
 
-## How can I edit this code?
+- Copy any color as HEX, RGB, HSL, OKLCH or a CSS variable
+- Search by name, or type a HEX code to find the closest colors
+- Save favorites in the browser and export them as CSS, Tailwind v4 or JSON
+- Card view or compact view, light and dark mode
+- Filters are kept in the URL, so any view can be bookmarked or shared
 
-There are several ways of editing your application.
+## Development
 
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/addd3b90-7397-455b-8c7d-bcb126f63a9b) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+Requires Node.js 22.22.2 or later.
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+npm install
+npm run dev      # http://localhost:8080
+npm test
+npm run lint
+npm run build    # static files in dist/
 ```
 
-**Edit a file directly in GitHub**
+The app is a static site. The server must return `index.html` for unknown
+addresses so that the "Page not found" page can be shown.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Updating the palettes
 
-**Use GitHub Codespaces**
+```sh
+npm run palettes:update
+```
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+This downloads the latest official npm package of every framework, rewrites
+`src/data/frameworks/*.ts` and prints what changed. The packages are only read
+as text; none of their code is run. Review the diff and run the tests before
+committing.
 
-## What technologies are used for this project?
-
-This project is built with .
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/addd3b90-7397-455b-8c7d-bcb126f63a9b) and click on Share -> Publish.
-
-## I want to use a custom domain - is that possible?
-
-We don't support custom domains (yet). If you want to deploy your project under your own domain then we recommend using Netlify. Visit our docs for more details: [Custom domains](https://docs.lovable.dev/tips-tricks/custom-domain/)
+To add a framework, describe it in `scripts/update-palettes.mjs` and list it in
+`src/data/colors.ts`.

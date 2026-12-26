@@ -1,5 +1,6 @@
 import { ColorData } from "../colors";
 
+// Source: @radix-ui/colors@3.0.0 (light scales)
 export const radixColors: ColorData[] = [
   // Gray
   { name: "Gray 1", hex: "#fcfcfc", category: "neutral", framework: "radix" },
@@ -16,18 +17,18 @@ export const radixColors: ColorData[] = [
   { name: "Gray 12", hex: "#202020", category: "neutral", framework: "radix" },
 
   // Mauve
-  { name: "Mauve 1", hex: "#FDFCFD", category: "neutral", framework: "radix" },
-  { name: "Mauve 2", hex: "#FAF9FB", category: "neutral", framework: "radix" },
-  { name: "Mauve 3", hex: "#F2EFF3", category: "neutral", framework: "radix" },
-  { name: "Mauve 4", hex: "#EAE7EC", category: "neutral", framework: "radix" },
-  { name: "Mauve 5", hex: "#E3DFE6", category: "neutral", framework: "radix" },
-  { name: "Mauve 6", hex: "#DBD8E0", category: "neutral", framework: "radix" },
-  { name: "Mauve 7", hex: "#D0CDD7", category: "neutral", framework: "radix" },
-  { name: "Mauve 8", hex: "#BCBAC7", category: "neutral", framework: "radix" },
-  { name: "Mauve 9", hex: "#8E8C99", category: "neutral", framework: "radix" },
-  { name: "Mauve 10", hex: "#84828E", category: "neutral", framework: "radix" },
-  { name: "Mauve 11", hex: "#65636D", category: "neutral", framework: "radix" },
-  { name: "Mauve 12", hex: "#211F26", category: "neutral", framework: "radix" },
+  { name: "Mauve 1", hex: "#fdfcfd", category: "neutral", framework: "radix" },
+  { name: "Mauve 2", hex: "#faf9fb", category: "neutral", framework: "radix" },
+  { name: "Mauve 3", hex: "#f2eff3", category: "neutral", framework: "radix" },
+  { name: "Mauve 4", hex: "#eae7ec", category: "neutral", framework: "radix" },
+  { name: "Mauve 5", hex: "#e3dfe6", category: "neutral", framework: "radix" },
+  { name: "Mauve 6", hex: "#dbd8e0", category: "neutral", framework: "radix" },
+  { name: "Mauve 7", hex: "#d0cdd7", category: "neutral", framework: "radix" },
+  { name: "Mauve 8", hex: "#bcbac7", category: "neutral", framework: "radix" },
+  { name: "Mauve 9", hex: "#8e8c99", category: "neutral", framework: "radix" },
+  { name: "Mauve 10", hex: "#84828e", category: "neutral", framework: "radix" },
+  { name: "Mauve 11", hex: "#65636d", category: "neutral", framework: "radix" },
+  { name: "Mauve 12", hex: "#211f26", category: "neutral", framework: "radix" },
 
   // Slate
   { name: "Slate 1", hex: "#fcfcfd", category: "neutral", framework: "radix" },
@@ -128,17 +129,17 @@ export const radixColors: ColorData[] = [
   { name: "Ruby 12", hex: "#64172b", category: "primary", framework: "radix" },
 
   // Crimson
-  { name: "Crimson 1", hex: "#FFFCFD", category: "primary", framework: "radix" },
-  { name: "Crimson 2", hex: "#FEF7F9", category: "primary", framework: "radix" },
-  { name: "Crimson 3", hex: "#FFE9F0", category: "primary", framework: "radix" },
-  { name: "Crimson 4", hex: "#FEDCE7", category: "primary", framework: "radix" },
-  { name: "Crimson 5", hex: "#FACEDD", category: "primary", framework: "radix" },
-  { name: "Crimson 6", hex: "#F3BED1", category: "primary", framework: "radix" },
-  { name: "Crimson 7", hex: "#EAACC3", category: "primary", framework: "radix" },
-  { name: "Crimson 8", hex: "#E093B2", category: "primary", framework: "radix" },
-  { name: "Crimson 9", hex: "#E93D82", category: "primary", framework: "radix" },
-  { name: "Crimson 10", hex: "#DF3478", category: "primary", framework: "radix" },
-  { name: "Crimson 11", hex: "#CB1D63", category: "primary", framework: "radix" },
+  { name: "Crimson 1", hex: "#fffcfd", category: "primary", framework: "radix" },
+  { name: "Crimson 2", hex: "#fef7f9", category: "primary", framework: "radix" },
+  { name: "Crimson 3", hex: "#ffe9f0", category: "primary", framework: "radix" },
+  { name: "Crimson 4", hex: "#fedce7", category: "primary", framework: "radix" },
+  { name: "Crimson 5", hex: "#facedd", category: "primary", framework: "radix" },
+  { name: "Crimson 6", hex: "#f3bed1", category: "primary", framework: "radix" },
+  { name: "Crimson 7", hex: "#eaacc3", category: "primary", framework: "radix" },
+  { name: "Crimson 8", hex: "#e093b2", category: "primary", framework: "radix" },
+  { name: "Crimson 9", hex: "#e93d82", category: "primary", framework: "radix" },
+  { name: "Crimson 10", hex: "#df3478", category: "primary", framework: "radix" },
+  { name: "Crimson 11", hex: "#cb1d63", category: "primary", framework: "radix" },
   { name: "Crimson 12", hex: "#621639", category: "primary", framework: "radix" },
 
   // Pink
@@ -268,18 +269,18 @@ export const radixColors: ColorData[] = [
   { name: "Gold 12", hex: "#3b352b", category: "primary", framework: "radix" },
 
   // Brown
-  { name: "Brown 1", hex: "#FEFDFC", category: "primary", framework: "radix" },
-  { name: "Brown 2", hex: "#FCF9F6", category: "primary", framework: "radix" },
-  { name: "Brown 3", hex: "#F6EEE7", category: "primary", framework: "radix" },
-  { name: "Brown 4", hex: "#F0E4D9", category: "primary", framework: "radix" },
-  { name: "Brown 5", hex: "#EBDACA", category: "primary", framework: "radix" },
-  { name: "Brown 6", hex: "#E4CDB7", category: "primary", framework: "radix" },
-  { name: "Brown 7", hex: "#DDBC9F", category: "primary", framework: "radix" },
-  { name: "Brown 8", hex: "#CEA37E", category: "primary", framework: "radix" },
-  { name: "Brown 9", hex: "#AD7F58", category: "primary", framework: "radix" },
-  { name: "Brown 10", hex: "#A07553", category: "primary", framework: "radix" },
-  { name: "Brown 11", hex: "#815E46", category: "primary", framework: "radix" },
-  { name: "Brown 12", hex: "#3E332E", category: "primary", framework: "radix" },
+  { name: "Brown 1", hex: "#fefdfc", category: "primary", framework: "radix" },
+  { name: "Brown 2", hex: "#fcf9f6", category: "primary", framework: "radix" },
+  { name: "Brown 3", hex: "#f6eee7", category: "primary", framework: "radix" },
+  { name: "Brown 4", hex: "#f0e4d9", category: "primary", framework: "radix" },
+  { name: "Brown 5", hex: "#ebdaca", category: "primary", framework: "radix" },
+  { name: "Brown 6", hex: "#e4cdb7", category: "primary", framework: "radix" },
+  { name: "Brown 7", hex: "#dcbc9f", category: "primary", framework: "radix" },
+  { name: "Brown 8", hex: "#cea37e", category: "primary", framework: "radix" },
+  { name: "Brown 9", hex: "#ad7f58", category: "primary", framework: "radix" },
+  { name: "Brown 10", hex: "#a07553", category: "primary", framework: "radix" },
+  { name: "Brown 11", hex: "#815e46", category: "primary", framework: "radix" },
+  { name: "Brown 12", hex: "#3e332e", category: "primary", framework: "radix" },
 
   // Orange
   { name: "Orange 1", hex: "#fefcfb", category: "primary", framework: "radix" },
@@ -363,5 +364,75 @@ export const radixColors: ColorData[] = [
   { name: "Sky 9", hex: "#7ce2fe", category: "primary", framework: "radix" },
   { name: "Sky 10", hex: "#74daf8", category: "primary", framework: "radix" },
   { name: "Sky 11", hex: "#00749e", category: "primary", framework: "radix" },
-  { name: "Sky 12", hex: "#1d3e56", category: "primary", framework: "radix" }
+  { name: "Sky 12", hex: "#1d3e56", category: "primary", framework: "radix" },
+
+  // Blue
+  { name: "Blue 1", hex: "#fbfdff", category: "primary", framework: "radix" },
+  { name: "Blue 2", hex: "#f4faff", category: "primary", framework: "radix" },
+  { name: "Blue 3", hex: "#e6f4fe", category: "primary", framework: "radix" },
+  { name: "Blue 4", hex: "#d5efff", category: "primary", framework: "radix" },
+  { name: "Blue 5", hex: "#c2e5ff", category: "primary", framework: "radix" },
+  { name: "Blue 6", hex: "#acd8fc", category: "primary", framework: "radix" },
+  { name: "Blue 7", hex: "#8ec8f6", category: "primary", framework: "radix" },
+  { name: "Blue 8", hex: "#5eb1ef", category: "primary", framework: "radix" },
+  { name: "Blue 9", hex: "#0090ff", category: "primary", framework: "radix" },
+  { name: "Blue 10", hex: "#0588f0", category: "primary", framework: "radix" },
+  { name: "Blue 11", hex: "#0d74ce", category: "primary", framework: "radix" },
+  { name: "Blue 12", hex: "#113264", category: "primary", framework: "radix" },
+
+  // Cyan
+  { name: "Cyan 1", hex: "#fafdfe", category: "primary", framework: "radix" },
+  { name: "Cyan 2", hex: "#f2fafb", category: "primary", framework: "radix" },
+  { name: "Cyan 3", hex: "#def7f9", category: "primary", framework: "radix" },
+  { name: "Cyan 4", hex: "#caf1f6", category: "primary", framework: "radix" },
+  { name: "Cyan 5", hex: "#b5e9f0", category: "primary", framework: "radix" },
+  { name: "Cyan 6", hex: "#9ddde7", category: "primary", framework: "radix" },
+  { name: "Cyan 7", hex: "#7dcedc", category: "primary", framework: "radix" },
+  { name: "Cyan 8", hex: "#3db9cf", category: "primary", framework: "radix" },
+  { name: "Cyan 9", hex: "#00a2c7", category: "primary", framework: "radix" },
+  { name: "Cyan 10", hex: "#0797b9", category: "primary", framework: "radix" },
+  { name: "Cyan 11", hex: "#107d98", category: "primary", framework: "radix" },
+  { name: "Cyan 12", hex: "#0d3c48", category: "primary", framework: "radix" },
+
+  // Green
+  { name: "Green 1", hex: "#fbfefc", category: "primary", framework: "radix" },
+  { name: "Green 2", hex: "#f4fbf6", category: "primary", framework: "radix" },
+  { name: "Green 3", hex: "#e6f6eb", category: "primary", framework: "radix" },
+  { name: "Green 4", hex: "#d6f1df", category: "primary", framework: "radix" },
+  { name: "Green 5", hex: "#c4e8d1", category: "primary", framework: "radix" },
+  { name: "Green 6", hex: "#adddc0", category: "primary", framework: "radix" },
+  { name: "Green 7", hex: "#8eceaa", category: "primary", framework: "radix" },
+  { name: "Green 8", hex: "#5bb98b", category: "primary", framework: "radix" },
+  { name: "Green 9", hex: "#30a46c", category: "primary", framework: "radix" },
+  { name: "Green 10", hex: "#2b9a66", category: "primary", framework: "radix" },
+  { name: "Green 11", hex: "#218358", category: "primary", framework: "radix" },
+  { name: "Green 12", hex: "#193b2d", category: "primary", framework: "radix" },
+
+  // Indigo
+  { name: "Indigo 1", hex: "#fdfdfe", category: "primary", framework: "radix" },
+  { name: "Indigo 2", hex: "#f7f9ff", category: "primary", framework: "radix" },
+  { name: "Indigo 3", hex: "#edf2fe", category: "primary", framework: "radix" },
+  { name: "Indigo 4", hex: "#e1e9ff", category: "primary", framework: "radix" },
+  { name: "Indigo 5", hex: "#d2deff", category: "primary", framework: "radix" },
+  { name: "Indigo 6", hex: "#c1d0ff", category: "primary", framework: "radix" },
+  { name: "Indigo 7", hex: "#abbdf9", category: "primary", framework: "radix" },
+  { name: "Indigo 8", hex: "#8da4ef", category: "primary", framework: "radix" },
+  { name: "Indigo 9", hex: "#3e63dd", category: "primary", framework: "radix" },
+  { name: "Indigo 10", hex: "#3358d4", category: "primary", framework: "radix" },
+  { name: "Indigo 11", hex: "#3a5bc7", category: "primary", framework: "radix" },
+  { name: "Indigo 12", hex: "#1f2d5c", category: "primary", framework: "radix" },
+
+  // Teal
+  { name: "Teal 1", hex: "#fafefd", category: "primary", framework: "radix" },
+  { name: "Teal 2", hex: "#f3fbf9", category: "primary", framework: "radix" },
+  { name: "Teal 3", hex: "#e0f8f3", category: "primary", framework: "radix" },
+  { name: "Teal 4", hex: "#ccf3ea", category: "primary", framework: "radix" },
+  { name: "Teal 5", hex: "#b8eae0", category: "primary", framework: "radix" },
+  { name: "Teal 6", hex: "#a1ded2", category: "primary", framework: "radix" },
+  { name: "Teal 7", hex: "#83cdc1", category: "primary", framework: "radix" },
+  { name: "Teal 8", hex: "#53b9ab", category: "primary", framework: "radix" },
+  { name: "Teal 9", hex: "#12a594", category: "primary", framework: "radix" },
+  { name: "Teal 10", hex: "#0d9b8a", category: "primary", framework: "radix" },
+  { name: "Teal 11", hex: "#008573", category: "primary", framework: "radix" },
+  { name: "Teal 12", hex: "#0d3d38", category: "primary", framework: "radix" }
 ];

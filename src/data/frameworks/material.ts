@@ -1,5 +1,6 @@
 import { ColorData } from "../colors";
 
+// Source: @mui/material@9.6.0 (colors)
 export const materialColors: ColorData[] = [
   // Red
   { name: "Red 50", hex: "#ffebee", category: "primary", framework: "material" },
@@ -274,20 +275,20 @@ export const materialColors: ColorData[] = [
   { name: "Brown A700", hex: "#5d4037", category: "primary", framework: "material" },
 
   // Grey
-  { name: "Grey 50", hex: "#fafafa", category: "primary", framework: "material" },
-  { name: "Grey 100", hex: "#f5f5f5", category: "primary", framework: "material" },
-  { name: "Grey 200", hex: "#eeeeee", category: "primary", framework: "material" },
-  { name: "Grey 300", hex: "#e0e0e0", category: "primary", framework: "material" },
-  { name: "Grey 400", hex: "#bdbdbd", category: "primary", framework: "material" },
-  { name: "Grey 500", hex: "#9e9e9e", category: "primary", framework: "material" },
-  { name: "Grey 600", hex: "#757575", category: "primary", framework: "material" },
-  { name: "Grey 700", hex: "#616161", category: "primary", framework: "material" },
-  { name: "Grey 800", hex: "#424242", category: "primary", framework: "material" },
-  { name: "Grey 900", hex: "#212121", category: "primary", framework: "material" },
-  { name: "Grey A100", hex: "#f5f5f5", category: "primary", framework: "material" },
-  { name: "Grey A200", hex: "#eeeeee", category: "primary", framework: "material" },
-  { name: "Grey A400", hex: "#bdbdbd", category: "primary", framework: "material" },
-  { name: "Grey A700", hex: "#616161", category: "primary", framework: "material" },
+  { name: "Grey 50", hex: "#fafafa", category: "neutral", framework: "material" },
+  { name: "Grey 100", hex: "#f5f5f5", category: "neutral", framework: "material" },
+  { name: "Grey 200", hex: "#eeeeee", category: "neutral", framework: "material" },
+  { name: "Grey 300", hex: "#e0e0e0", category: "neutral", framework: "material" },
+  { name: "Grey 400", hex: "#bdbdbd", category: "neutral", framework: "material" },
+  { name: "Grey 500", hex: "#9e9e9e", category: "neutral", framework: "material" },
+  { name: "Grey 600", hex: "#757575", category: "neutral", framework: "material" },
+  { name: "Grey 700", hex: "#616161", category: "neutral", framework: "material" },
+  { name: "Grey 800", hex: "#424242", category: "neutral", framework: "material" },
+  { name: "Grey 900", hex: "#212121", category: "neutral", framework: "material" },
+  { name: "Grey A100", hex: "#f5f5f5", category: "neutral", framework: "material" },
+  { name: "Grey A200", hex: "#eeeeee", category: "neutral", framework: "material" },
+  { name: "Grey A400", hex: "#bdbdbd", category: "neutral", framework: "material" },
+  { name: "Grey A700", hex: "#616161", category: "neutral", framework: "material" },
 
   // Blue Grey
   { name: "Blue Grey 50", hex: "#eceff1", category: "primary", framework: "material" },
@@ -303,5 +304,11 @@ export const materialColors: ColorData[] = [
   { name: "Blue Grey A100", hex: "#cfd8dc", category: "primary", framework: "material" },
   { name: "Blue Grey A200", hex: "#b0bec5", category: "primary", framework: "material" },
   { name: "Blue Grey A400", hex: "#78909c", category: "primary", framework: "material" },
-  { name: "Blue Grey A700", hex: "#455a64", category: "primary", framework: "material" }
+  { name: "Blue Grey A700", hex: "#455a64", category: "primary", framework: "material" },
+
+  // Black
+  { name: "Black", hex: "#000000", category: "neutral", framework: "material" },
+
+  // White
+  { name: "White", hex: "#ffffff", category: "neutral", framework: "material" }
 ];

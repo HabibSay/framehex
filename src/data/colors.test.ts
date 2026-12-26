@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { colors, frameworks, getColorFamily, getColorId, getFrameworkName } from "./colors";
 
@@ -13,6 +14,12 @@ describe("color bank", () => {
   it("lists every framework that has colors, and no other", () => {
     const listed = frameworks.map(({ id }) => id).filter((id) => id !== "all");
     expect(new Set(colors.map(({ framework }) => framework))).toEqual(new Set(listed));
+  });
+
+  it("is described in full to visitors and robots that do not run JavaScript", () => {
+    const page = readFileSync("index.html", "utf8").replace(/\s+/g, " ");
+    const names = frameworks.filter(({ id }) => id !== "all").map(({ name }) => name);
+    expect(names.filter((name) => !page.split("<noscript>")[1].includes(name))).toEqual([]);
   });
 
   it.each(["spectrum", "primer"])("has a light and a dark version of every %s color", (framework) => {

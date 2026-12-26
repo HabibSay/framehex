@@ -1,0 +1,163 @@
+import { ColorData } from "../colors";
+
+// Source: @ant-design/colors@8.0.1; Gray from https://ant.design/docs/spec/colors
+export const antdColors: ColorData[] = [
+  // Red
+  { name: "Red 1", hex: "#fff1f0", category: "primary", framework: "antd" },
+  { name: "Red 2", hex: "#ffccc7", category: "primary", framework: "antd" },
+  { name: "Red 3", hex: "#ffa39e", category: "primary", framework: "antd" },
+  { name: "Red 4", hex: "#ff7875", category: "primary", framework: "antd" },
+  { name: "Red 5", hex: "#ff4d4f", category: "primary", framework: "antd" },
+  { name: "Red 6", hex: "#f5222d", category: "primary", framework: "antd" },
+  { name: "Red 7", hex: "#cf1322", category: "primary", framework: "antd" },
+  { name: "Red 8", hex: "#a8071a", category: "primary", framework: "antd" },
+  { name: "Red 9", hex: "#820014", category: "primary", framework: "antd" },
+  { name: "Red 10", hex: "#5c0011", category: "primary", framework: "antd" },
+
+  // Volcano
+  { name: "Volcano 1", hex: "#fff2e8", category: "primary", framework: "antd" },
+  { name: "Volcano 2", hex: "#ffd8bf", category: "primary", framework: "antd" },
+  { name: "Volcano 3", hex: "#ffbb96", category: "primary", framework: "antd" },
+  { name: "Volcano 4", hex: "#ff9c6e", category: "primary", framework: "antd" },
+  { name: "Volcano 5", hex: "#ff7a45", category: "primary", framework: "antd" },
+  { name: "Volcano 6", hex: "#fa541c", category: "primary", framework: "antd" },
+  { name: "Volcano 7", hex: "#d4380d", category: "primary", framework: "antd" },
+  { name: "Volcano 8", hex: "#ad2102", category: "primary", framework: "antd" },
+  { name: "Volcano 9", hex: "#871400", category: "primary", framework: "antd" },
+  { name: "Volcano 10", hex: "#610b00", category: "primary", framework: "antd" },
+
+  // Orange
+  { name: "Orange 1", hex: "#fff7e6", category: "primary", framework: "antd" },
+  { name: "Orange 2", hex: "#ffe7ba", category: "primary", framework: "antd" },
+  { name: "Orange 3", hex: "#ffd591", category: "primary", framework: "antd" },
+  { name: "Orange 4", hex: "#ffc069", category: "primary", framework: "antd" },
+  { name: "Orange 5", hex: "#ffa940", category: "primary", framework: "antd" },
+  { name: "Orange 6", hex: "#fa8c16", category: "primary", framework: "antd" },
+  { name: "Orange 7", hex: "#d46b08", category: "primary", framework: "antd" },
+  { name: "Orange 8", hex: "#ad4e00", category: "primary", framework: "antd" },
+  { name: "Orange 9", hex: "#873800", category: "primary", framework: "antd" },
+  { name: "Orange 10", hex: "#612500", category: "primary", framework: "antd" },
+
+  // Gold
+  { name: "Gold 1", hex: "#fffbe6", category: "primary", framework: "antd" },
+  { name: "Gold 2", hex: "#fff1b8", category: "primary", framework: "antd" },
+  { name: "Gold 3", hex: "#ffe58f", category: "primary", framework: "antd" },
+  { name: "Gold 4", hex: "#ffd666", category: "primary", framework: "antd" },
+  { name: "Gold 5", hex: "#ffc53d", category: "primary", framework: "antd" },
+  { name: "Gold 6", hex: "#faad14", category: "primary", framework: "antd" },
+  { name: "Gold 7", hex: "#d48806", category: "primary", framework: "antd" },
+  { name: "Gold 8", hex: "#ad6800", category: "primary", framework: "antd" },
+  { name: "Gold 9", hex: "#874d00", category: "primary", framework: "antd" },
+  { name: "Gold 10", hex: "#613400", category: "primary", framework: "antd" },
+
+  // Yellow
+  { name: "Yellow 1", hex: "#feffe6", category: "primary", framework: "antd" },
+  { name: "Yellow 2", hex: "#ffffb8", category: "primary", framework: "antd" },
+  { name: "Yellow 3", hex: "#fffb8f", category: "primary", framework: "antd" },
+  { name: "Yellow 4", hex: "#fff566", category: "primary", framework: "antd" },
+  { name: "Yellow 5", hex: "#ffec3d", category: "primary", framework: "antd" },
+  { name: "Yellow 6", hex: "#fadb14", category: "primary", framework: "antd" },
+  { name: "Yellow 7", hex: "#d4b106", category: "primary", framework: "antd" },
+  { name: "Yellow 8", hex: "#ad8b00", category: "primary", framework: "antd" },
+  { name: "Yellow 9", hex: "#876800", category: "primary", framework: "antd" },
+  { name: "Yellow 10", hex: "#614700", category: "primary", framework: "antd" },
+
+  // Lime
+  { name: "Lime 1", hex: "#fcffe6", category: "primary", framework: "antd" },
+  { name: "Lime 2", hex: "#f4ffb8", category: "primary", framework: "antd" },
+  { name: "Lime 3", hex: "#eaff8f", category: "primary", framework: "antd" },
+  { name: "Lime 4", hex: "#d3f261", category: "primary", framework: "antd" },
+  { name: "Lime 5", hex: "#bae637", category: "primary", framework: "antd" },
+  { name: "Lime 6", hex: "#a0d911", category: "primary", framework: "antd" },
+  { name: "Lime 7", hex: "#7cb305", category: "primary", framework: "antd" },
+  { name: "Lime 8", hex: "#5b8c00", category: "primary", framework: "antd" },
+  { name: "Lime 9", hex: "#3f6600", category: "primary", framework: "antd" },
+  { name: "Lime 10", hex: "#254000", category: "primary", framework: "antd" },
+
+  // Green
+  { name: "Green 1", hex: "#f6ffed", category: "primary", framework: "antd" },
+  { name: "Green 2", hex: "#d9f7be", category: "primary", framework: "antd" },
+  { name: "Green 3", hex: "#b7eb8f", category: "primary", framework: "antd" },
+  { name: "Green 4", hex: "#95de64", category: "primary", framework: "antd" },
+  { name: "Green 5", hex: "#73d13d", category: "primary", framework: "antd" },
+  { name: "Green 6", hex: "#52c41a", category: "primary", framework: "antd" },
+  { name: "Green 7", hex: "#389e0d", category: "primary", framework: "antd" },
+  { name: "Green 8", hex: "#237804", category: "primary", framework: "antd" },
+  { name: "Green 9", hex: "#135200", category: "primary", framework: "antd" },
+  { name: "Green 10", hex: "#092b00", category: "primary", framework: "antd" },
+
+  // Cyan
+  { name: "Cyan 1", hex: "#e6fffb", category: "primary", framework: "antd" },
+  { name: "Cyan 2", hex: "#b5f5ec", category: "primary", framework: "antd" },
+  { name: "Cyan 3", hex: "#87e8de", category: "primary", framework: "antd" },
+  { name: "Cyan 4", hex: "#5cdbd3", category: "primary", framework: "antd" },
+  { name: "Cyan 5", hex: "#36cfc9", category: "primary", framework: "antd" },
+  { name: "Cyan 6", hex: "#13c2c2", category: "primary", framework: "antd" },
+  { name: "Cyan 7", hex: "#08979c", category: "primary", framework: "antd" },
+  { name: "Cyan 8", hex: "#006d75", category: "primary", framework: "antd" },
+  { name: "Cyan 9", hex: "#00474f", category: "primary", framework: "antd" },
+  { name: "Cyan 10", hex: "#002329", category: "primary", framework: "antd" },
+
+  // Blue
+  { name: "Blue 1", hex: "#e6f4ff", category: "primary", framework: "antd" },
+  { name: "Blue 2", hex: "#bae0ff", category: "primary", framework: "antd" },
+  { name: "Blue 3", hex: "#91caff", category: "primary", framework: "antd" },
+  { name: "Blue 4", hex: "#69b1ff", category: "primary", framework: "antd" },
+  { name: "Blue 5", hex: "#4096ff", category: "primary", framework: "antd" },
+  { name: "Blue 6", hex: "#1677ff", category: "primary", framework: "antd" },
+  { name: "Blue 7", hex: "#0958d9", category: "primary", framework: "antd" },
+  { name: "Blue 8", hex: "#003eb3", category: "primary", framework: "antd" },
+  { name: "Blue 9", hex: "#002c8c", category: "primary", framework: "antd" },
+  { name: "Blue 10", hex: "#001d66", category: "primary", framework: "antd" },
+
+  // Geek Blue
+  { name: "Geek Blue 1", hex: "#f0f5ff", category: "primary", framework: "antd" },
+  { name: "Geek Blue 2", hex: "#d6e4ff", category: "primary", framework: "antd" },
+  { name: "Geek Blue 3", hex: "#adc6ff", category: "primary", framework: "antd" },
+  { name: "Geek Blue 4", hex: "#85a5ff", category: "primary", framework: "antd" },
+  { name: "Geek Blue 5", hex: "#597ef7", category: "primary", framework: "antd" },
+  { name: "Geek Blue 6", hex: "#2f54eb", category: "primary", framework: "antd" },
+  { name: "Geek Blue 7", hex: "#1d39c4", category: "primary", framework: "antd" },
+  { name: "Geek Blue 8", hex: "#10239e", category: "primary", framework: "antd" },
+  { name: "Geek Blue 9", hex: "#061178", category: "primary", framework: "antd" },
+  { name: "Geek Blue 10", hex: "#030852", category: "primary", framework: "antd" },
+
+  // Purple
+  { name: "Purple 1", hex: "#f9f0ff", category: "primary", framework: "antd" },
+  { name: "Purple 2", hex: "#efdbff", category: "primary", framework: "antd" },
+  { name: "Purple 3", hex: "#d3adf7", category: "primary", framework: "antd" },
+  { name: "Purple 4", hex: "#b37feb", category: "primary", framework: "antd" },
+  { name: "Purple 5", hex: "#9254de", category: "primary", framework: "antd" },
+  { name: "Purple 6", hex: "#722ed1", category: "primary", framework: "antd" },
+  { name: "Purple 7", hex: "#531dab", category: "primary", framework: "antd" },
+  { name: "Purple 8", hex: "#391085", category: "primary", framework: "antd" },
+  { name: "Purple 9", hex: "#22075e", category: "primary", framework: "antd" },
+  { name: "Purple 10", hex: "#120338", category: "primary", framework: "antd" },
+
+  // Magenta
+  { name: "Magenta 1", hex: "#fff0f6", category: "primary", framework: "antd" },
+  { name: "Magenta 2", hex: "#ffd6e7", category: "primary", framework: "antd" },
+  { name: "Magenta 3", hex: "#ffadd2", category: "primary", framework: "antd" },
+  { name: "Magenta 4", hex: "#ff85c0", category: "primary", framework: "antd" },
+  { name: "Magenta 5", hex: "#f759ab", category: "primary", framework: "antd" },
+  { name: "Magenta 6", hex: "#eb2f96", category: "primary", framework: "antd" },
+  { name: "Magenta 7", hex: "#c41d7f", category: "primary", framework: "antd" },
+  { name: "Magenta 8", hex: "#9e1068", category: "primary", framework: "antd" },
+  { name: "Magenta 9", hex: "#780650", category: "primary", framework: "antd" },
+  { name: "Magenta 10", hex: "#520339", category: "primary", framework: "antd" },
+
+  // Gray
+  { name: "Gray 1", hex: "#ffffff", category: "neutral", framework: "antd" },
+  { name: "Gray 2", hex: "#fafafa", category: "neutral", framework: "antd" },
+  { name: "Gray 3", hex: "#f5f5f5", category: "neutral", framework: "antd" },
+  { name: "Gray 4", hex: "#f0f0f0", category: "neutral", framework: "antd" },
+  { name: "Gray 5", hex: "#d9d9d9", category: "neutral", framework: "antd" },
+  { name: "Gray 6", hex: "#bfbfbf", category: "neutral", framework: "antd" },
+  { name: "Gray 7", hex: "#8c8c8c", category: "neutral", framework: "antd" },
+  { name: "Gray 8", hex: "#595959", category: "neutral", framework: "antd" },
+  { name: "Gray 9", hex: "#434343", category: "neutral", framework: "antd" },
+  { name: "Gray 10", hex: "#262626", category: "neutral", framework: "antd" },
+  { name: "Gray 11", hex: "#1f1f1f", category: "neutral", framework: "antd" },
+  { name: "Gray 12", hex: "#141414", category: "neutral", framework: "antd" },
+  { name: "Gray 13", hex: "#000000", category: "neutral", framework: "antd" }
+];

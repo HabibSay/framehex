@@ -6,6 +6,10 @@ import { radixColors } from "./frameworks/radix";
 import { primeColors } from "./frameworks/prime";
 import { openColors } from "./frameworks/open";
 import { spectrumColors } from "./frameworks/spectrum";
+import { antdColors } from "./frameworks/antd";
+import { bootstrapColors } from "./frameworks/bootstrap";
+import { carbonColors } from "./frameworks/carbon";
+import { mantineColors } from "./frameworks/mantine";
 
 export interface ColorData {
   name: string;
@@ -20,6 +24,9 @@ export interface Framework {
   sourceUrl: string;
 }
 
+// "Deep Purple A100" -> "Deep Purple", "Cool Gray 50" -> "Cool Gray", "Black" -> "Black"
+export const getColorFamily = (name: string) => name.replace(/ A?\d+$/, "");
+
 export const colors: ColorData[] = [
   ...materialColors,
   ...chakraColors,
@@ -28,6 +35,10 @@ export const colors: ColorData[] = [
   ...primeColors,
   ...openColors,
   ...spectrumColors,
+  ...antdColors,
+  ...bootstrapColors,
+  ...carbonColors,
+  ...mantineColors,
   
   // Tocas UI Colors - Light Gray
   { name: "Light Gray 50", hex: "#ffffff", category: "neutral", framework: "tocas" },
@@ -90,13 +101,17 @@ export const colors: ColorData[] = [
 
 export const frameworks: Framework[] = [
   { id: "all", name: "All Frameworks", sourceUrl: "" },
-  { id: "tailwind", name: "Tailwind CSS", sourceUrl: "https://tailwindcss.com/docs/customizing-colors" },
+  { id: "tailwind", name: "Tailwind CSS", sourceUrl: "https://tailwindcss.com/docs/colors" },
   { id: "material", name: "Material UI", sourceUrl: "https://mui.com/material-ui/customization/color/" },
   { id: "chakra", name: "Chakra UI", sourceUrl: "https://www.chakra-ui.com/docs/theming/colors" },
   { id: "radix", name: "Radix UI", sourceUrl: "https://www.radix-ui.com/colors" },
-  { id: "prime", name: "PrimeReact", sourceUrl: "https://primereact.org/colors/" },
+  { id: "prime", name: "PrimeReact", sourceUrl: "https://primereact.dev/docs/styled/guides/theming/styled" },
   { id: "open", name: "Open Color", sourceUrl: "https://yeun.github.io/open-color/" },
-  { id: "spectrum", name: "React Spectrum", sourceUrl: "https://react-spectrum.adobe.com/react-spectrum/styling.html#color-values" },
+  { id: "spectrum", name: "React Spectrum", sourceUrl: "https://react-spectrum.adobe.com/style-macro" },
+  { id: "antd", name: "Ant Design", sourceUrl: "https://ant.design/docs/spec/colors" },
+  { id: "bootstrap", name: "Bootstrap", sourceUrl: "https://getbootstrap.com/docs/5.3/customize/color/" },
+  { id: "carbon", name: "IBM Carbon", sourceUrl: "https://www.carbondesignsystem.com/building-blocks/foundations/color/overview" },
+  { id: "mantine", name: "Mantine", sourceUrl: "https://mantine.dev/theming/colors/" },
   { id: "tocas", name: "Tocas UI", sourceUrl: "https://tocas-ui.com/5.0/en-us/colors.html" }
 ];
 

@@ -1,5 +1,6 @@
 import { ColorData } from "../colors";
 
+// Source: @chakra-ui/react@3.38.0 (theme/tokens/colors)
 export const chakraColors: ColorData[] = [
   // Gray
   { name: "Gray 50", hex: "#fafafa", category: "neutral", framework: "chakra" },
@@ -129,5 +130,11 @@ export const chakraColors: ColorData[] = [
   { name: "Orange 700", hex: "#92310a", category: "primary", framework: "chakra" },
   { name: "Orange 800", hex: "#6c2710", category: "primary", framework: "chakra" },
   { name: "Orange 900", hex: "#3b1106", category: "primary", framework: "chakra" },
-  { name: "Orange 950", hex: "#220a04", category: "primary", framework: "chakra" }
+  { name: "Orange 950", hex: "#220a04", category: "primary", framework: "chakra" },
+
+  // Black
+  { name: "Black", hex: "#09090b", category: "neutral", framework: "chakra" },
+
+  // White
+  { name: "White", hex: "#ffffff", category: "neutral", framework: "chakra" }
 ];

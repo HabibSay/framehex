@@ -5,7 +5,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { colors } from "@/data/colors";
+import { colors, getColorFamily } from "@/data/colors";
 
 interface ShadeSelectProps {
   value: string;
@@ -21,7 +21,7 @@ const ShadeSelect = ({ value, onChange, framework }: ShadeSelectProps) => {
     );
     
     const shadeCategories = filteredColors.map((color) => 
-      color.name.split(" ")[0]
+      getColorFamily(color.name)
     );
     
     return ["all", ...Array.from(new Set(shadeCategories))];

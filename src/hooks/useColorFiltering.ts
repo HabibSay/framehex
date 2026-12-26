@@ -1,6 +1,6 @@
 
 import { useState, useEffect } from "react";
-import { colors, type ColorData } from "@/data/colors";
+import { colors, getColorFamily, type ColorData } from "@/data/colors";
 
 const INITIAL_RANDOM_COLORS = 20;
 const LOAD_MORE_COUNT = 5;
@@ -22,7 +22,7 @@ export const useColorFiltering = () => {
 
   const filteredColors = colors.filter((color) => {
     const frameworkMatch = selectedFramework === "all" || color.framework === selectedFramework;
-    const shadeMatch = selectedShade === "all" || color.name.split(" ")[0] === selectedShade;
+    const shadeMatch = selectedShade === "all" || getColorFamily(color.name) === selectedShade;
     const searchMatch = color.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
       color.hex.toLowerCase().includes(searchTerm.toLowerCase());
 
@@ -42,7 +42,7 @@ export const useColorFiltering = () => {
       color => selectedFramework === "all" || color.framework === selectedFramework
     );
     const uniqueCategories = new Set(
-      frameworkColors.map(color => color.name.split(" ")[0])
+      frameworkColors.map(color => getColorFamily(color.name))
     );
     return uniqueCategories.size;
   };
@@ -54,7 +54,7 @@ export const useColorFiltering = () => {
       }
       acc["Random Colors"].push(color);
     } else {
-      const baseName = color.name.split(" ")[0];
+      const baseName = getColorFamily(color.name);
       if (!acc[baseName]) {
         acc[baseName] = [];
       }

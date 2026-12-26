@@ -30,8 +30,20 @@ npm run lint
 npm run build    # static files in dist/
 ```
 
-The app is a static site. The server must return `index.html` for unknown
-addresses so that the "Page not found" page can be shown.
+## Deployment
+
+`.github/workflows/pages.yml` tests, builds and publishes the site to GitHub
+Pages on every push to `main`. It needs one setting in the repository: Settings,
+Pages, Source, "GitHub Actions".
+
+The app is a static site, so any other host works too:
+
+- `BASE_PATH` is the folder the site is in, such as `/color-harmony-library`.
+  Leave it out at the root of a domain.
+- `VITE_SITE_URL` is the full address of the site, without a slash at the end.
+  Link previews need it to find their image.
+- The server must return `index.html` for unknown addresses, so that the "Page
+  not found" page can be shown.
 
 ## Updating the palettes
 

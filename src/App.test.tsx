@@ -194,11 +194,19 @@ describe("my palette", () => {
     unmount();
 
     open("/");
-    expect(palette().getAllByRole("listitem").slice(0, 2).map((item) => item.textContent)).toEqual(["#ff5722", "Blue 500"]);
+    expect(palette().getAllByRole("listitem").map((item) => item.textContent)).toEqual(["#ff5722", "Blue 500"]);
     await user.click(screen.getByRole("button", { name: "Copy my palette as CSS" }));
     expect(await navigator.clipboard.readText()).toBe(
       ":root {\n  --custom-ff5722: #ff5722;\n  --tailwind-blue-500: #2b7fff;\n}"
     );
+  });
+
+  it("empties from outside the list, which scrolls", async () => {
+    localStorage.setItem("favorite-colors", JSON.stringify(["tailwind-red-500", "tailwind-blue-500"]));
+    open("/");
+    expect(within(palette().getByRole("list")).queryByRole("button", { name: "Remove all" })).toBeNull();
+    await click("Remove all");
+    expect(palette().queryAllByRole("listitem")).toEqual([]);
   });
 
   it("removes one color or all of them", async () => {

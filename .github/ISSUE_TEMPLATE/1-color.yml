@@ -1,0 +1,30 @@
+name: Wrong or missing color
+description: A color does not match the official one, or is not there
+labels: [bug]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Address of the page
+      description: Select the color, then copy the address from your browser. It holds the color.
+      placeholder: https://habibsay.github.io/huewall/?color=tailwind-blue-500
+    validations:
+      required: true
+  - type: input
+    id: expected
+    attributes:
+      label: What should it be?
+      placeholder: "#2b7fff"
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Where is the official value?
+      description: A link to the documentation or the code of the framework.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Anything else?

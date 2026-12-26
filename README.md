@@ -75,6 +75,7 @@ npm run dev      # http://localhost:8080
 | --- | --- |
 | `npm test` | Runs the tests |
 | `npm run lint` | Checks the code |
+| `npm run typecheck` | Checks the types |
 | `npm run build` | Builds the site in `dist/` |
 | `npm run preview` | Serves the built site |
 | `npm run palettes:update` | Updates the palettes |
@@ -96,14 +97,8 @@ rewrites `src/data/frameworks/*.ts` and prints what changed. It only reads the
 packages as text and runs none of their code. Review the changes and run the
 tests before you commit.
 
-### Add a framework
-
-1. Describe its package in `scripts/update-palettes.mjs`.
-2. Run `npm run palettes:update`.
-3. List it in `src/data/colors.ts`.
-
-Its colors find their place on the wall by themselves, from their name or their
-hue.
+To add a framework, follow the steps in the
+[contribution guide](CONTRIBUTING.md#add-a-framework).
 
 ## Deployment
 
@@ -122,7 +117,9 @@ The site is only static files, so any other host works too:
 ## Help the project
 
 - Is a color wrong, or a framework missing?
-  [Open an issue](https://github.com/HabibSay/huewall/issues).
+  [Open an issue](https://github.com/HabibSay/huewall/issues/new/choose).
+- Do you want to change something yourself? Read the
+  [contribution guide](CONTRIBUTING.md).
 - Do you find Huewall useful? Star the repository, so that others can find it.
 - Do you want to support its development?
   [Become a sponsor](https://github.com/sponsors/HabibSay).

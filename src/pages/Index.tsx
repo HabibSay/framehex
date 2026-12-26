@@ -1,52 +1,21 @@
-
-import { useColorFiltering } from "@/hooks/useColorFiltering";
-import Header from "@/components/ColorBank/Header";
-import Filters from "@/components/ColorBank/Filters";
 import ColorGrid from "@/components/ColorBank/ColorGrid";
+import FavoritesBar from "@/components/ColorBank/FavoritesBar";
+import Filters from "@/components/ColorBank/Filters";
+import Header from "@/components/ColorBank/Header";
+import { useColorFiltering } from "@/hooks/useColorFiltering";
+import { useFavorites } from "@/hooks/useFavorites";
 
 const Index = () => {
-  const {
-    searchTerm,
-    setSearchTerm,
-    selectedFramework,
-    handleFrameworkChange,
-    selectedShade,
-    setSelectedShade,
-    selectedTheme,
-    setSelectedTheme,
-    filteredColors,
-    processedEntries,
-    handleLoadMore,
-    randomColorsCount,
-    getUniqueShadeCategories
-  } = useColorFiltering();
+  const { favorites, favoriteIds, toggleFavorite, clearFavorites } = useFavorites();
+  const filters = useColorFiltering(favorites);
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
       <div className="container py-8 px-4 sm:px-6 lg:px-8">
-        <Header 
-          uniqueShadeCategories={getUniqueShadeCategories()}
-          selectedFramework={selectedFramework}
-        />
-
-        <Filters
-          searchTerm={searchTerm}
-          onSearchChange={setSearchTerm}
-          selectedFramework={selectedFramework}
-          onFrameworkChange={handleFrameworkChange}
-          selectedShade={selectedShade}
-          onShadeChange={setSelectedShade}
-          selectedTheme={selectedTheme}
-          onThemeChange={setSelectedTheme}
-        />
-
-        <ColorGrid
-          processedEntries={processedEntries}
-          filteredColors={filteredColors}
-          selectedFramework={selectedFramework}
-          randomColorsCount={randomColorsCount}
-          onLoadMore={handleLoadMore}
-        />
+        <Header familyCount={filters.families.length} framework={filters.framework} />
+        <Filters filters={filters} favoriteCount={favorites.length} />
+        {filters.showFavorites && <FavoritesBar favorites={favorites} onClear={clearFavorites} />}
+        <ColorGrid filters={filters} favoriteIds={favoriteIds} onToggleFavorite={toggleFavorite} />
       </div>
     </div>
   );

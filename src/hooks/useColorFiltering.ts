@@ -1,11 +1,18 @@
+import { useMemo, useState } from "react";
+import { useSearchParams } from "react-router";
+import { colors, frameworks, getColorFamily, type ColorData } from "@/data/colors";
+import { COLOR_FORMATS, parseHex, sortByDistance, type ColorFormat } from "@/lib/color";
 
-import { useState } from "react";
-import { colors, getColorFamily, type ColorData } from "@/data/colors";
+const PAGE_SIZE = 20;
 
-const INITIAL_RANDOM_COLORS = 20;
-const LOAD_MORE_COUNT = 5;
+export type View = "cards" | "compact";
 
-type GroupedColors = Record<string, ColorData[]>;
+export interface ColorGroup {
+  name: string;
+  /** Shades of one family, as opposed to a mix of unrelated colors */
+  isFamily: boolean;
+  colors: ColorData[];
+}
 
 const shuffle = (list: ColorData[]) => {
   const shuffled = [...list];
@@ -16,91 +23,110 @@ const shuffle = (list: ColorData[]) => {
   return shuffled;
 };
 
-export const useColorFiltering = () => {
-  const [searchTerm, setSearchTerm] = useState("");
-  const [selectedFramework, setSelectedFramework] = useState("all");
-  const [selectedShade, setSelectedShade] = useState("all");
-  const [selectedTheme, setSelectedTheme] = useState("light");
-  const [randomColorsCount, setRandomColorsCount] = useState(INITIAL_RANDOM_COLORS);
+const getFamilies = (framework: string) => [
+  ...new Set(
+    colors
+      .filter((color) => framework === "all" || color.framework === framework)
+      .map((color) => getColorFamily(color.name))
+  ),
+];
+
+export const useColorFiltering = (favorites: ColorData[]) => {
+  // The URL is the only place filters live, so a view can be shared or bookmarked
+  const [params, setParams] = useSearchParams();
+
+  const searchTerm = params.get("q") ?? "";
+  const frameworkParam = params.get("framework");
+  const framework = frameworks.some(({ id }) => id === frameworkParam) ? frameworkParam : "all";
+  const families = useMemo(() => getFamilies(framework), [framework]);
+  const shade = families.includes(params.get("shade")) ? params.get("shade") : "all";
+  const theme = params.get("theme") === "dark" && framework === "spectrum" ? "dark" : "light";
+  const format: ColorFormat = COLOR_FORMATS.find(({ id }) => id === params.get("format"))?.id ?? "hex";
+  const view: View = params.get("view") === "compact" ? "compact" : "cards";
+  const showFavorites = params.get("favorites") === "1";
+
+  // An empty value or a default leaves the URL
+  const update = (changes: Record<string, string>, replace = false) =>
+    setParams(
+      (current) => {
+        const next = new URLSearchParams(current);
+        for (const [key, value] of Object.entries(changes)) {
+          if (value) next.set(key, value);
+          else next.delete(key);
+        }
+        return next;
+      },
+      { replace }
+    );
+  const unless = (fallback: string, value: string) => (value === fallback ? "" : value);
+
   // Shuffled once, so colors already on screen keep their place when loading more
   const [shuffledColors] = useState(() => shuffle(colors));
 
-  const handleFrameworkChange = (framework: string) => {
-    setSelectedFramework(framework);
-    setSelectedShade("all");
-    setSelectedTheme("light");
-  };
+  const searchedHex = parseHex(searchTerm);
 
-  const sourceColors = selectedFramework === "all" ? shuffledColors : colors;
-  const filteredColors = sourceColors.filter((color) => {
-    const frameworkMatch = selectedFramework === "all" || color.framework === selectedFramework;
-    const shadeMatch = selectedShade === "all" || getColorFamily(color.name) === selectedShade;
-    const searchMatch = color.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      color.hex.toLowerCase().includes(searchTerm.toLowerCase());
-
-    if (color.framework === "spectrum") {
-      const isLightColor = color.category.startsWith("Light/");
-      const isDarkColor = color.category.startsWith("Dark/");
-      return frameworkMatch && shadeMatch && searchMatch && 
-        ((selectedTheme === "light" && isLightColor) || 
-         (selectedTheme === "dark" && isDarkColor));
-    }
-
-    return frameworkMatch && shadeMatch && searchMatch;
-  });
-
-  const getUniqueShadeCategories = () => {
-    const frameworkColors = colors.filter(
-      color => selectedFramework === "all" || color.framework === selectedFramework
-    );
-    const uniqueCategories = new Set(
-      frameworkColors.map(color => getColorFamily(color.name))
-    );
-    return uniqueCategories.size;
-  };
-
-  const groupedColors = filteredColors.reduce<GroupedColors>((acc, color) => {
-    if (selectedFramework === "all") {
-      if (!acc["Random Colors"]) {
-        acc["Random Colors"] = [];
+  const matches = useMemo(() => {
+    const source = showFavorites ? favorites : framework === "all" ? shuffledColors : colors;
+    const query = searchTerm.trim().toLowerCase();
+    const filtered = source.filter((color) => {
+      if (framework !== "all" && color.framework !== framework) return false;
+      if (shade !== "all" && getColorFamily(color.name) !== shade) return false;
+      // Favorites can come from both Spectrum themes, so they are never hidden
+      if (color.framework === "spectrum" && !showFavorites && !color.category.toLowerCase().startsWith(`${theme}/`)) {
+        return false;
       }
-      acc["Random Colors"].push(color);
-    } else {
-      const baseName = getColorFamily(color.name);
-      if (!acc[baseName]) {
-        acc[baseName] = [];
-      }
-      acc[baseName].push(color);
-    }
-    return acc;
-  }, {});
-
-  const handleLoadMore = () => {
-    setRandomColorsCount(prev => prev + LOAD_MORE_COUNT);
-  };
-
-  const processedEntries = Object.entries(groupedColors)
-    .sort(([a], [b]) => a.localeCompare(b))
-    .map(([category, colorList]): [string, ColorData[]] => {
-      if (category === "Random Colors") {
-        return [category, colorList.slice(0, randomColorsCount)];
-      }
-      return [category, colorList];
+      return !!searchedHex || color.name.toLowerCase().includes(query) || color.hex.includes(query);
     });
+    return searchedHex ? sortByDistance(filtered, searchedHex) : filtered;
+  }, [favorites, framework, searchTerm, searchedHex, shade, showFavorites, shuffledColors, theme]);
+
+  // Loading more applies to the current filters only: changing them starts over
+  const filterKey = [framework, shade, theme, searchTerm, showFavorites].join("|");
+  const [page, setPage] = useState({ key: filterKey, size: PAGE_SIZE });
+  const pageSize = page.key === filterKey ? page.size : PAGE_SIZE;
+  const isPaged = !!searchedHex || (framework === "all" && !showFavorites);
+
+  const groups = useMemo((): ColorGroup[] => {
+    if (matches.length === 0) return [];
+    if (searchedHex) {
+      return [{ name: `Closest to ${searchedHex}`, isFamily: false, colors: matches.slice(0, pageSize) }];
+    }
+    if (showFavorites) return [{ name: "Favorites", isFamily: false, colors: matches }];
+    if (framework === "all") {
+      const name = searchTerm.trim() || shade !== "all" ? "Results" : "Random Colors";
+      return [{ name, isFamily: false, colors: matches.slice(0, pageSize) }];
+    }
+    const byFamily = new Map<string, ColorData[]>();
+    for (const color of matches) {
+      const family = getColorFamily(color.name);
+      byFamily.set(family, [...(byFamily.get(family) ?? []), color]);
+    }
+    return [...byFamily]
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([name, list]) => ({ name, isFamily: true, colors: list }));
+  }, [framework, matches, pageSize, searchTerm, searchedHex, shade, showFavorites]);
 
   return {
     searchTerm,
-    setSearchTerm,
-    selectedFramework,
-    handleFrameworkChange,
-    selectedShade,
-    setSelectedShade,
-    selectedTheme,
-    setSelectedTheme,
-    filteredColors,
-    processedEntries,
-    handleLoadMore,
-    randomColorsCount,
-    getUniqueShadeCategories
+    framework,
+    shade,
+    theme,
+    format,
+    view,
+    showFavorites,
+    families,
+    searchedHex,
+    groups,
+    hasMore: isPaged && matches.length > pageSize,
+    pageSize,
+    loadMore: () => setPage({ key: filterKey, size: pageSize + PAGE_SIZE }),
+    // Typing replaces the history entry, so "back" does not replay every keystroke
+    setSearchTerm: (value: string) => update({ q: value }, true),
+    setFramework: (value: string) => update({ framework: unless("all", value), shade: "", theme: "" }),
+    setShade: (value: string) => update({ shade: unless("all", value) }),
+    setTheme: (value: string) => update({ theme: unless("light", value) }),
+    setFormat: (value: string) => update({ format: unless("hex", value) }, true),
+    setView: (value: View) => update({ view: unless("cards", value) }, true),
+    setShowFavorites: (value: boolean) => update({ favorites: value ? "1" : "" }),
   };
 };

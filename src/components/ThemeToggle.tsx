@@ -10,7 +10,7 @@ const ThemeToggle = () => {
       type="button"
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="grid h-11 w-11 place-items-center rounded-md max-md:ml-auto desk:max-[1100px]:ml-auto"
+      className="grid h-11 w-11 place-items-center rounded-md"
     >
       <Contrast className="h-6 w-6" />
     </button>

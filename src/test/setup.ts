@@ -13,6 +13,9 @@ window.matchMedia = (query) =>
     removeListener: () => {},
   }) as unknown as MediaQueryList;
 
+// Tests never reach the network
+window.fetch = async () => new Response(null, { status: 503 });
+
 afterEach(() => {
   cleanup();
   localStorage.clear();

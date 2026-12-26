@@ -1,6 +1,6 @@
 import { useState } from "react";
 import CopyButton from "@/components/CopyButton";
-import SiteLinks from "@/components/SiteLinks";
+import SupportLink from "@/components/SupportLink";
 import { getFrameworkName } from "@/data/colors";
 import type { View } from "@/hooks/useColorBank";
 import { describeDistance, describeSource, type BankColor, type Match } from "@/lib/bank";
@@ -155,7 +155,7 @@ const ColorPanel = ({
             </div>
           )}
 
-          <SiteLinks />
+          <SupportLink />
         </div>
       </div>
     </aside>

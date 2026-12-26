@@ -1,4 +1,6 @@
-export const SOURCE_URL = "https://github.com/HabibSay/huewall";
+export const REPOSITORY = "HabibSay/huewall";
+
+export const SOURCE_URL = `https://github.com/${REPOSITORY}`;
 
 /** Where visitors can give, such as a GitHub Sponsors or Ko-fi page. The link stays hidden while this is empty. */
 export const SUPPORT_URL: string = "";

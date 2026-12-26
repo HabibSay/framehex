@@ -11,6 +11,9 @@ import { bootstrapColors } from "./frameworks/bootstrap";
 import { carbonColors } from "./frameworks/carbon";
 import { mantineColors } from "./frameworks/mantine";
 import { tocasColors } from "./frameworks/tocas";
+import { primerColors } from "./frameworks/primer";
+import { uswdsColors } from "./frameworks/uswds";
+import { angularColors } from "./frameworks/angular";
 
 export interface ColorData {
   name: string;
@@ -51,12 +54,16 @@ export const colors: ColorData[] = [
   ...carbonColors,
   ...mantineColors,
   ...tocasColors,
+  ...primerColors,
+  ...uswdsColors,
+  ...angularColors,
 ];
 
 export const frameworks: Framework[] = [
   { id: "all", name: "All Frameworks", sourceUrl: "" },
   { id: "tailwind", name: "Tailwind CSS", sourceUrl: "https://tailwindcss.com/docs/colors" },
   { id: "material", name: "Material UI", sourceUrl: "https://mui.com/material-ui/customization/color/" },
+  { id: "angular", name: "Angular Material", sourceUrl: "https://material.angular.dev/guide/theming" },
   { id: "chakra", name: "Chakra UI", sourceUrl: "https://www.chakra-ui.com/docs/theming/colors" },
   { id: "radix", name: "Radix UI", sourceUrl: "https://www.radix-ui.com/colors" },
   { id: "prime", name: "PrimeReact", sourceUrl: "https://primereact.dev/docs/styled/guides/theming/styled" },
@@ -65,8 +72,10 @@ export const frameworks: Framework[] = [
   { id: "antd", name: "Ant Design", sourceUrl: "https://ant.design/docs/spec/colors" },
   { id: "bootstrap", name: "Bootstrap", sourceUrl: "https://getbootstrap.com/docs/5.3/customize/color/" },
   { id: "carbon", name: "IBM Carbon", sourceUrl: "https://www.carbondesignsystem.com/building-blocks/foundations/color/overview" },
+  { id: "primer", name: "GitHub Primer", sourceUrl: "https://primer.style/product/getting-started/foundations/color-usage/" },
   { id: "mantine", name: "Mantine", sourceUrl: "https://mantine.dev/theming/colors/" },
-  { id: "tocas", name: "Tocas UI", sourceUrl: "https://tocas-ui.com/5.0/en-us/colors.html" }
+  { id: "tocas", name: "Tocas UI", sourceUrl: "https://tocas-ui.com/5.0/en-us/colors.html" },
+  { id: "uswds", name: "USWDS", sourceUrl: "https://designsystem.digital.gov/design-tokens/color/system-tokens/" },
 ];
 
 export const getFrameworkName = (id: string) =>

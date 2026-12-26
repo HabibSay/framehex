@@ -52,9 +52,9 @@ const FamilyList = ({
 
       {families.map((family) => (
         <div key={family.id} className="flex flex-col gap-0.5 desk:flex-row desk:items-center desk:gap-3">
-          <h3 className={`font-bold ${isSingleFramework ? "desk:w-[118px]" : "desk:w-[190px]"} desk:shrink-0`}>
+          <h3 className={`font-bold ${isSingleFramework ? "desk:w-[140px]" : "desk:w-[214px]"} desk:shrink-0`}>
             {family.name}{" "}
-            {!isSingleFramework && <span className="font-normal">{getFrameworkName(family.framework)}</span>}
+            {!isSingleFramework && <span className="type-narrow font-normal">{getFrameworkName(family.framework)}</span>}
           </h3>
           <ShadeStrip family={family} markedId={selected.id} onSelect={onSelect} className="h-11 desk:h-9" />
         </div>

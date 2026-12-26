@@ -1,8 +1,9 @@
 # Web UI Framework Color Bank
 
-Browse, search and copy the official color palettes of 12 web UI frameworks:
-Tailwind CSS, Material UI, Chakra UI, Radix UI, PrimeReact, Open Color,
-React Spectrum, Ant Design, Bootstrap, IBM Carbon, Mantine and Tocas UI.
+Browse, search and copy the official color palettes of 15 web UI frameworks:
+Tailwind CSS, Material UI, Angular Material, Chakra UI, Radix UI, PrimeReact,
+Open Color, React Spectrum, Ant Design, Bootstrap, IBM Carbon, GitHub Primer,
+Mantine, Tocas UI and USWDS.
 
 ## Features
 

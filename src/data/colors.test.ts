@@ -15,10 +15,24 @@ describe("color bank", () => {
     expect(new Set(colors.map(({ framework }) => framework))).toEqual(new Set(listed));
   });
 
-  it("has a light and a dark version of every Spectrum color", () => {
+  it.each(["spectrum", "primer"])("has a light and a dark version of every %s color", (framework) => {
     const names = (theme: string) =>
-      colors.filter((c) => c.framework === "spectrum" && c.category.startsWith(theme)).map((c) => c.name);
+      colors.filter((c) => c.framework === framework && c.category.startsWith(theme)).map((c) => c.name);
+    expect(names("Light/").length).toBeGreaterThan(0);
     expect(names("Light/")).toEqual(names("Dark/"));
+  });
+
+  // Checked against the documentation or the npm package of each framework
+  it.each([
+    ["primer-light-blue-5", "#0969da"],
+    ["primer-dark-blue-5", "#1f6feb"],
+    ["uswds-blue-50", "#2378c3"],
+    ["uswds-blue-vivid-30", "#58b4ff"],
+    ["uswds-red-warm-50", "#c3512c"],
+    ["angular-azure-40", "#005cbb"],
+    ["angular-spring-green-80", "#00e472"],
+  ])("knows the official value of %s", (id, hex) => {
+    expect(colors.find((color) => getColorId(color) === id)?.hex).toBe(hex);
   });
 });
 

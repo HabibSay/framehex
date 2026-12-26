@@ -16,7 +16,7 @@ const OUTPUT = fileURLToPath(new URL("../src/data/frameworks/", import.meta.url)
 
 const NEUTRALS = new Set([
   "Black", "White", "Gray", "Grey", "Slate", "Zinc", "Neutral", "Stone", "Mauve", "Olive", "Mist",
-  "Taupe", "Sage", "Sand", "Cool Gray", "Warm Gray", "Dark", "Light Gray", "Dark Gray",
+  "Taupe", "Sage", "Sand", "Cool Gray", "Warm Gray", "Dark", "Light Gray", "Dark Gray", "Gray Cool", "Gray Warm",
 ]);
 
 // ---------------------------------------------------------------- color values
@@ -226,6 +226,53 @@ const FRAMEWORKS = {
           shade(family, step, value, /gray|primary/.test(family) ? undefined : "feedback")
         ),
   },
+  primer: {
+    package: "@primer/primitives",
+    note: " (base colors of the light and dark themes)",
+    extract: ({ read }) =>
+      ["light", "dark"].flatMap((theme) => {
+        const source = read(`dist/internalCss/${theme}.css`);
+        // The same values are repeated for the system setting and for the explicit theme.
+        // Six digits only: "transparent" is written with eight
+        const values = new Map();
+        for (const [, key, value] of source.matchAll(/--base-color-([a-z]+(?:-\d+)?): (#[0-9a-f]{6});/g)) {
+          if (values.has(key) && values.get(key) !== value) throw new Error(`${theme} ${key} has two values`);
+          values.set(key, value);
+        }
+        return [...values].map(([key, value]) => {
+          const [family, step] = key.split("-");
+          return shade(family, step, value, `${toTitle(theme)}/${toTitle(family)}`);
+        });
+      }),
+  },
+  uswds: {
+    package: "@uswds/uswds",
+    note: " (system color tokens)",
+    extract: ({ read, list }) => {
+      const folder = "packages/uswds-core/src/styles/tokens/color";
+      return list(folder)
+        .map((file) => file.match(/^_(.+)\.scss$/)?.[1])
+        .filter((family) => family && !/^(index|global|.+-transparent)$/.test(family))
+        .sort()
+        .flatMap((family) => {
+          // Shades that a family does not have are set to false
+          const readShades = (source, name) =>
+            [...source.matchAll(/(\d+): (#[0-9a-fA-F]+)/g)].map(([, step, value]) => shade(name, step, value));
+          const [regular, vivid = ""] = read(`${folder}/_${family}.scss`).split('"vivid": (');
+          return [...readShades(regular, family), ...readShades(vivid, `${family}-vivid`)];
+        });
+    },
+  },
+  angular: {
+    package: "@angular/material",
+    note: " (Material 3 palettes)",
+    extract: ({ read }) =>
+      // The main scale comes first; the secondary and neutral ones after it only support it in a theme
+      [...read("core/theming/_palettes.scss").matchAll(/^\$([a-z-]+)-palette: _patch-error-palette\(\(([^()]*)/gm)].flatMap(
+        ([, family, tones]) =>
+          [...tones.matchAll(/(\d+): (#[0-9a-f]+)/g)].map(([, step, value]) => shade(family, step, value))
+      ),
+  },
 };
 
 // ---------------------------------------------------------------------- output
@@ -254,7 +301,7 @@ const render = (id, { package: packageName, note }, version, rows) => {
       .join("\n\n");
   };
   const header = `import { ColorData } from "../colors";\n\n// Source: ${packageName}@${version}${note}\n`;
-  if (id !== "spectrum") return `${header}export const ${id}Colors: ColorData[] = [\n${block(rows)}\n];\n`;
+  if (!rows.some(({ category }) => category.includes("/"))) return `${header}export const ${id}Colors: ColorData[] = [\n${block(rows)}\n];\n`;
   const [light, dark] = ["Light/", "Dark/"].map((theme) => block(rows.filter(({ category }) => category.startsWith(theme))));
   return `${header}
 // Light theme colors
@@ -267,7 +314,7 @@ const darkColors: ColorData[] = [
 ${dark}
 ];
 
-export const spectrumColors: ColorData[] = [...lightColors, ...darkColors];
+export const ${id}Colors: ColorData[] = [...lightColors, ...darkColors];
 `;
 };
 

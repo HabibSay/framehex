@@ -127,7 +127,7 @@ const Wall = ({ colors, zone, selected, onSelect, onZoneChange }: WallProps) => 
         {wall.map((part) => (
           <div
             key={part.zone}
-            className="flex min-w-[58px] flex-[1_1_18%] flex-col desk:flex-[var(--count)_1_0]"
+            className="flex min-w-[56px] flex-[1_1_18%] flex-col desk:flex-[var(--count)_1_0]"
             style={{ "--count": part.count } as CSSProperties}
           >
             <div className="flex h-[116px] desk:h-[clamp(200px,32vh,300px)]">

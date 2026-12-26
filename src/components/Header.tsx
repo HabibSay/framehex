@@ -1,8 +1,11 @@
 import { Search } from "lucide-react";
+import Logo from "@/components/Logo";
 import ThemeToggle from "@/components/ThemeToggle";
 import type { View } from "@/hooks/useColorBank";
 
 interface HeaderProps {
+  /** HEX code of the selected color */
+  color: string;
   view: View;
   onViewChange: (view: View) => void;
   query: string;
@@ -14,9 +17,9 @@ const VIEWS: { id: View; label: string }[] = [
   { id: "compare", label: "Compare" },
 ];
 
-const Header = ({ view, onViewChange, query, onQueryChange }: HeaderProps) => (
+const Header = ({ color, view, onViewChange, query, onQueryChange }: HeaderProps) => (
   <header className="flex flex-wrap items-center gap-x-6 gap-y-3">
-    <div className="type-widest text-[22px] font-extrabold">Color Bank</div>
+    <Logo color={color} />
     <nav aria-label="Views" className="flex gap-1 max-[440px]:order-2">
       {VIEWS.map(({ id, label }) => (
         <button
@@ -30,7 +33,7 @@ const Header = ({ view, onViewChange, query, onQueryChange }: HeaderProps) => (
         </button>
       ))}
     </nav>
-    <label className="flex min-h-11 min-w-0 flex-[1_1_240px] items-center gap-2.5 rounded-md bg-field px-3.5 focus-within:outline focus-within:outline-[3px] focus-within:outline-offset-2 max-md:order-3 max-md:basis-full">
+    <label className="flex min-h-11 min-w-0 flex-[1_1_240px] items-center gap-2.5 rounded-md bg-field px-3.5 focus-within:outline focus-within:outline-[3px] focus-within:outline-offset-2 max-md:order-3 max-md:basis-full desk:max-[1100px]:order-3 desk:max-[1100px]:basis-full">
       <Search className="h-5 w-5 shrink-0" />
       <input
         type="text"

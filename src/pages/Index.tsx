@@ -18,7 +18,13 @@ const Index = () => {
     // The palette and the phone panel share cells with the main column, so they can stick over it
     <div className="grid min-h-screen grid-cols-[minmax(0,1fr)] grid-rows-[1fr_auto] desk:grid-cols-[minmax(0,1fr)_clamp(340px,28vw,400px)] desk:grid-rows-[1fr]">
       <main className="col-start-1 row-start-1 flex min-w-0 flex-col gap-5 px-4 pb-7 pt-4 desk:px-8 desk:pb-28 desk:pt-6">
-        <Header view={view} onViewChange={state.setView} query={state.query} onQueryChange={state.setQuery} />
+        <Header
+          color={selected.hex}
+          view={view}
+          onViewChange={state.setView}
+          query={state.query}
+          onQueryChange={state.setQuery}
+        />
         {view === "browse" ? (
           <Browse state={state} />
         ) : (

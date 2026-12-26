@@ -1,49 +1,131 @@
-# Web UI Framework Color Bank
+# <img src="public/favicon.svg" alt="" width="32" height="32"> Huewall
 
-Browse, search and copy the official color palettes of 15 web UI frameworks:
-Tailwind CSS, Material UI, Angular Material, Chakra UI, Radix UI, PrimeReact,
-Open Color, React Spectrum, Ant Design, Bootstrap, IBM Carbon, GitHub Primer,
-Mantine, Tocas UI and USWDS.
+Every official color of 15 web UI frameworks on one wall: find a color, copy it,
+or see its closest match in the other frameworks.
 
-## Features
+**[Open Huewall](https://habibsay.github.io/huewall/)**
 
-- A wall of every color, sorted by everyday names: click a name, a shade or any
-  tile, or move with the arrow keys
-- Copy any color as HEX, RGB, HSL, OKLCH or a CSS variable, and check its
-  contrast with white and black text
-- Search by name, or type a HEX code to find the closest colors
-- Compare a color with its closest match in every framework
-- Save a palette in the browser and export it as CSS, Tailwind v4 or JSON
-- Light and dark mode
-- The view and the selected color are kept in the URL, so they can be bookmarked
-  or shared
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshot-dark.png">
+  <img src="docs/screenshot-light.png" alt="Huewall: a wall of colors sorted by name, the list of blue families below it, and the details of the selected color, Blue 500 from Tailwind CSS">
+</picture>
+
+## What you can do
+
+- **Browse.** The wall sorts every color under ten everyday names, from light to
+  dark. Click a name, a shade or any tile, or move with the arrow keys.
+- **Search.** Type a color name, or a HEX code to find the closest colors to it.
+- **Copy.** Take a color as HEX, RGB, HSL, OKLCH or a CSS variable, and check how
+  readable white and black text are on it.
+- **Compare.** See the closest color of every framework side by side.
+- **Keep a palette.** Collect colors in your browser, then copy them together as
+  CSS variables, a Tailwind v4 theme or JSON.
+- **Share.** The address of the page holds what you see, so a link or a bookmark
+  opens the same view. For example,
+  [`?view=compare&color=tailwind-blue-500`](https://habibsay.github.io/huewall/?view=compare&color=tailwind-blue-500)
+  compares Tailwind's Blue 500 with the other frameworks.
+
+It works on phones, with a keyboard, and in light and dark mode. There is no
+account, and your palette never leaves your browser.
+
+## The palettes
+
+The colors come from the official npm package of each framework.
+
+| Framework | Package |
+| --- | --- |
+| [Tailwind CSS](https://tailwindcss.com/docs/colors) | `tailwindcss` |
+| [Material UI](https://mui.com/material-ui/customization/color/) | `@mui/material` |
+| [Angular Material](https://material.angular.dev/guide/theming) | `@angular/material` |
+| [Chakra UI](https://www.chakra-ui.com/docs/theming/colors) | `@chakra-ui/react` |
+| [Radix UI](https://www.radix-ui.com/colors) | `@radix-ui/colors` |
+| [PrimeReact](https://primereact.dev/docs/styled/guides/theming/styled) | `@primeuix/themes` |
+| [Open Color](https://yeun.github.io/open-color/) | `open-color` |
+| [React Spectrum](https://react-spectrum.adobe.com/style-macro) | `@adobe/spectrum-tokens` |
+| [Ant Design](https://ant.design/docs/spec/colors) | `@ant-design/colors` |
+| [Bootstrap](https://getbootstrap.com/docs/5.3/customize/color/) | `bootstrap` |
+| [IBM Carbon](https://www.carbondesignsystem.com/building-blocks/foundations/color/overview) | `@carbon/colors` |
+| [GitHub Primer](https://primer.style/product/getting-started/foundations/color-usage/) | `@primer/primitives` |
+| [Mantine](https://mantine.dev/theming/colors/) | `@mantine/core` |
+| [Tocas UI](https://tocas-ui.com/5.0/en-us/colors.html) | `tocas` |
+| [USWDS](https://designsystem.digital.gov/design-tokens/color/system-tokens/) | `@uswds/uswds` |
+
+Two details:
+
+- Tailwind CSS defines its colors in OKLCH. Their HEX codes here are the sRGB
+  equivalents.
+- Ant Design's grays are not in its package, so they come from its documentation.
+
+The closest colors are found in [OKLab](https://bottosson.github.io/posts/oklab/),
+a color space in which distances match what the eye sees.
+
+Huewall is not affiliated with these projects. Their names and palettes belong to
+their authors.
 
 ## Development
 
-Requires Node.js 22.22.2 or later.
+You need Node.js 22.22.2 or later.
 
 ```sh
 npm install
 npm run dev      # http://localhost:8080
-npm test
-npm run lint
-npm run build    # static files in dist/
 ```
 
-The app is a static site. The server must return `index.html` for unknown
-addresses so that the "Page not found" page can be shown.
+| Command | What it does |
+| --- | --- |
+| `npm test` | Runs the tests |
+| `npm run lint` | Checks the code |
+| `npm run build` | Builds the site in `dist/` |
+| `npm run preview` | Serves the built site |
+| `npm run palettes:update` | Updates the palettes |
 
-## Updating the palettes
+The site is made with React, TypeScript, Vite and Tailwind CSS. It has no server.
 
-```sh
-npm run palettes:update
-```
+| Folder | Contents |
+| --- | --- |
+| `src/components/` | The wall, the lists, the color panel and the other parts of the page |
+| `src/hooks/` | The state kept in the address, and the saved palette |
+| `src/lib/` | Color conversions, sorting, matching and export |
+| `src/data/` | The palettes and the list of frameworks |
+| `scripts/` | The script that updates the palettes |
 
-This downloads the latest official npm package of every framework, rewrites
-`src/data/frameworks/*.ts` and prints what changed. The packages are only read
-as text; none of their code is run. Review the diff and run the tests before
-committing.
+### Update the palettes
 
-To add a framework, describe it in `scripts/update-palettes.mjs` and list it in
-`src/data/colors.ts`. Its families find their place on the wall by themselves,
-from their name or their hue (`getZone` in `src/lib/bank.ts`).
+`npm run palettes:update` downloads the latest package of every framework,
+rewrites `src/data/frameworks/*.ts` and prints what changed. It only reads the
+packages as text and runs none of their code. Review the changes and run the
+tests before you commit.
+
+### Add a framework
+
+1. Describe its package in `scripts/update-palettes.mjs`.
+2. Run `npm run palettes:update`.
+3. List it in `src/data/colors.ts`.
+
+Its colors find their place on the wall by themselves, from their name or their
+hue.
+
+## Deployment
+
+Every push to `main` tests, builds and publishes the site to GitHub Pages, with
+`.github/workflows/pages.yml`. This needs one setting in the repository:
+Settings, Pages, Source, "GitHub Actions".
+
+The site is only static files, so any other host works too:
+
+- Set `BASE_PATH` when you build if the site is in a folder, such as `/huewall`.
+- Set `VITE_SITE_URL` to the full address of the site, without a slash at the
+  end. Link previews need it to find their image.
+- Return `index.html` for unknown addresses, so that the "Page not found" page
+  can be shown.
+
+## Help the project
+
+- Is a color wrong, or a framework missing?
+  [Open an issue](https://github.com/HabibSay/huewall/issues).
+- Do you find Huewall useful? Star the repository, so that others can find it.
+
+## License
+
+The code of Huewall is under the [MIT license](LICENSE). The palettes stay under
+the licenses of the projects they come from.

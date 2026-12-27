@@ -53,10 +53,12 @@ const ColorPanel = ({
       <div className="flex flex-col gap-6 px-4 py-3 desk:sticky desk:top-[min(0px,calc(100vh-890px))] desk:p-7">
         <div className="flex items-center gap-2">
           <div aria-live="polite" className="min-w-0 flex-1">
-            <h2 className="text-[22px] font-bold leading-none tracking-[-0.015em] [overflow-wrap:anywhere] desk:text-[44px]">
+            <h2 translate="no" className="text-[22px] font-bold leading-none tracking-[-0.015em] [overflow-wrap:anywhere] desk:text-[44px]">
               {color.name}
             </h2>
-            <p className="mt-1 text-sm desk:mt-2 desk:text-[17px]">{describeSource(color)}</p>
+            <p translate="no" className="mt-1 text-sm desk:mt-2 desk:text-[17px]">
+              {describeSource(color)}
+            </p>
           </div>
           <CopyButton
             key={color.id}
@@ -65,7 +67,7 @@ const ColorPanel = ({
             className="button shrink-0 px-3 font-bold desk:hidden"
             style={filled}
           >
-            {(isCopied) => (isCopied ? "Copied" : color.hex)}
+            {(isCopied) => <span translate="no">{isCopied ? "Copied" : color.hex}</span>}
           </CopyButton>
           <button
             type="button"
@@ -100,8 +102,8 @@ const ColorPanel = ({
                 >
                   {(isCopied) => (
                     <>
-                      {label}
-                      <strong className="text-right font-semibold tabular-nums [overflow-wrap:anywhere]">
+                      <span translate="no">{label}</span>
+                      <strong translate="no" className="text-right font-semibold tabular-nums [overflow-wrap:anywhere]">
                         {isCopied ? "Copied" : id === "css" ? getCssVariableName(color) : code}
                       </strong>
                     </>
@@ -119,7 +121,7 @@ const ColorPanel = ({
                 </div>
                 <div>{name === "white" ? "White text" : "Black text"}</div>
                 {/* Rounded down, so a ratio never looks better than it is */}
-                <strong>{(Math.floor(ratios[name] * 10) / 10).toFixed(1)}</strong> {describeContrast(ratios[name])}
+                <strong>{(Math.floor(ratios[name] * 10) / 10).toFixed(1)}</strong> <span>{describeContrast(ratios[name])}</span>
               </div>
             ))}
           </div>
@@ -136,9 +138,13 @@ const ColorPanel = ({
                     className="tile min-h-[72px] p-2.5 text-left text-[13px] leading-[1.3]"
                     style={{ backgroundColor: match.color.hex, color: getContrastColor(match.color.hex) }}
                   >
-                    <strong className="block">{match.color.name}</strong>
-                    <span className="block">{getFrameworkName(match.color.framework)}</span>
-                    {describeDistance(match.distance)}
+                    <strong translate="no" className="block">
+                      {match.color.name}
+                    </strong>
+                    <span translate="no" className="block">
+                      {getFrameworkName(match.color.framework)}
+                    </span>
+                    <span>{describeDistance(match.distance)}</span>
                   </button>
                 ))}
               </div>
@@ -150,7 +156,7 @@ const ColorPanel = ({
                 }}
                 className="mt-3 min-h-12 w-full rounded-md border-2 border-current font-bold"
               >
-                Compare all {matches.length} frameworks
+                {`Compare all ${matches.length} frameworks`}
               </button>
             </div>
           )}

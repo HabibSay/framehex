@@ -45,6 +45,7 @@ const PaletteTray = ({ palette, onSelect, onRemove, onClear }: PaletteTrayProps)
             >
               <button
                 type="button"
+                translate="no"
                 aria-label={`${color.name}, ${describeSource(color)}`}
                 onClick={() => onSelect(color)}
                 className="tile min-h-12 whitespace-nowrap pl-3 pr-1 text-sm font-semibold"

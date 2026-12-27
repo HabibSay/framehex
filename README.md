@@ -3,7 +3,7 @@
 Every official color of 15 web UI frameworks on one wall: find a color, copy it,
 or see its closest match in the other frameworks.
 
-**[Open Huewall](https://habibsay.github.io/huewall/)**
+**[Open Huewall](https://huewall.pages.dev/)**
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshot-dark.png">
@@ -22,7 +22,7 @@ or see its closest match in the other frameworks.
   CSS variables, a Tailwind v4 theme or JSON.
 - **Share.** The address of the page holds what you see, so a link or a bookmark
   opens the same view. For example,
-  [`?view=compare&color=tailwind-blue-500`](https://habibsay.github.io/huewall/?view=compare&color=tailwind-blue-500)
+  [`?view=compare&color=tailwind-blue-500`](https://huewall.pages.dev/?view=compare&color=tailwind-blue-500)
   compares Tailwind's Blue 500 with the other frameworks.
 
 It works on phones, with a keyboard, and in light and dark mode. There is no
@@ -102,17 +102,24 @@ To add a framework, follow the steps in the
 
 ## Deployment
 
-Every push to `main` tests, builds and publishes the site to GitHub Pages, with
-`.github/workflows/pages.yml`. This needs one setting in the repository:
-Settings, Pages, Source, "GitHub Actions".
+Every push to `main` tests and builds the site, then publishes it to
+[Cloudflare Pages](https://pages.cloudflare.com/), with
+`.github/workflows/pages.yml`. This needs two secrets in the repository
+(Settings, Secrets and variables, Actions):
+
+- `CLOUDFLARE_API_TOKEN`: a token with the permission Account, Cloudflare Pages,
+  Edit
+- `CLOUDFLARE_ACCOUNT_ID`: the ID of the Cloudflare account
 
 The site is only static files, so any other host works too:
 
-- Set `BASE_PATH` when you build if the site is in a folder, such as `/huewall`.
 - Set `VITE_SITE_URL` to the full address of the site, without a slash at the
-  end. Link previews need it to find their image.
-- Return `index.html` for unknown addresses, so that the "Page not found" page
-  can be shown.
+  end. Search engines and link previews need it.
+- Set `BASE_PATH` when you build if the site is in a folder, such as `/huewall`.
+- Return `404.html` for unknown addresses. The build creates it.
+
+The first address of the site, on GitHub Pages, sends visitors to the new one.
+The page that does it is `.github/pages/index.html`.
 
 ## Help the project
 

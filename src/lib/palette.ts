@@ -5,7 +5,7 @@ import { getContrastColor, getContrastRatio, mixColors } from "@/lib/color";
 export const ROLES = ["Background", "Text", "Main", "Accent", "Detail"] as const;
 
 /** Text needs this contrast to pass WCAG AA */
-const READABLE = 4.5;
+export const READABLE = 4.5;
 /** Shapes and large text need this one */
 const VISIBLE = 3;
 

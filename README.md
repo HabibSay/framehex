@@ -59,12 +59,18 @@ console.log(color.name, color.hex); // Blue 500 #2b7fff
 | --- | --- |
 | [`closest?hex=3b82f6`](https://framehex.pages.dev/api/v1/closest?hex=3b82f6) | The closest color of every framework to a HEX code |
 | [`colors/tailwind-blue-500.json`](https://framehex.pages.dev/api/v1/colors/tailwind-blue-500.json) | One color in every format, with its contrast and its closest color in the other frameworks |
+| [`palette?framework=tailwind`](https://framehex.pages.dev/api/v1/palette?framework=tailwind) | Five colors that go together, each with a role. They are new each time |
+| [`palette?hex=3b82f6`](https://framehex.pages.dev/api/v1/palette?hex=3b82f6) | The same around your own color, which stays the main one |
+| [`palette?colors=open-red-5,fff`](https://framehex.pages.dev/api/v1/palette?colors=open-red-5,fff) | Which of your colors are readable together, and the shade that fixes the others |
 | [`colors.json`](https://framehex.pages.dev/api/v1/colors.json) | Every color |
 | [`frameworks.json`](https://framehex.pages.dev/api/v1/frameworks.json) | Every framework |
 | [`frameworks/tailwind.json`](https://framehex.pages.dev/api/v1/frameworks/tailwind.json) | The colors of one framework |
 
-`closest` answers 100,000 requests a day, for all its users together. The other
-addresses are files without a limit.
+Add `format` to a palette to get code in place of JSON: `css`, `tailwind`,
+`tailwind3` or `scss`.
+
+`closest` and `palette` answer 100,000 requests a day together, for all their
+users. The other addresses are files without a limit.
 
 ## The palettes
 
@@ -119,17 +125,17 @@ npm run dev      # http://localhost:8080
 | `npm run palettes:update` | Updates the palettes |
 
 The site is made with React, TypeScript, Vite and Tailwind CSS. It has no server:
-only one address of the API runs code for each request, on Cloudflare.
+only two addresses of the API run code for each request, on Cloudflare.
 
 | Folder | Contents |
 | --- | --- |
 | `src/components/` | The wall, the lists, the color panel and the other parts of the page |
 | `src/components/palette/` | The page of the palette: its colors, the examples and the images |
-| `src/components/api/` | The live example on the page of the API |
+| `src/components/api/` | The live examples on the page of the API |
 | `src/hooks/` | The state kept in the address, and the saved palette |
 | `src/lib/` | Color conversions, sorting, matching, the palette generator, export and the answers of the API |
 | `src/data/` | The palettes and the list of frameworks |
-| `functions/` | The address of the API that runs on Cloudflare |
+| `functions/` | The addresses of the API that run on Cloudflare |
 | `scripts/` | The script that updates the palettes, and the step of the build that writes the files of the API |
 
 ### Update the palettes
@@ -153,8 +159,8 @@ Every push to `main` tests and builds the site, then publishes it to
   Edit
 - `CLOUDFLARE_ACCOUNT_ID`: the ID of the Cloudflare account
 
-The site is static files, so any other host works too, except for the address
-`closest` of the API, which needs Cloudflare Pages:
+The site is static files, so any other host works too, except for the addresses
+`closest` and `palette` of the API, which need Cloudflare Pages:
 
 - Set `VITE_SITE_URL` to the full address of the site, without a slash at the
   end. Search engines and link previews need it.

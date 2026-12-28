@@ -10,6 +10,7 @@ const root = path.resolve(import.meta.dirname, "..");
 interface Api {
   buildApiFiles: () => [path: string, answer: object][];
   answerClosest: (address: string) => Response;
+  answerPalette: (address: string) => Response;
 }
 
 const loadApi = async () => {
@@ -63,11 +64,12 @@ const serveApi = ({ config, middlewares }: ViteDevServer | PreviewServer) => {
     if (!request.url?.startsWith(start)) return next();
     try {
       const api = await loadApi();
-      const address = new URL(request.url.slice(start.length), "http://localhost");
+      const address = new URL(request.url.slice(start.length), `http://${request.headers.host}`);
       const name = address.pathname.slice(1);
       files ??= new Map(api.buildApiFiles());
       const file = files.get(name);
-      const answer = name === "closest" ? api.answerClosest(address.href) : file && Response.json(file);
+      const answers = { closest: api.answerClosest, palette: api.answerPalette };
+      const answer = answers[name as keyof typeof answers]?.(address.href) ?? (file && Response.json(file));
       if (!answer) return next();
       response.writeHead(answer.status, Object.fromEntries(answer.headers));
       response.end(await answer.text());

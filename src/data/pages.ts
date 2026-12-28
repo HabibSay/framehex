@@ -5,5 +5,5 @@ export const API_PAGE = {
   path: "/api",
   title: "FrameHex API: UI framework colors as JSON",
   description:
-    "Get the official colors of Tailwind CSS, Material UI, Bootstrap and more as JSON, or find the closest one to any HEX code. Free, without a key.",
+    "Get the colors of Tailwind CSS, Material UI, Bootstrap and more as JSON, find the closest one to a HEX code, or generate a palette. Free, without a key.",
 };

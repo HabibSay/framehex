@@ -378,6 +378,12 @@ describe("the page of my palette", () => {
     fireEvent.change(screen.getByRole("textbox", { name: "Name on the image" }), { target: { value: "Pool day" } });
     const images = within(screen.getByRole("group", { name: "Style of the image" }));
     expect(images.getAllByText("Pool day")).toHaveLength(3);
+    // The pool belongs to the examples: an image to share only shows the palette
+    expect(images.getAllByRole("button").map((button) => button.getAttribute("aria-label"))).toEqual([
+      "Wall image",
+      "Fan image",
+      "Mosaic image",
+    ]);
     await click("Fan image");
     expect(images.getByRole("button", { pressed: true })).toHaveAccessibleName("Fan image");
   });

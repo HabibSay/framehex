@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { Duck, Label, Parasol, Ring, Ripples, Rope, Swimmer } from "@/components/palette/shapes";
+import Mosaic from "@/components/palette/Mosaic";
+import { Label } from "@/components/palette/shapes";
 import { CUSTOM_FRAMEWORK, getFrameworkName } from "@/data/colors";
 import type { BankColor } from "@/lib/bank";
 import { getContrastColor, getContrastRatio, mixColors } from "@/lib/color";
@@ -11,7 +12,7 @@ import { fitText, splitName } from "@/lib/text";
 export const IMAGE_STYLES = [
   { id: "wall", label: "Wall" },
   { id: "fan", label: "Fan" },
-  { id: "poster", label: "Poster" },
+  { id: "mosaic", label: "Mosaic" },
 ] as const;
 
 export type ImageStyle = (typeof IMAGE_STYLES)[number]["id"];
@@ -210,63 +211,40 @@ const FanImage = ({ colors, title }: ImageProps) => {
   );
 };
 
-const POOL = "M210 -40H1120V850H400A190 190 0 0 1 210 660Z";
-
-/** The palette at work, with its colors as a caption */
-const PosterImage = ({ colors, title }: ImageProps) => {
-  const { bg, text, main, accent, detail, swimmer, rim, ripple } = paint(colors.map(({ hex }) => hex));
+/** Tiles that show how the colors look side by side, with their names as a caption */
+const MosaicImage = ({ colors, title }: ImageProps) => {
+  const hexes = colors.map(({ hex }) => hex);
+  const [bg, text = getContrastColor(bg)] = hexes;
+  const ink = getContrastRatio(text, bg) >= 3 ? text : getContrastColor(bg);
   const gap = 8;
   const width = (IMAGE_WIDTH - 2 * MARGIN - gap * (colors.length - 1)) / colors.length;
 
   return (
     <Canvas background={bg}>
-      <path d={POOL} fill={rim} transform="translate(-22 22)" />
-      <path d={POOL} fill={main} />
-      <Ripples
-        at={[
-          [330, 110, 1.6],
-          [640, 70, 1.8],
-          [300, 420, 1.6],
-          [560, 350, 1.8],
-          [880, 480, 1.6],
-          [420, 760, 1.6],
-          [700, 620, 1.8],
-          [930, 780, 1.6],
-          [330, 600, 1.4],
-        ]}
-        color={ripple}
-        width={7}
-      />
-      <Rope d="M210 540H1080" width={15} color={bg} otherColor={accent} />
-      <Swimmer x={760} y={700} scale={2} suit={swimmer} cap={accent} wake={ripple} />
-      <Ring x={480} y={230} r={92} turn={20} color={detail} otherColor={bg} />
-      <Duck x={780} y={330} turn={-160} scale={1.7} body={accent} beak={detail} eyes={text} />
-      <Parasol x={1000} y={120} r={210} turn={10} color={accent} otherColor={bg} />
-      <Parasol x={158} y={742} r={172} turn={4} color={detail} otherColor={accent} />
-
-      <Title y={1036} color={text}>
+      <Mosaic hexes={hexes} />
+      <Title y={1010} color={ink}>
         {title}
       </Title>
       {colors.map((color, i) => (
-        <g key={color.id} transform={`translate(${MARGIN + i * (width + gap)} 1076)`}>
+        <g key={color.id} transform={`translate(${MARGIN + i * (width + gap)} 1054)`}>
           <rect
             width={width}
-            height={136}
+            height={150}
             rx={14}
             fill={color.hex}
             // A chip that would vanish into the background gets an edge
             stroke={getContrastRatio(color.hex, bg) < 1.25 ? mixColors(bg, getContrastColor(bg), 0.3) : "none"}
             strokeWidth={2}
           />
-          <SwatchText color={color} x={16} y={34} hexY={118} width={width - 28} nameSize={24} size={15} />
+          <SwatchText color={color} x={16} y={38} hexY={130} width={width - 28} nameSize={26} size={17} />
         </g>
       ))}
-      <Brand y={1302} ink={text} bar={main} />
+      <Brand y={1302} ink={ink} bar={(colors[2] ?? colors[0]).hex} />
     </Canvas>
   );
 };
 
-const IMAGES = { wall: WallImage, fan: FanImage, poster: PosterImage };
+const IMAGES = { wall: WallImage, fan: FanImage, mosaic: MosaicImage };
 
 const PaletteImage = ({ style, ...props }: ImageProps & { style: ImageStyle }) => {
   const Image = IMAGES[style];

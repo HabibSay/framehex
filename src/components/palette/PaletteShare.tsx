@@ -86,7 +86,7 @@ const PaletteShare = ({ colors, shown }: PaletteShareProps) => {
                 <div
                   ref={isChosen ? chosenImage : undefined}
                   translate="no"
-                  className={isChosen ? "shadow-[0_0_0_4px_#fff,0_0_0_8px_#000]" : ""}
+                  className={isChosen ? "bg-white shadow-[0_0_0_4px_#fff,0_0_0_8px_#000]" : ""}
                 >
                   <PaletteImage style={id} colors={shown} title={title.trim()} />
                 </div>

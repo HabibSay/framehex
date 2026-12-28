@@ -49,4 +49,20 @@
   .type-widest {
     font-stretch: 125%;
   }
+
+  /* A name on one line, as large as its container allows. Long names have narrow letters in narrow tiles */
+  .fit-name {
+    white-space: nowrap;
+    font-size: min(var(--size), 100cqi / var(--ems));
+  }
+
+  @media screen(desk) {
+    @container (max-width: 300px) {
+      .fit-name {
+        font-size: min(var(--size), 100cqi / var(--narrow-ems));
+        font-stretch: var(--stretch);
+        word-spacing: var(--gap);
+      }
+    }
+  }
 }

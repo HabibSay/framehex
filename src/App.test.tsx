@@ -388,8 +388,11 @@ describe("the page of my palette", () => {
     expect(images.getByRole("button", { pressed: true })).toHaveAccessibleName("Stack image");
   });
 
-  it("keeps a long name on one line on the stack image", async () => {
+  it("keeps a long name on one line on the three images", async () => {
     await openPalette("&colors=uswds-indigo-cool-vivid-80,tailwind-sky-50");
+    const images = within(screen.getByRole("group", { name: "Style of the image" }));
+    expect(images.getAllByText("Indigo Cool Vivid 80")).toHaveLength(3);
+    // One size for all the names of the stack
     const stack = within(screen.getByRole("button", { name: "Stack image" }));
     const size = (name: string) => stack.getByText(name).getAttribute("font-size");
     expect(size("Indigo Cool Vivid 80")).toBe(size("Sky 50"));

@@ -6,7 +6,7 @@ import type { BankColor } from "@/lib/bank";
 import { getContrastColor, getContrastRatio, mixColors } from "@/lib/color";
 import { IMAGE_HEIGHT, IMAGE_WIDTH } from "@/lib/image";
 import { LOGO_BAR, LOGO_TILES } from "@/lib/logo";
-import { fitText, splitName } from "@/lib/text";
+import { fitName, fitText } from "@/lib/text";
 
 export const IMAGE_STYLES = [
   { id: "wall", label: "Wall" },
@@ -68,34 +68,27 @@ interface SwatchTextProps {
   width: number;
   nameSize: number;
   size: number;
-  /** For a name that already fits */
-  isOneLine?: boolean;
 }
 
-/** Name, framework and HEX code. A long name takes two lines instead of leaving its tile */
-const SwatchText = ({
-  color,
-  ink = getContrastColor(color.hex),
-  x,
-  y,
-  hexY,
-  width,
-  nameSize,
-  size,
-  isOneLine,
-}: SwatchTextProps) => {
+/** Name, framework and HEX code, each on one line */
+const SwatchText = ({ color, ink = getContrastColor(color.hex), x, y, hexY, width, nameSize, size }: SwatchTextProps) => {
   const isCustom = color.framework === CUSTOM_FRAMEWORK;
-  const lines = isOneLine ? [color.name] : splitName(color.name);
   const source = isCustom ? "Custom color" : getFrameworkName(color.framework);
-  const fontSize = Math.min(...lines.map((line) => fitText(line, width, nameSize)));
+  const name = fitName(color.name, width, nameSize);
   return (
     <>
-      {lines.map((line, i) => (
-        <Label key={i} x={x} y={y + i * fontSize} size={fontSize} fill={ink} weight={800} spacing={-0.5}>
-          {line}
-        </Label>
-      ))}
-      <Label x={x} y={y + (lines.length - 1) * fontSize + size * 1.45} size={fitText(source, width, size)} fill={ink}>
+      <Label
+        x={x}
+        y={y}
+        size={name.size}
+        stretch={name.stretch}
+        fill={ink}
+        weight={800}
+        spacing={name.stretch < 100 ? 0 : -0.5}
+      >
+        {color.name}
+      </Label>
+      <Label x={x} y={y + size * 1.45} size={fitText(source, width, size)} fill={ink}>
         {source}
       </Label>
       {/* The name of a custom color is its code already */}
@@ -153,7 +146,7 @@ const WallImage = ({ colors, title }: ImageProps) => {
               <rect width={width} height={openHeight} />
               <rect x={5} y={5} width={width - 10} height={openHeight - 10} fill="#fff" />
               <rect x={10} y={10} width={width - 20} height={openHeight - 20} fill={color.hex} />
-              <SwatchText color={color} x={26} y={58} hexY={206} width={width - 46} nameSize={40} size={21} />
+              <SwatchText color={color} x={26} y={58} hexY={206} width={width - 42} nameSize={40} size={21} />
             </g>
           </g>
         );
@@ -232,7 +225,6 @@ const StackImage = ({ colors, title }: ImageProps) => {
             width={textWidth}
             nameSize={nameSize}
             size={21}
-            isOneLine
           />
         );
       })}

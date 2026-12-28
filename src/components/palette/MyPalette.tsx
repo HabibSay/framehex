@@ -6,7 +6,7 @@ import PaletteDemo from "@/components/palette/PaletteDemo";
 import PalettePairs from "@/components/palette/PalettePairs";
 import PaletteShare from "@/components/palette/PaletteShare";
 import PaletteTiles, { EmptyTiles } from "@/components/palette/PaletteTiles";
-import SectionTitle from "@/components/palette/SectionTitle";
+import SectionTitle from "@/components/SectionTitle";
 import type { BankColor } from "@/lib/bank";
 import { VISIONS, type Vision } from "@/lib/color";
 import { generatePalette } from "@/lib/generate";

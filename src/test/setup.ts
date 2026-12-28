@@ -13,7 +13,8 @@ window.matchMedia = (query) =>
     removeListener: () => {},
   }) as unknown as MediaQueryList;
 
-window.scrollTo = () => {};
+// Chrome returns a promise: an effect must not pass it on to React
+window.scrollTo = (() => Promise.resolve()) as unknown as typeof window.scrollTo;
 
 // Tests never reach the network
 window.fetch = async () => new Response(null, { status: 503 });

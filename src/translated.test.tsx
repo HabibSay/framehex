@@ -1,7 +1,8 @@
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, it, vi } from "vitest";
 import App from "./App";
+import { answerClosest, answerPalette } from "./lib/api";
 
 /**
  * Does what Google Translate does to a page, but keeps the words: each text goes into new <font> elements.
@@ -70,12 +71,36 @@ const steps: [name: string, run: () => unknown][] = [
   ["remove a color", () => userEvent.click(screen.getAllByRole("button", { name: /^Remove / })[0])],
   ["go back to the wall again", click("Browse")],
   ["empty the palette", click("Remove all")],
+  ["open the page of the API", async () => {
+    await userEvent.click(within(screen.getByRole("navigation")).getByRole("link", { name: "API" }));
+    await screen.findByRole("button", { name: "Send" }, { timeout: 5000 });
+  }],
+  ["send another color", async () => {
+    type("ff5722")();
+    await click("Send")();
+    await screen.findByText("Deep Orange 500");
+  }],
+  ["send a mistake", async () => {
+    type("nope")();
+    await click("Send")();
+  }],
+  ["show another language", click("Python")],
+  ["show the palette", click("Palette")],
+  ["send a color for a palette", async () => {
+    type("ff5722")();
+    await click("Send")();
+    await waitFor(() => expect(screen.getByRole("list", { name: "Palette" }).textContent).toContain("#ff5722"));
+  }],
+  ["go back to the closest colors", click("Closest colors")],
 ];
 
 const collectTexts = async (afterEachStep: () => void) => {
   // Both runs have to generate the same palette
   let seed = 1;
   vi.spyOn(Math, "random").mockImplementation(() => (seed = (seed * 16807) % 2147483647) / 2147483647);
+  vi.spyOn(window, "fetch").mockImplementation(async (address) =>
+    (String(address).includes("palette") ? answerPalette : answerClosest)(String(address))
+  );
   localStorage.clear();
   window.history.replaceState(null, "", "/");
   render(<App />);

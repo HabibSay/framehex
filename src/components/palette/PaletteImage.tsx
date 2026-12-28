@@ -37,12 +37,12 @@ const Title = ({ x = MARGIN, y, color, children }: { x?: number; y: number; colo
   </Label>
 );
 
-/** Logo, name and address of the site. The logo frames the main color */
-const Brand = ({ x = MARGIN, y, ink, center }: { x?: number; y: number; ink: string; center: string }) => (
+/** Logo, name and address of the site */
+const Brand = ({ x = MARGIN, y, ink }: { x?: number; y: number; ink: string }) => (
   <>
     <g transform={`translate(${x} ${y - 35})`} shapeRendering="crispEdges">
       <path d={LOGO_FRAME} fill={ink} />
-      <rect {...LOGO_CENTER} fill={center} />
+      <rect {...LOGO_CENTER} />
     </g>
     <Label x={x + 64} y={y} size={32} fill={ink} weight={800} stretch={125}>
       FrameHex
@@ -147,7 +147,7 @@ const WallImage = ({ colors, title }: ImageProps) => {
           </g>
         );
       })}
-      <Brand x={26} y={1302} ink="#000000" center={(colors[2] ?? colors[0]).hex} />
+      <Brand x={26} y={1302} ink="#000000" />
     </Canvas>
   );
 };
@@ -203,7 +203,7 @@ const StackImage = ({ colors, title }: ImageProps) => {
       <Title y={142} color="#ffffff">
         {title}
       </Title>
-      <Brand y={218} ink="#ffffff" center={(colors[2] ?? colors[0]).hex} />
+      <Brand y={218} ink="#ffffff" />
       {/* From the bottom up */}
       {[...slabs].reverse().map(({ color, y }) => (
         <Slab key={color.id} hex={color.hex} y={y} thickness={thickness} />
@@ -256,7 +256,7 @@ const MosaicImage = ({ colors, title }: ImageProps) => {
           <SwatchText color={color} x={16} y={38} hexY={130} width={width - 28} nameSize={26} size={17} />
         </g>
       ))}
-      <Brand y={1302} ink={ink} center={(colors[2] ?? colors[0]).hex} />
+      <Brand y={1302} ink={ink} />
     </Canvas>
   );
 };

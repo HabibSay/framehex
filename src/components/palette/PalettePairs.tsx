@@ -1,4 +1,4 @@
-import SectionTitle from "@/components/palette/SectionTitle";
+import SectionTitle from "@/components/SectionTitle";
 import type { BankColor } from "@/lib/bank";
 import { describeContrast, formatRatio } from "@/lib/color";
 import { countReadable, listPairs } from "@/lib/palette";

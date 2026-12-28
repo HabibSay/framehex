@@ -5,7 +5,9 @@ import Compare from "@/components/Compare";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import PaletteTray from "@/components/PaletteTray";
+import { HOME_TITLE } from "@/data/pages";
 import { useColorBank } from "@/hooks/useColorBank";
+import { usePageTitle } from "@/hooks/usePageTitle";
 import { usePalette } from "@/hooks/usePalette";
 import { findMatches, type BankColor } from "@/lib/bank";
 import { generatePalette } from "@/lib/generate";
@@ -17,6 +19,7 @@ const MyPalette = lazy(() => loadOrReload(() => import("@/components/palette/MyP
 const joinIds = (colors: BankColor[]) => colors.map(({ id }) => id).join();
 
 const Index = () => {
+  usePageTitle(HOME_TITLE);
   const state = useColorBank();
   const { palette, arranged, has, toggle, clear, replace } = usePalette();
   const { selected, view, select, linkedColors } = state;
@@ -40,7 +43,6 @@ const Index = () => {
         }`}
       >
         <Header
-          color={selected.hex}
           view={view}
           onViewChange={state.setView}
           query={state.query}

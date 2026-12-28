@@ -13,7 +13,6 @@ const HARMONIES = [
   [40, 80],
 ];
 
-const ATTEMPTS = 60;
 /** How many of the closest shades one is drawn from, so that the same hue does not always give the same palette */
 const CHOICES = 4;
 
@@ -54,11 +53,21 @@ const findShade = (pool: BankColor[], [lightness, chroma, hue]: Target, taken: B
   const angle = (hue * Math.PI) / 180;
   const a = chroma * Math.cos(angle);
   const b = chroma * Math.sin(angle);
-  const closest = pool
-    .filter((color) => !taken.includes(color))
-    .map((color) => ({ color, distance: Math.hypot(color.lab[0] - lightness, color.lab[1] - a, color.lab[2] - b) }))
-    .sort((x, y) => x.distance - y.distance)
-    .slice(0, CHOICES);
+  // Kept in order while reading the pool once: sorting every shade each time took up to 50 times longer
+  const closest: { color: BankColor; distance: number }[] = [];
+  let limit = Infinity;
+  for (const color of pool) {
+    const { lab } = color;
+    // Most shades stop at the first test, which keeps the first request to the API fast
+    const lightnessGap = lab[0] - lightness;
+    if (lightnessGap * lightnessGap >= limit) continue;
+    const distance = lightnessGap * lightnessGap + (lab[1] - a) ** 2 + (lab[2] - b) ** 2;
+    if (distance >= limit || taken.includes(color)) continue;
+    const position = closest.findIndex((other) => distance < other.distance);
+    closest.splice(position < 0 ? closest.length : position, 0, { color, distance });
+    if (closest.length > CHOICES) closest.pop();
+    if (closest.length === CHOICES) limit = closest[CHOICES - 1].distance;
+  }
   return pick(closest).color;
 };
 
@@ -76,11 +85,16 @@ const rate = ([background, text, main, accent, detail]: BankColor[]) =>
 
 /**
  * Draws a palette of official shades, one per role. The locked colors keep their role,
- * and the others are chosen to go with them.
+ * and the others are chosen to go with them. More attempts give a better palette, and take longer.
  */
-export const generatePalette = (colors: BankColor[], lockedIds: string[], framework: string) => {
+export const generatePalette = (
+  colors: (BankColor | undefined)[],
+  lockedIds: string[],
+  framework: string,
+  attempts = 60
+) => {
   const pool = framework === "all" ? bank : bank.filter((color) => color.framework === framework);
-  const locked = colors.map((color) => (lockedIds.includes(color.id) ? color : undefined));
+  const locked = colors.map((color) => (lockedIds.includes(color?.id) ? color : undefined));
   const kept = locked.filter(Boolean);
   const [background, text, main, accent, detail] = locked;
 
@@ -102,7 +116,7 @@ export const generatePalette = (colors: BankColor[], lockedIds: string[], framew
 
   let best: BankColor[] = [];
   let bestScore = -1;
-  for (let i = 0; i < ATTEMPTS && bestScore < 1; i++) {
+  for (let i = 0; i < attempts && bestScore < 1; i++) {
     const palette = attempt();
     const score = rate(palette);
     if (score > bestScore) [best, bestScore] = [palette, score];

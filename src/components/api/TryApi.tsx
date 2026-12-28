@@ -26,12 +26,11 @@ interface TryApiProps {
   example: Example;
   /** Address that all the others start with */
   start: string;
-  onColorChange: (hex: string) => void;
 }
 
 const paint = (hex: string) => ({ backgroundColor: hex, color: getContrastColor(hex) });
 
-const TryApi = ({ example, start, onColorChange }: TryApiProps) =>
+const TryApi = ({ example, start }: TryApiProps) =>
   example === "closest" ? (
     <TryRequest
       key={example}
@@ -41,7 +40,6 @@ const TryApi = ({ example, start, onColorChange }: TryApiProps) =>
       initialAnswer={findClosest(`#${EXAMPLE}`)}
       getPath={(text) => readHex(text)?.replace("#", "closest?hex=")}
       getColor={({ hex }) => hex}
-      onColorChange={onColorChange}
     >
       {/* The color is the frame of its matches: the harder an edge is to see, the closer they are */}
       {({ closest }) => (
@@ -75,7 +73,6 @@ const TryApi = ({ example, start, onColorChange }: TryApiProps) =>
       // Without a color, the API chooses all five
       getPath={(text) => (text.trim() ? readHex(text)?.replace("#", "palette?hex=") : "palette")}
       getColor={({ colors }) => colors[2].hex}
-      onColorChange={onColorChange}
     >
       {({ colors }) => (
         <ol aria-label="Palette" className="flex flex-col">

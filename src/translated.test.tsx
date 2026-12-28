@@ -72,7 +72,7 @@ const steps: [name: string, run: () => unknown][] = [
   ["go back to the wall again", click("Browse")],
   ["empty the palette", click("Remove all")],
   ["open the page of the API", async () => {
-    await userEvent.click(screen.getByRole("link", { name: "API" }));
+    await userEvent.click(within(screen.getByRole("navigation")).getByRole("link", { name: "API" }));
     await screen.findByRole("button", { name: "Send" }, { timeout: 5000 });
   }],
   ["send another color", async () => {

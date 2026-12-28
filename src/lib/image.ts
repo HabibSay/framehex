@@ -76,7 +76,7 @@ export const getFileName = (title: string) => {
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
-  return `huewall-${slug || "palette"}.png`;
+  return `framehex-${slug || "palette"}.png`;
 };
 
 /** Saves the drawing as a PNG: from the share sheet on a phone, which can add it to the photos, or as a download */

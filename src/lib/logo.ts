@@ -1,23 +1,14 @@
-export const LOGO_SIZE = 45;
+export const LOGO_SIZE = 48;
 
-// Two columns of the wall, drawn from Tailwind CSS shades
-const COLUMNS = [
-  { x: 0, colors: ["#ffdf20", "#ff8904", "#fb2c36", "#c70036", "#460809"] },
-  { x: 30, colors: ["#a2f4fd", "#00bcff", "#155dfc", "#372aac", "#1e1a4d"] },
-];
+/** The # of a HEX code, drawn as a frame. Its sides are multiples of 3, to stay sharp at 16 and 32 pixels */
+export const LOGO_FRAME = "M6 0h9v6h18v-6h9v6h6v9h-6v18h6v9h-6v6h-9v-6h-18v6h-9v-6h-6v-9h6v-18h-6v-9h6z";
 
-export const LOGO_TILES = COLUMNS.flatMap(({ x, colors }) =>
-  colors.map((fill, index) => ({ x, y: index * 9, width: 15, height: 9, fill }))
-);
+/** The color inside the frame: the selected one */
+export const LOGO_CENTER = { x: 15, y: 15, width: 18, height: 18 };
 
-/** The tile that joins both columns into an H takes the selected color */
-export const LOGO_BAR = { x: 15, y: 18, width: 15, height: 9 };
-
-/** The logo as an icon for the browser tab, on a grid that stays sharp at 16 pixels */
+/** The logo as an icon for the browser tab. The frame turns white in a dark browser */
 export const createFavicon = (hex: string) => {
-  const rects = [...LOGO_TILES, { ...LOGO_BAR, fill: hex }].map(
-    ({ x, y, width, height, fill }) => `<path fill="${fill}" d="M${x} ${y}h${width}v${height}h-${width}z"/>`
-  );
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" shape-rendering="crispEdges">${rects.join("")}</svg>`;
+  const { x, y, width, height } = LOGO_CENTER;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${LOGO_SIZE} ${LOGO_SIZE}" shape-rendering="crispEdges"><style>@media (prefers-color-scheme: dark) { path { fill: #fff } }</style><path d="${LOGO_FRAME}"/><rect x="${x}" y="${y}" width="${width}" height="${height}" fill="${hex}"/></svg>`;
   return `data:image/svg+xml,${encodeURIComponent(svg)}`;
 };

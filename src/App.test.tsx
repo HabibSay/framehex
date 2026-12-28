@@ -160,7 +160,7 @@ describe("the URL", () => {
   it("shows a page for unknown addresses", async () => {
     open("/nope");
     expect(title()).toBe("Page not found");
-    await userEvent.click(screen.getByRole("link", { name: "Back to Huewall" }));
+    await userEvent.click(screen.getByRole("link", { name: "Back to FrameHex" }));
     expect(title()).toBe(fullTitle);
   });
 });

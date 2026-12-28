@@ -14,7 +14,7 @@ describe("GitHub link", () => {
     render(<GithubLink />);
     expect(await screen.findByText("1.2K")).toBeInTheDocument();
     expect(link()).toHaveAccessibleName("Source code on GitHub, 1234 stars");
-    expect(link()).toHaveAttribute("href", "https://github.com/HabibSay/huewall");
+    expect(link()).toHaveAttribute("href", "https://github.com/HabibSay/framehex");
   });
 
   it("asks for the stars once per visit", async () => {

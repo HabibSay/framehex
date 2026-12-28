@@ -1,4 +1,4 @@
-# Contributing to Huewall
+# Contributing to FrameHex
 
 You can help without writing code: report a wrong color, or suggest a framework.
 If you want to change the site itself, this page takes you from the clone to the
@@ -6,12 +6,12 @@ pull request. English and French are both fine.
 
 ## Report a problem
 
-[Open an issue](https://github.com/HabibSay/huewall/issues/new/choose) and pick
+[Open an issue](https://github.com/HabibSay/framehex/issues/new/choose) and pick
 the form that fits. For a problem with a color or a page, include the address of
 the page: it holds the color and the view you were looking at.
 
 If you find a security problem, do not open an issue. Write to the email address
-at the bottom of the [site](https://huewall.pages.dev/) instead.
+at the bottom of the [site](https://framehex.pages.dev/) instead.
 
 ## Choose something to work on
 
@@ -20,14 +20,14 @@ an issue first for a new framework, a new feature or a change to the design, so
 that we agree on it before you spend time on it.
 
 Issues labeled
-[`good first issue`](https://github.com/HabibSay/huewall/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
+[`good first issue`](https://github.com/HabibSay/framehex/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
 are a good place to start. Leave a comment to say that you are working on one.
 
 ## Set up the project
 
 You need Git and Node.js 22.22.2 or later.
 
-1. [Fork the repository](https://github.com/HabibSay/huewall/fork), then clone
+1. [Fork the repository](https://github.com/HabibSay/framehex/fork), then clone
    your fork.
 2. Start the site:
 
@@ -59,7 +59,7 @@ npm package of each framework, and your change would be lost at the next update.
 
 ## Add a framework
 
-Huewall takes frameworks that publish their colors in an npm package, under a
+FrameHex takes frameworks that publish their colors in an npm package, under a
 license that allows reuse.
 
 1. Add an entry to `FRAMEWORKS` in `scripts/update-palettes.mjs`. Its key is the

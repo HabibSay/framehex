@@ -5,7 +5,7 @@ import { CUSTOM_FRAMEWORK, getFrameworkName } from "@/data/colors";
 import type { BankColor } from "@/lib/bank";
 import { getContrastColor, getContrastRatio, mixColors } from "@/lib/color";
 import { IMAGE_HEIGHT, IMAGE_WIDTH } from "@/lib/image";
-import { LOGO_BAR, LOGO_TILES } from "@/lib/logo";
+import { LOGO_CENTER, LOGO_FRAME } from "@/lib/logo";
 import { fitName, fitText } from "@/lib/text";
 
 export const IMAGE_STYLES = [
@@ -37,22 +37,18 @@ const Title = ({ x = MARGIN, y, color, children }: { x?: number; y: number; colo
   </Label>
 );
 
-/** Logo, name and address of the site. The bar of the logo takes the main color */
-const Brand = ({ x = MARGIN, y, ink, bar }: { x?: number; y: number; ink: string; bar: string }) => (
+/** Logo, name and address of the site. The logo frames the main color */
+const Brand = ({ x = MARGIN, y, ink, center }: { x?: number; y: number; ink: string; center: string }) => (
   <>
-    <g transform={`translate(${x} ${y - 34})`} shapeRendering="crispEdges">
-      {LOGO_TILES.map((tile) => (
-        <rect key={tile.fill} {...tile} />
-      ))}
-      <rect x={LOGO_BAR.x - 3} y={LOGO_BAR.y - 3} width={LOGO_BAR.width + 6} height={LOGO_BAR.height + 6} />
-      <rect x={LOGO_BAR.x - 1.5} y={LOGO_BAR.y - 1.5} width={LOGO_BAR.width + 3} height={LOGO_BAR.height + 3} fill="#fff" />
-      <rect {...LOGO_BAR} fill={bar} />
+    <g transform={`translate(${x} ${y - 35})`} shapeRendering="crispEdges">
+      <path d={LOGO_FRAME} fill={ink} />
+      <rect {...LOGO_CENTER} fill={center} />
     </g>
-    <Label x={x + 62} y={y} size={32} fill={ink} weight={800} stretch={125}>
-      Huewall
+    <Label x={x + 64} y={y} size={32} fill={ink} weight={800} stretch={125}>
+      FrameHex
     </Label>
     <Label x={IMAGE_WIDTH - x} y={y} size={24} fill={ink} weight={600} anchor="end">
-      huewall.pages.dev
+      framehex.pages.dev
     </Label>
   </>
 );
@@ -151,7 +147,7 @@ const WallImage = ({ colors, title }: ImageProps) => {
           </g>
         );
       })}
-      <Brand x={26} y={1302} ink="#000000" bar={(colors[2] ?? colors[0]).hex} />
+      <Brand x={26} y={1302} ink="#000000" center={(colors[2] ?? colors[0]).hex} />
     </Canvas>
   );
 };
@@ -207,7 +203,7 @@ const StackImage = ({ colors, title }: ImageProps) => {
       <Title y={142} color="#ffffff">
         {title}
       </Title>
-      <Brand y={218} ink="#ffffff" bar={(colors[2] ?? colors[0]).hex} />
+      <Brand y={218} ink="#ffffff" center={(colors[2] ?? colors[0]).hex} />
       {/* From the bottom up */}
       {[...slabs].reverse().map(({ color, y }) => (
         <Slab key={color.id} hex={color.hex} y={y} thickness={thickness} />
@@ -260,7 +256,7 @@ const MosaicImage = ({ colors, title }: ImageProps) => {
           <SwatchText color={color} x={16} y={38} hexY={130} width={width - 28} nameSize={26} size={17} />
         </g>
       ))}
-      <Brand y={1302} ink={ink} bar={(colors[2] ?? colors[0]).hex} />
+      <Brand y={1302} ink={ink} center={(colors[2] ?? colors[0]).hex} />
     </Canvas>
   );
 };

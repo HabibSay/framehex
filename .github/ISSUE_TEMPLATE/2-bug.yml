@@ -13,7 +13,7 @@ body:
     id: page
     attributes:
       label: Address of the page
-      placeholder: https://huewall.pages.dev/?view=compare&color=tailwind-blue-500
+      placeholder: https://framehex.pages.dev/?view=compare&color=tailwind-blue-500
     validations:
       required: true
   - type: input

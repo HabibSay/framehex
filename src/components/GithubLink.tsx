@@ -16,7 +16,7 @@ const GithubLink = () => {
     >
       <Github className="h-6 w-6 shrink-0" />
       {stars > 0 && (
-        <span className="flex items-center gap-1 text-[15px] font-semibold tabular-nums max-[359px]:hidden">
+        <span className="flex items-center gap-1 text-[15px] font-semibold tabular-nums max-[379px]:hidden">
           <Star className="h-4 w-4 shrink-0 fill-current" />
           {formatCount(stars)}
         </span>

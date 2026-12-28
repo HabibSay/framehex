@@ -5,7 +5,7 @@ import { copyFileSync } from "fs";
 import path from "path";
 
 // Full address of the site, for search engines and link previews
-process.env.VITE_SITE_URL ??= "https://huewall.pages.dev";
+process.env.VITE_SITE_URL ??= "https://framehex.pages.dev";
 
 // Hosts serve this file for unknown addresses: the app then shows its own page
 const notFoundPage: Plugin = {
@@ -15,7 +15,7 @@ const notFoundPage: Plugin = {
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  // Set when the site is not at the root of its domain, such as "/huewall"
+  // Set when the site is not at the root of its domain, such as "/framehex"
   base: `${process.env.BASE_PATH ?? ""}/`,
   server: {
     host: "::",

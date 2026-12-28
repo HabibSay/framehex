@@ -1,4 +1,4 @@
-export const REPOSITORY = "HabibSay/huewall";
+export const REPOSITORY = "HabibSay/framehex";
 
 export const SOURCE_URL = `https://github.com/${REPOSITORY}`;
 

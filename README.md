@@ -1,13 +1,13 @@
-# <img src="public/favicon.svg" alt="" width="32" height="32"> Huewall
+# <img src="public/favicon.svg" alt="" width="32" height="32"> FrameHex
 
 Every official color of 15 web UI frameworks on one wall: find a color, copy it,
 or see its closest match in the other frameworks.
 
-**[Open Huewall](https://huewall.pages.dev/)**
+**[Open FrameHex](https://framehex.pages.dev/)**
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshot-dark.png">
-  <img src="docs/screenshot-light.png" alt="Huewall: a wall of colors sorted by name, the list of blue families below it, and the details of the selected color, Blue 500 from Tailwind CSS">
+  <img src="docs/screenshot-light.png" alt="FrameHex: a wall of colors sorted by name, the list of blue families below it, and the details of the selected color, Blue 500 from Tailwind CSS">
 </picture>
 
 ## What you can do
@@ -21,7 +21,7 @@ or see its closest match in the other frameworks.
 - **Generate a palette.** Get five official shades that work together, from every
   framework or from one. Lock the colors you like and generate the others.
 - **Try your palette.** See your colors on a website and a phone app, with full
-  color vision or the most common kinds of color blindness. Huewall lists which
+  color vision or the most common kinds of color blindness. FrameHex lists which
   pairs are readable, and suggests the closest official shade that fixes the
   others.
 - **Take it with you.** Copy the palette as CSS variables, a Tailwind v4 theme, a
@@ -29,7 +29,7 @@ or see its closest match in the other frameworks.
   image in one of three styles.
 - **Share a view.** The address of the page holds what you see, so a link or a
   bookmark opens the same view. For example,
-  [`?view=compare&color=tailwind-blue-500`](https://huewall.pages.dev/?view=compare&color=tailwind-blue-500)
+  [`?view=compare&color=tailwind-blue-500`](https://framehex.pages.dev/?view=compare&color=tailwind-blue-500)
   compares Tailwind's Blue 500 with the other frameworks.
 
 It works on phones, with a keyboard, and in light and dark mode. There is no
@@ -71,7 +71,7 @@ Two details:
 The closest colors are found in [OKLab](https://bottosson.github.io/posts/oklab/),
 a color space in which distances match what the eye sees.
 
-Huewall is not affiliated with these projects. Their names and palettes belong to
+FrameHex is not affiliated with these projects. Their names and palettes belong to
 their authors.
 
 ## Development
@@ -128,7 +128,7 @@ The site is only static files, so any other host works too:
 
 - Set `VITE_SITE_URL` to the full address of the site, without a slash at the
   end. Search engines and link previews need it.
-- Set `BASE_PATH` when you build if the site is in a folder, such as `/huewall`.
+- Set `BASE_PATH` when you build if the site is in a folder, such as `/framehex`.
 - Return `404.html` for unknown addresses. The build creates it.
 
 The first address of the site, on GitHub Pages, sends visitors to the new one.
@@ -137,14 +137,14 @@ The page that does it is `.github/pages/index.html`.
 ## Help the project
 
 - Is a color wrong, or a framework missing?
-  [Open an issue](https://github.com/HabibSay/huewall/issues/new/choose).
+  [Open an issue](https://github.com/HabibSay/framehex/issues/new/choose).
 - Do you want to change something yourself? Read the
   [contribution guide](CONTRIBUTING.md).
-- Do you find Huewall useful? Star the repository, so that others can find it.
+- Do you find FrameHex useful? Star the repository, so that others can find it.
 - Do you want to support its development?
   [Become a sponsor](https://github.com/sponsors/HabibSay).
 
 ## License
 
-The code of Huewall is under the [MIT license](LICENSE). The palettes stay under
+The code of FrameHex is under the [MIT license](LICENSE). The palettes stay under
 the licenses of the projects they come from.

@@ -23,7 +23,8 @@ export const Label = ({ size, weight = 500, stretch, spacing, anchor, children, 
     fontWeight={weight}
     letterSpacing={spacing}
     textAnchor={anchor}
-    style={stretch ? { fontStretch: `${stretch}%` } : undefined}
+    // Narrow words need a clearer space between them
+    style={stretch ? { fontStretch: `${stretch}%`, wordSpacing: stretch < 100 ? "0.06em" : undefined } : undefined}
   >
     {children}
   </text>

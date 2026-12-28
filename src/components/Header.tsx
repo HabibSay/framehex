@@ -15,9 +15,9 @@ interface HeaderProps {
 
 const Header = ({ color, view, onViewChange, query, onQueryChange }: HeaderProps) => (
   <header className="[container-type:inline-size]">
-    <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+    <div className="flex flex-wrap items-center gap-x-5 gap-y-3 [@container(max-width:700px)]:gap-x-4">
       <Logo color={color} />
-      <nav aria-label="Views" className="flex gap-1 max-[560px]:order-2 max-[560px]:basis-full">
+      <nav aria-label="Views" className="flex gap-1 [@container(max-width:619px)]:order-2 [@container(max-width:619px)]:basis-full">
         {VIEWS.map(({ id, label }) => (
           <button
             key={id}
@@ -30,7 +30,7 @@ const Header = ({ color, view, onViewChange, query, onQueryChange }: HeaderProps
           </button>
         ))}
       </nav>
-      <label className="flex min-h-11 min-w-0 flex-[1_1_240px] items-center gap-2.5 rounded-md bg-field px-3.5 focus-within:outline focus-within:outline-[3px] focus-within:outline-offset-2 [@container(max-width:880px)]:order-3 [@container(max-width:880px)]:basis-full">
+      <label className="flex min-h-11 min-w-0 flex-[1_1_240px] items-center gap-2.5 rounded-md bg-field px-3.5 focus-within:outline focus-within:outline-[3px] focus-within:outline-offset-2 [@container(max-width:918px)]:order-3 [@container(max-width:918px)]:basis-full">
         <Search className="h-5 w-5 shrink-0" />
         <input
           type="text"

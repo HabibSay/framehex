@@ -1,4 +1,5 @@
 import FamilyList from "@/components/FamilyList";
+import FrameworkSelect from "@/components/FrameworkSelect";
 import PageTitle from "@/components/PageTitle";
 import Wall from "@/components/Wall";
 import { frameworks } from "@/data/colors";
@@ -18,25 +19,16 @@ const Browse = ({ state }: { state: ReturnType<typeof useColorBank> }) => (
   <>
     <div className="-mb-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
       <PageTitle>{getTitle(state)}</PageTitle>
-      <select
-        aria-label="Framework"
-        value={state.framework.id}
-        onChange={(event) => state.setFramework(event.target.value)}
-        className="min-h-11 rounded-md bg-field px-3 text-base font-semibold"
-      >
-        {frameworks.map(({ id, name }) => (
-          <option key={id} value={id}>
-            {id === "all" ? `All ${frameworks.length - 1} frameworks` : name}
-          </option>
-        ))}
-      </select>
+      <FrameworkSelect label="Framework" value={state.framework.id} onChange={state.setFramework} />
     </div>
 
     {state.colors.length === 0 ? (
       <p className="mt-3 max-w-[46ch] text-lg">
-        No color matches this name here.{" "}
-        {state.framework.id !== "all" && `Choose “All ${frameworks.length - 1} frameworks” to search everywhere, or `}
-        {state.framework.id !== "all" ? "paste" : "Try a shorter name, or paste"} a HEX code to find the closest colors.
+        {`No color matches this name here. ${
+          state.framework.id === "all"
+            ? "Try a shorter name"
+            : `Choose “All ${frameworks.length - 1} frameworks” to search everywhere`
+        }, or paste a HEX code to find the closest colors.`}
       </p>
     ) : (
       <>

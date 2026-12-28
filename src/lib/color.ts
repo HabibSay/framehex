@@ -18,6 +18,15 @@ const round = (value: number, digits: number) => String(Number(value.toFixed(dig
 export const hexToRgb = (hex: string) =>
   [1, 3, 5].map((start) => parseInt(hex.slice(start, start + 2), 16)) as Triplet;
 
+const rgbToHex = (rgb: number[]) =>
+  `#${rgb.map((value) => Math.round(Math.min(255, Math.max(0, value))).toString(16).padStart(2, "0")).join("")}`;
+
+/** `amount` goes from 0, only the first color, to 1, only the second */
+export const mixColors = (from: string, to: string, amount: number) => {
+  const target = hexToRgb(to);
+  return rgbToHex(hexToRgb(from).map((value, i) => value + (target[i] - value) * amount));
+};
+
 const hexToLinearRgb = (hex: string) =>
   hexToRgb(hex).map((value) => {
     const channel = value / 255;
@@ -77,11 +86,31 @@ export const formatColor = (color: ColorData, format: ColorFormat) => {
   }
 };
 
-/** WCAG contrast ratios of white and black text on a color */
-export const getContrastRatios = (hex: string) => {
+const getLuminance = (hex: string) => {
   const [r, g, b] = hexToLinearRgb(hex);
-  const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  return { white: 1.05 / (luminance + 0.05), black: (luminance + 0.05) / 0.05 };
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+
+/** WCAG contrast ratio of two colors, from 1 to 21 */
+export const getContrastRatio = (a: string, b: string) => {
+  const [dark, light] = [getLuminance(a), getLuminance(b)].sort((x, y) => x - y);
+  return (light + 0.05) / (dark + 0.05);
+};
+
+/** WCAG contrast ratios of white and black text on a color */
+export const getContrastRatios = (hex: string) => ({
+  white: getContrastRatio(hex, "#ffffff"),
+  black: getContrastRatio(hex, "#000000"),
+});
+
+/** Rounded down, so a ratio never looks better than it is */
+export const formatRatio = (ratio: number) => (Math.floor(ratio * 10) / 10).toFixed(1);
+
+export const describeContrast = (ratio: number) => {
+  if (ratio >= 7) return "passes AAA";
+  if (ratio >= 4.5) return "passes AA";
+  if (ratio >= 3) return "large text only";
+  return "too low";
 };
 
 /** Black or white, whichever is easier to read (always at least 4.5:1) */
@@ -101,4 +130,44 @@ export const parseHex = (text: string) => {
     return `#${[...value.slice(1)].map((digit) => digit + digit).join("")}`;
   }
   return null;
+};
+
+export const VISIONS = [
+  { id: "normal", label: "Full color vision" },
+  { id: "protan", label: "Protanopia (no red)" },
+  { id: "deutan", label: "Deuteranopia (no green)" },
+  { id: "tritan", label: "Tritanopia (no blue)" },
+] as const;
+
+export type Vision = (typeof VISIONS)[number]["id"];
+
+// Machado, Oliveira and Fernandes, "A physiologically-based model for simulation of color vision deficiency" (2009)
+const VISION_MATRICES: Record<Exclude<Vision, "normal">, Triplet[]> = {
+  protan: [
+    [0.152286, 1.052583, -0.204868],
+    [0.114503, 0.786281, 0.099216],
+    [-0.003882, -0.048116, 1.051998],
+  ],
+  deutan: [
+    [0.367322, 0.860646, -0.227968],
+    [0.280085, 0.672501, 0.047413],
+    [-0.01182, 0.04294, 0.968881],
+  ],
+  tritan: [
+    [1.255528, -0.076749, -0.178779],
+    [-0.078411, 0.930809, 0.147602],
+    [0.004733, 0.691367, 0.3039],
+  ],
+};
+
+/** A color as someone with this vision sees it */
+export const simulateVision = (hex: string, vision: Vision) => {
+  if (vision === "normal") return hex;
+  const rgb = hexToLinearRgb(hex);
+  return rgbToHex(
+    VISION_MATRICES[vision].map((row) => {
+      const value = row.reduce((sum, factor, i) => sum + factor * rgb[i], 0);
+      return 255 * (value <= 0.0031308 ? value * 12.92 : 1.055 * value ** (1 / 2.4) - 0.055);
+    })
+  );
 };

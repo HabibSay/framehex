@@ -3,7 +3,7 @@
 Every official color of 15 web UI frameworks on one wall: find a color, copy it,
 or see its closest match in the other frameworks.
 
-**[Open Huewall](https://habibsay.github.io/huewall/)**
+**[Open Huewall](https://huewall.pages.dev/)**
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshot-dark.png">
@@ -18,15 +18,27 @@ or see its closest match in the other frameworks.
 - **Copy.** Take a color as HEX, RGB, HSL, OKLCH or a CSS variable, and check how
   readable white and black text are on it.
 - **Compare.** See the closest color of every framework side by side.
-- **Keep a palette.** Collect colors in your browser, then copy them together as
-  CSS variables, a Tailwind v4 theme or JSON.
-- **Share.** The address of the page holds what you see, so a link or a bookmark
-  opens the same view. For example,
-  [`?view=compare&color=tailwind-blue-500`](https://habibsay.github.io/huewall/?view=compare&color=tailwind-blue-500)
+- **Generate a palette.** Get five official shades that work together, from every
+  framework or from one. Lock the colors you like and generate the others.
+- **Try your palette.** See your colors on a website and a phone app, with full
+  color vision or the most common kinds of color blindness. Huewall lists which
+  pairs are readable, and suggests the closest official shade that fixes the
+  others.
+- **Take it with you.** Copy the palette as CSS variables, a Tailwind v4 theme, a
+  Tailwind v3 configuration, SCSS or JSON, send its link, or download it as an
+  image in one of three styles.
+- **Share a view.** The address of the page holds what you see, so a link or a
+  bookmark opens the same view. For example,
+  [`?view=compare&color=tailwind-blue-500`](https://huewall.pages.dev/?view=compare&color=tailwind-blue-500)
   compares Tailwind's Blue 500 with the other frameworks.
 
 It works on phones, with a keyboard, and in light and dark mode. There is no
-account, and your palette never leaves your browser.
+account, and your palette stays in your browser unless you share it.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/palette-dark.png">
+  <img src="docs/palette-light.png" alt="The page My palette: five colors with their roles, and the website and phone app of a swimming pool drawn with them">
+</picture>
 
 ## The palettes
 
@@ -85,8 +97,9 @@ The site is made with React, TypeScript, Vite and Tailwind CSS. It has no server
 | Folder | Contents |
 | --- | --- |
 | `src/components/` | The wall, the lists, the color panel and the other parts of the page |
+| `src/components/palette/` | The page of the palette: its colors, the examples and the images |
 | `src/hooks/` | The state kept in the address, and the saved palette |
-| `src/lib/` | Color conversions, sorting, matching and export |
+| `src/lib/` | Color conversions, sorting, matching, the palette generator and export |
 | `src/data/` | The palettes and the list of frameworks |
 | `scripts/` | The script that updates the palettes |
 
@@ -102,17 +115,24 @@ To add a framework, follow the steps in the
 
 ## Deployment
 
-Every push to `main` tests, builds and publishes the site to GitHub Pages, with
-`.github/workflows/pages.yml`. This needs one setting in the repository:
-Settings, Pages, Source, "GitHub Actions".
+Every push to `main` tests and builds the site, then publishes it to
+[Cloudflare Pages](https://pages.cloudflare.com/), with
+`.github/workflows/pages.yml`. This needs two secrets in the repository
+(Settings, Secrets and variables, Actions):
+
+- `CLOUDFLARE_API_TOKEN`: a token with the permission Account, Cloudflare Pages,
+  Edit
+- `CLOUDFLARE_ACCOUNT_ID`: the ID of the Cloudflare account
 
 The site is only static files, so any other host works too:
 
-- Set `BASE_PATH` when you build if the site is in a folder, such as `/huewall`.
 - Set `VITE_SITE_URL` to the full address of the site, without a slash at the
-  end. Link previews need it to find their image.
-- Return `index.html` for unknown addresses, so that the "Page not found" page
-  can be shown.
+  end. Search engines and link previews need it.
+- Set `BASE_PATH` when you build if the site is in a folder, such as `/huewall`.
+- Return `404.html` for unknown addresses. The build creates it.
+
+The first address of the site, on GitHub Pages, sends visitors to the new one.
+The page that does it is `.github/pages/index.html`.
 
 ## Help the project
 

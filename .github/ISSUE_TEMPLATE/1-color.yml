@@ -7,7 +7,7 @@ body:
     attributes:
       label: Address of the page
       description: Select the color, then copy the address from your browser. It holds the color.
-      placeholder: https://habibsay.github.io/huewall/?color=tailwind-blue-500
+      placeholder: https://huewall.pages.dev/?color=tailwind-blue-500
     validations:
       required: true
   - type: input

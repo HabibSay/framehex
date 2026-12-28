@@ -111,10 +111,10 @@ const Wall = ({ colors, zone, selected, onSelect, onZoneChange }: WallProps) => 
         {hovered ? (
           <>
             <span className="h-6 w-6 shrink-0" style={{ backgroundColor: hovered.hex }} />
-            {`${hovered.name}, ${describeSource(hovered)}, ${hovered.hex}`}
+            <span translate="no">{`${hovered.name}, ${describeSource(hovered)}, ${hovered.hex}`}</span>
           </>
         ) : (
-          "Pick a color name, then a shade. Click its code to copy it."
+          <span>Pick a color name, then a shade. Click its code to copy it.</span>
         )}
       </p>
       <div

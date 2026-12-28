@@ -11,7 +11,7 @@ the form that fits. For a problem with a color or a page, include the address of
 the page: it holds the color and the view you were looking at.
 
 If you find a security problem, do not open an issue. Write to the email address
-at the bottom of the [site](https://habibsay.github.io/huewall/) instead.
+at the bottom of the [site](https://huewall.pages.dev/) instead.
 
 ## Choose something to work on
 
@@ -94,7 +94,8 @@ license that allows reuse.
 4. Compare a few colors with that page, and add two or three of them to the test
    "knows the official value of" in `src/data/colors.test.ts`.
 5. In `README.md`, add the framework to the table and correct the number of
-   frameworks at the top.
+   frameworks at the top. In `index.html`, add its name to the text inside
+   `<noscript>`.
 
 Open the site and look for the new colors on the wall. They are sorted by family
 name, or by hue when the name says nothing ("Primary", "Slate").

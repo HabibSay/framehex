@@ -6,8 +6,15 @@ import { parseHex } from "@/lib/color";
 
 const DEFAULT_COLOR = "tailwind-blue-500";
 const MAX_FAMILIES = 30;
+const MAX_LINKED_COLORS = 30;
 
-export type View = "browse" | "compare";
+export const VIEWS = [
+  { id: "browse", label: "Browse" },
+  { id: "compare", label: "Compare" },
+  { id: "palette", label: "My palette" },
+] as const;
+
+export type View = (typeof VIEWS)[number]["id"];
 
 export const useColorBank = () => {
   // The URL is the only place this state lives, so any view can be shared or bookmarked
@@ -17,7 +24,7 @@ export const useColorBank = () => {
   const typedHex = parseHex(query);
   // A complete HEX code selects a color, it does not filter the wall
   const search = typedHex ? "" : query.trim().toLowerCase();
-  const view: View = params.get("view") === "compare" ? "compare" : "browse";
+  const view: View = VIEWS.find(({ id }) => id === params.get("view"))?.id ?? "browse";
   const framework = frameworks.find(({ id }) => id === params.get("framework")) ?? frameworks[0];
   const isFiltered = framework.id !== "all" || search !== "";
 
@@ -25,6 +32,17 @@ export const useColorBank = () => {
   const selected = useMemo(
     () => findColor(colorParam) ?? (typedHex ? createCustomColor(typedHex) : findColor(DEFAULT_COLOR)),
     [colorParam, typedHex]
+  );
+
+  /** A palette that came with the address, from a link or from the generator */
+  const linkedParam = view === "palette" ? params.get("colors") : null;
+  const linkedColors = useMemo(
+    () =>
+      [...new Set(linkedParam?.split(","))]
+        .map((id) => findColor(id))
+        .filter(Boolean)
+        .slice(0, MAX_LINKED_COLORS),
+    [linkedParam]
   );
 
   const colors = useMemo(
@@ -78,6 +96,7 @@ export const useColorBank = () => {
     framework,
     selected,
     colors,
+    linkedColors,
     zone,
     families: expandedKey === listKey ? families : families.slice(0, MAX_FAMILIES),
     familyCount: families.length,
@@ -106,11 +125,19 @@ export const useColorBank = () => {
           ...(hex && { color: createCustomColor(hex).id }),
           // Comparing shows one color, so a name has to be looked up on the wall
           ...(!hex && value.trim() && !value.trim().startsWith("#") && { view: "" }),
+          // A palette has no place to show a search
+          ...(view === "palette" && value.trim() && { view: "", colors: "" }),
         },
-        { replace: true }
+        // "Back" returns to the palette
+        { replace: view !== "palette" }
       );
     },
-    setView: (value: View) => update({ view: value === "browse" ? "" : value }),
+    setView: (value: View) => {
+      update({ view: value === "browse" ? "" : value, colors: "" });
+      window.scrollTo(0, 0);
+    },
+    setLinkedColors: (list: BankColor[], options?: { replace: boolean }) =>
+      update({ view: "palette", colors: list.map(({ id }) => id).join(",") }, options),
     expandFamilies: () => setExpandedKey(listKey),
   };
 };

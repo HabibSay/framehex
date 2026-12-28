@@ -4,7 +4,15 @@ import SupportLink from "@/components/SupportLink";
 import { getFrameworkName } from "@/data/colors";
 import type { View } from "@/hooks/useColorBank";
 import { describeDistance, describeSource, type BankColor, type Match } from "@/lib/bank";
-import { COLOR_FORMATS, formatColor, getContrastColor, getContrastRatios, getCssVariableName } from "@/lib/color";
+import {
+  COLOR_FORMATS,
+  describeContrast,
+  formatColor,
+  formatRatio,
+  getContrastColor,
+  getContrastRatios,
+  getCssVariableName,
+} from "@/lib/color";
 
 interface ColorPanelProps {
   color: BankColor;
@@ -15,13 +23,6 @@ interface ColorPanelProps {
   onSelect: (color: BankColor) => void;
   onCompare: () => void;
 }
-
-const describeContrast = (ratio: number) => {
-  if (ratio >= 7) return "passes AAA";
-  if (ratio >= 4.5) return "passes AA";
-  if (ratio >= 3) return "large text only";
-  return "too low";
-};
 
 /** The selected color fills its own column, or a bar that opens at the bottom of a phone */
 const ColorPanel = ({
@@ -120,8 +121,7 @@ const ColorPanel = ({
                   Aa
                 </div>
                 <div>{name === "white" ? "White text" : "Black text"}</div>
-                {/* Rounded down, so a ratio never looks better than it is */}
-                <strong>{(Math.floor(ratios[name] * 10) / 10).toFixed(1)}</strong> <span>{describeContrast(ratios[name])}</span>
+                <strong>{formatRatio(ratios[name])}</strong> <span>{describeContrast(ratios[name])}</span>
               </div>
             ))}
           </div>

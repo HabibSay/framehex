@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 import App from "./App";
 
 /**
@@ -50,10 +50,32 @@ const steps: [name: string, run: () => unknown][] = [
   ["search inside a color name", type("blue")],
   ["choose that name", click("Blue")],
   ["show every family", click("Show every family")],
+  ["open the page of the palette", async () => {
+    await click("See it in use")();
+    await screen.findByRole("button", { name: "Generate" }, { timeout: 5000 });
+  }],
+  ["exchange two roles", () =>
+    userEvent.selectOptions(screen.getAllByRole("combobox", { name: /^Role of/ })[0], "1")],
+  ["show another format", click("SCSS")],
+  ["copy the code", click("Copy the code")],
+  ["lock a color", click(/^Lock Purple 300/)],
+  ["use another shade", () => {
+    const [fix] = screen.queryAllByRole("button", { name: /to pass AA$/ });
+    if (fix) return userEvent.click(fix);
+  }],
+  ["limit the generator to a framework", () =>
+    userEvent.selectOptions(screen.getByRole("combobox", { name: "Generate from" }), "carbon")],
+  ["generate a palette", click("Generate")],
+  ["keep it", click("Replace my palette")],
+  ["remove a color", () => userEvent.click(screen.getAllByRole("button", { name: /^Remove / })[0])],
+  ["go back to the wall again", click("Browse")],
   ["empty the palette", click("Remove all")],
 ];
 
 const collectTexts = async (afterEachStep: () => void) => {
+  // Both runs have to generate the same palette
+  let seed = 1;
+  vi.spyOn(Math, "random").mockImplementation(() => (seed = (seed * 16807) % 2147483647) / 2147483647);
   localStorage.clear();
   window.history.replaceState(null, "", "/");
   render(<App />);

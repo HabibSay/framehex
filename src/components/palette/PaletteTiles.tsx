@@ -1,5 +1,6 @@
 import { Lock, LockOpen, X } from "lucide-react";
 import CopyButton from "@/components/CopyButton";
+import { getFrameworkName } from "@/data/colors";
 import { describeSource, type BankColor } from "@/lib/bank";
 import { getContrastColor } from "@/lib/color";
 import { ROLES } from "@/lib/palette";
@@ -76,8 +77,10 @@ const PaletteTiles = ({ colors, lockedIds, onChange, onToggleLock }: PaletteTile
             >
               {color.name}
             </h2>
-            <div className="flex items-center justify-between gap-3">
-              <span translate="no">{describeSource(color)}</span>
+            <div className="flex items-center justify-between gap-2">
+              <span translate="no" className="whitespace-nowrap desk:max-[1200px]:type-narrow">
+                {getFrameworkName(color.framework)}
+              </span>
               <CopyButton
                 text={color.hex}
                 label={`Copy ${color.name} as HEX, ${color.hex}`}

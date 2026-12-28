@@ -1,5 +1,7 @@
 import { Github, Linkedin, Mail } from "lucide-react";
+import { Link } from "react-router";
 import { AUTHOR } from "@/data/author";
+import { API_PAGE } from "@/data/pages";
 
 const FIRST_YEAR = 2025;
 
@@ -18,6 +20,9 @@ const Footer = () => {
           {AUTHOR.name}
         </a>
       </span>
+      <Link to={API_PAGE.path} className={linkClass}>
+        API
+      </Link>
       {AUTHOR.linkedIn && (
         <a href={AUTHOR.linkedIn} className={linkClass}>
           <Linkedin aria-hidden className={iconClass} />

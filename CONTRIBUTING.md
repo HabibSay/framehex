@@ -107,6 +107,8 @@ name, or by hue when the name says nothing ("Primary", "Slate").
 - Add a test when you fix a bug or add a feature. Tests sit next to the file they
   check, as `*.test.ts` or `*.test.tsx`.
 - Ask in an issue before you add a dependency.
+- Other people's programs read the answers of the API (`src/lib/api.ts`). You can add
+  a field, but not rename or remove one.
 - Everything on the page is in English.
 
 ## Send your pull request

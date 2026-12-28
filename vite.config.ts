@@ -3,6 +3,7 @@ import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import { copyFileSync } from "fs";
 import path from "path";
+import { apiPlugin } from "./scripts/vite-api.ts";
 
 // Full address of the site, for search engines and link previews
 process.env.VITE_SITE_URL ??= "https://framehex.pages.dev";
@@ -21,7 +22,7 @@ export default defineConfig({
     host: "::",
     port: 8080,
   },
-  plugins: [react(), notFoundPage],
+  plugins: [react(), notFoundPage, apiPlugin],
   test: {
     environment: "jsdom",
     setupFiles: "./src/test/setup.ts",

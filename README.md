@@ -31,6 +31,7 @@ or see its closest match in the other frameworks.
   bookmark opens the same view. For example,
   [`?view=compare&color=tailwind-blue-500`](https://framehex.pages.dev/?view=compare&color=tailwind-blue-500)
   compares Tailwind's Blue 500 with the other frameworks.
+- **Call it from your code.** The [API](#api) gives the same colors as JSON.
 
 It works on phones, with a keyboard, and in light and dark mode. There is no
 account, and your palette stays in your browser unless you share it.
@@ -39,6 +40,31 @@ account, and your palette stays in your browser unless you share it.
   <source media="(prefers-color-scheme: dark)" srcset="docs/palette-dark.png">
   <img src="docs/palette-light.png" alt="The page My palette: five colors with their roles, and the website and phone app of a swimming pool drawn with them">
 </picture>
+
+## API
+
+Every color as JSON, for free, without a key or an account. The
+[page of the API](https://framehex.pages.dev/api) lists its fields and lets you
+try it.
+
+```js
+const response = await fetch("https://framehex.pages.dev/api/v1/closest?hex=3b82f6");
+const { closest } = await response.json();
+const color = closest.find(({ framework }) => framework === "tailwind");
+
+console.log(color.name, color.hex); // Blue 500 #2b7fff
+```
+
+| Address, after `https://framehex.pages.dev/api/v1/` | Answer |
+| --- | --- |
+| [`closest?hex=3b82f6`](https://framehex.pages.dev/api/v1/closest?hex=3b82f6) | The closest color of every framework to a HEX code |
+| [`colors/tailwind-blue-500.json`](https://framehex.pages.dev/api/v1/colors/tailwind-blue-500.json) | One color in every format, with its contrast and its closest color in the other frameworks |
+| [`colors.json`](https://framehex.pages.dev/api/v1/colors.json) | Every color |
+| [`frameworks.json`](https://framehex.pages.dev/api/v1/frameworks.json) | Every framework |
+| [`frameworks/tailwind.json`](https://framehex.pages.dev/api/v1/frameworks/tailwind.json) | The colors of one framework |
+
+`closest` answers 100,000 requests a day, for all its users together. The other
+addresses are files without a limit.
 
 ## The palettes
 
@@ -92,16 +118,19 @@ npm run dev      # http://localhost:8080
 | `npm run preview` | Serves the built site |
 | `npm run palettes:update` | Updates the palettes |
 
-The site is made with React, TypeScript, Vite and Tailwind CSS. It has no server.
+The site is made with React, TypeScript, Vite and Tailwind CSS. It has no server:
+only one address of the API runs code for each request, on Cloudflare.
 
 | Folder | Contents |
 | --- | --- |
 | `src/components/` | The wall, the lists, the color panel and the other parts of the page |
 | `src/components/palette/` | The page of the palette: its colors, the examples and the images |
+| `src/components/api/` | The live example on the page of the API |
 | `src/hooks/` | The state kept in the address, and the saved palette |
-| `src/lib/` | Color conversions, sorting, matching, the palette generator and export |
+| `src/lib/` | Color conversions, sorting, matching, the palette generator, export and the answers of the API |
 | `src/data/` | The palettes and the list of frameworks |
-| `scripts/` | The script that updates the palettes |
+| `functions/` | The address of the API that runs on Cloudflare |
+| `scripts/` | The script that updates the palettes, and the step of the build that writes the files of the API |
 
 ### Update the palettes
 
@@ -124,7 +153,8 @@ Every push to `main` tests and builds the site, then publishes it to
   Edit
 - `CLOUDFLARE_ACCOUNT_ID`: the ID of the Cloudflare account
 
-The site is only static files, so any other host works too:
+The site is static files, so any other host works too, except for the address
+`closest` of the API, which needs Cloudflare Pages:
 
 - Set `VITE_SITE_URL` to the full address of the site, without a slash at the
   end. Search engines and link previews need it.

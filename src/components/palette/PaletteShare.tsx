@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { toast } from "sonner";
 import CopyButton from "@/components/CopyButton";
 import PaletteImage, { IMAGE_STYLES, type ImageStyle } from "@/components/palette/PaletteImage";
-import SectionTitle from "@/components/palette/SectionTitle";
+import SectionTitle from "@/components/SectionTitle";
 import type { BankColor } from "@/lib/bank";
 import { saveImage } from "@/lib/image";
 

@@ -1,9 +1,11 @@
+import type { CSSProperties } from "react";
 import { Lock, LockOpen, X } from "lucide-react";
 import CopyButton from "@/components/CopyButton";
 import { getFrameworkName } from "@/data/colors";
 import { describeSource, type BankColor } from "@/lib/bank";
 import { getContrastColor } from "@/lib/color";
 import { ROLES } from "@/lib/palette";
+import { estimateWidth, narrowText } from "@/lib/text";
 
 interface PaletteTilesProps {
   /** In the order of their roles */
@@ -14,6 +16,18 @@ interface PaletteTilesProps {
 }
 
 const NO_ROLE = "none";
+
+/** For the class `fit-name`. A name takes 6.6 times its size in the smallest tiles, at 1024 px */
+const fit = (name: string) => {
+  const { stretch, ems } = narrowText(name, 6.6);
+  return {
+    "--ems": estimateWidth(name),
+    "--narrow-ems": ems,
+    "--stretch": `${stretch}%`,
+    // Narrow words need a clearer space between them
+    "--gap": stretch < 100 ? "0.06em" : "0",
+  } as CSSProperties;
+};
 
 const swap = (colors: BankColor[], a: number, b: number) =>
   colors.map((color, i) => (i === a ? colors[b] : i === b ? colors[a] : color));
@@ -70,10 +84,11 @@ const PaletteTiles = ({ colors, lockedIds, onChange, onToggleLock }: PaletteTile
               <X className="h-5 w-5" />
             </button>
           </div>
-          <div>
+          <div className="[container-type:inline-size]">
             <h2
               translate="no"
-              className="text-balance text-[28px] font-bold leading-[1.05] tracking-[-0.015em] desk:text-[clamp(26px,2.4vw,34px)]"
+              className="fit-name font-bold leading-[1.05] tracking-[-0.015em] [--size:28px] desk:[--size:clamp(26px,2.4vw,34px)]"
+              style={fit(color.name)}
             >
               {color.name}
             </h2>

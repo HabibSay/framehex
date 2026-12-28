@@ -43,7 +43,6 @@ const Index = () => {
         }`}
       >
         <Header
-          color={selected.hex}
           view={view}
           onViewChange={state.setView}
           query={state.query}

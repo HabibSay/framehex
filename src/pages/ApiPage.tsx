@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { useNavigate } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 import TryApi, { EXAMPLES, type Example } from "@/components/api/TryApi";
 import CodeTabs from "@/components/CodeTabs";
 import CopyButton from "@/components/CopyButton";
@@ -11,6 +11,7 @@ import { API_ADDRESSES, API_PATH } from "@/data/api";
 import { frameworks } from "@/data/colors";
 import { SOURCE_URL } from "@/data/links";
 import { API_PAGE } from "@/data/pages";
+import type { View } from "@/hooks/useColorBank";
 import { usePageTitle } from "@/hooks/usePageTitle";
 
 const getSamples = (start: string) => [
@@ -126,19 +127,27 @@ const Note = ({ title, children }: { title: string; children: ReactNode }) => (
 
 const ApiPage = () => {
   const navigate = useNavigate();
+  const { state } = useLocation();
   const [example, setExample] = useState<Example>("closest");
-  const [hex, setHex] = useState("#000000");
   const start = `${window.location.origin}${import.meta.env.BASE_URL}${API_PATH}`;
 
   usePageTitle(API_PAGE.title);
-  // The link to this page is at the bottom of the others
+  // The other pages also have a link to this one at their bottom
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
+  const showView = (view: View) => {
+    const params = new URLSearchParams(state?.search);
+    params.delete("view");
+    if (view !== "browse") params.set("view", view);
+    if (view !== "palette") params.delete("colors");
+    navigate({ pathname: "/", search: params.toString() });
+  };
+
   return (
     <main className="flex min-h-screen min-w-0 flex-col gap-5 px-4 pb-7 pt-4 desk:px-8 desk:pt-6">
-      <Header color={hex} onViewChange={(view) => navigate(view === "browse" ? "/" : `/?view=${view}`)} />
+      <Header onViewChange={showView} />
       <div className="flex flex-wrap items-end gap-x-6 gap-y-3 pt-1">
         <div className="mr-auto flex min-w-0 flex-col gap-1.5">
           <PageTitle>Color API</PageTitle>
@@ -161,7 +170,7 @@ const ApiPage = () => {
         </div>
       </div>
 
-      <TryApi example={example} start={start} onColorChange={setHex} />
+      <TryApi example={example} start={start} />
 
       <div className="flex max-w-[1200px] flex-col gap-9 pt-4">
         <section aria-label="Addresses" className="flex flex-col gap-3.5">

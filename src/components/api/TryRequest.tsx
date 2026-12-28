@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import CopyButton from "@/components/CopyButton";
 import { getContrastColor } from "@/lib/color";
 
@@ -17,7 +17,6 @@ interface TryRequestProps<Answer> {
   getPath: (text: string) => string | undefined;
   /** The color around the answer */
   getColor: (answer: Answer) => string;
-  onColorChange: (hex: string) => void;
   children: (answer: Answer) => ReactNode;
 }
 
@@ -29,7 +28,6 @@ const TryRequest = <Answer,>({
   initialAnswer,
   getPath,
   getColor,
-  onColorChange,
   children,
 }: TryRequestProps<Answer>) => {
   const [text, setText] = useState(initialText);
@@ -39,8 +37,6 @@ const TryRequest = <Answer,>({
   const [error, setError] = useState("");
   const color = getColor(answer);
   const ink = getContrastColor(color);
-
-  useEffect(() => onColorChange(color), [color, onColorChange]);
 
   const send = async (event: FormEvent) => {
     event.preventDefault();

@@ -1,8 +1,10 @@
+import { readFileSync } from "node:fs";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import App from "./App";
 import { colors, frameworks } from "./data/colors";
+import { LOGO_CENTER } from "./lib/logo";
 
 const frameworkCount = frameworks.length - 1;
 const fullTitle = `${colors.length.toLocaleString("en-US")} colors from ${frameworkCount} frameworks`;
@@ -145,16 +147,28 @@ describe("the URL", () => {
     expect(selectedName()).toBe("Blue 500");
   });
 
-  it("shows the selected color in the logo of the browser tab", async () => {
-    const icon = document.head.appendChild(document.createElement("link"));
-    icon.rel = "icon";
-    icon.type = "image/svg+xml";
-    const { unmount } = open("/?color=tailwind-pink-500");
-    expect(decodeURIComponent(icon.href)).toContain('fill="#f6339a"');
+  it("keeps the color of the logo, whatever the selected color", () => {
+    open("/?color=tailwind-pink-500");
+    const getFill = () => screen.getByRole("banner").querySelector("svg rect").getAttribute("fill");
+    expect(getFill()).toBe(LOGO_CENTER.fill);
     search("#123456");
-    expect(decodeURIComponent(icon.href)).toContain('fill="#123456"');
-    unmount();
-    icon.remove();
+    expect(getFill()).toBe(LOGO_CENTER.fill);
+    expect(readFileSync("public/favicon.svg", "utf8")).toContain(`fill="${LOGO_CENTER.fill}"`);
+  });
+
+  it("goes to the page of the API and back with the menu", async () => {
+    open("/?color=tailwind-pink-500");
+    const menu = () => within(screen.getByRole("navigation", { name: "Main" }));
+    expect(menu().getByRole("link", { name: "API" })).not.toHaveAttribute("aria-current");
+    await userEvent.click(menu().getByRole("link", { name: "API" }));
+    await screen.findByRole("heading", { level: 1, name: "Color API" }, { timeout: 5000 });
+    expect(menu().getByRole("link", { name: "API" })).toHaveAttribute("aria-current", "page");
+    expect(menu().queryByRole("button", { pressed: true })).toBeNull();
+    // Even after a second click on the same item
+    await userEvent.click(menu().getByRole("link", { name: "API" }));
+    await userEvent.click(menu().getByRole("button", { name: "Compare" }));
+    expect(menu().getByRole("button", { name: "Compare" })).toHaveAttribute("aria-pressed", "true");
+    expect(params()).toEqual({ color: "tailwind-pink-500", view: "compare" });
   });
 
   it("shows a page for unknown addresses", async () => {

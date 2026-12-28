@@ -13,6 +13,8 @@ window.matchMedia = (query) =>
     removeListener: () => {},
   }) as unknown as MediaQueryList;
 
+window.scrollTo = () => {};
+
 // Tests never reach the network
 window.fetch = async () => new Response(null, { status: 503 });
 

@@ -2,16 +2,18 @@ import { X } from "lucide-react";
 import CopyButton from "@/components/CopyButton";
 import { describeSource, type BankColor } from "@/lib/bank";
 import { getContrastColor } from "@/lib/color";
-import { EXPORT_FORMATS, exportPalette } from "@/lib/export";
+import { exportPalette } from "@/lib/export";
 
 interface PaletteTrayProps {
   palette: BankColor[];
   onSelect: (color: BankColor) => void;
   onRemove: (color: BankColor) => void;
   onClear: () => void;
+  onOpen: () => void;
+  onGenerate: () => void;
 }
 
-const PaletteTray = ({ palette, onSelect, onRemove, onClear }: PaletteTrayProps) => (
+const PaletteTray = ({ palette, onSelect, onRemove, onClear, onOpen, onGenerate }: PaletteTrayProps) => (
   // The bottom padding leaves room for the bar that shows the selected color on a phone
   <section
     aria-label="My palette"
@@ -31,9 +33,14 @@ const PaletteTray = ({ palette, onSelect, onRemove, onClear }: PaletteTrayProps)
       )}
     </div>
     {palette.length === 0 ? (
-      <p className="flex min-h-12 items-center">
-        Choose a color, then “Add to my palette”. Export them together from here.
-      </p>
+      <>
+        <p className="flex min-h-12 min-w-0 flex-[1_1_240px] items-center">
+          Choose a color, then “Add to my palette”. Or start from a palette made for you.
+        </p>
+        <button type="button" onClick={onGenerate} className="button bg-ink text-field">
+          Generate a palette
+        </button>
+      </>
     ) : (
       <>
         <ul className="flex w-full min-w-0 flex-wrap gap-1.5 [scrollbar-width:thin] desk:flex-[999_1_140px] desk:flex-nowrap desk:overflow-x-auto">
@@ -63,18 +70,18 @@ const PaletteTray = ({ palette, onSelect, onRemove, onClear }: PaletteTrayProps)
             </li>
           ))}
         </ul>
-        <div role="group" aria-label="Copy my palette" className="flex flex-wrap items-center gap-1">
-          <span className="mr-1.5">Copy as</span>
-          {EXPORT_FORMATS.map(({ id, label }) => (
-            <CopyButton
-              key={id}
-              text={exportPalette(palette, id)}
-              label={`Copy my palette as ${label}`}
-              className="button min-w-20 border border-ink"
-            >
-              {(isCopied) => (isCopied ? "Copied" : label)}
-            </CopyButton>
-          ))}
+        {/* The page of the palette has the other formats */}
+        <div className="flex gap-1.5">
+          <CopyButton
+            text={exportPalette(palette, "css")}
+            label="Copy my palette as CSS"
+            className="button min-w-24 border border-ink"
+          >
+            {(isCopied) => (isCopied ? "Copied" : "Copy CSS")}
+          </CopyButton>
+          <button type="button" onClick={onOpen} className="button bg-ink text-field">
+            See it in use
+          </button>
         </div>
       </>
     )}

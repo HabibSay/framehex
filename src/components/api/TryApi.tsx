@@ -1,89 +1,56 @@
-import { useState, type FormEvent } from "react";
-import CopyButton from "@/components/CopyButton";
+import TryRequest from "@/components/api/TryRequest";
 import { getFrameworkName } from "@/data/colors";
-import { findClosest, readHex } from "@/lib/api";
+import { describePalette, findClosest, readHex } from "@/lib/api";
+import { findColor } from "@/lib/bank";
 import { getContrastColor } from "@/lib/color";
+import { ROLES } from "@/lib/palette";
 
-type Answer = ReturnType<typeof findClosest>;
+const EXAMPLE = "3b82f6";
+/** One of the answers to `palette?hex=3b82f6` */
+const EXAMPLE_PALETTE = [
+  "prime-sky-50",
+  "tailwind-sky-950",
+  `custom-${EXAMPLE}`,
+  "tailwind-fuchsia-300",
+  "tailwind-amber-400",
+];
 
-const REFUSED =
-  "The API did not answer. Check your connection. If it works, today's free requests are used up: they start again at midnight UTC.";
+export const EXAMPLES = [
+  { id: "closest", label: "Closest colors" },
+  { id: "palette", label: "Palette" },
+] as const;
+
+export type Example = (typeof EXAMPLES)[number]["id"];
 
 interface TryApiProps {
+  example: Example;
   /** Address that all the others start with */
   start: string;
-  initialHex: string;
-  onAnswer: (hex: string) => void;
+  onColorChange: (hex: string) => void;
 }
 
-/** Sends real requests, except for the first example: the page has the same colors as the API */
-const TryApi = ({ start, initialHex, onAnswer }: TryApiProps) => {
-  const [text, setText] = useState(initialHex.slice(1));
-  const [answer, setAnswer] = useState<Answer>(() => findClosest(initialHex));
-  const [isSending, setIsSending] = useState(false);
-  const [error, setError] = useState("");
-  const address = `${start}closest?hex=${answer.hex.slice(1)}`;
-  const ink = getContrastColor(answer.hex);
+const paint = (hex: string) => ({ backgroundColor: hex, color: getContrastColor(hex) });
 
-  const send = async (event: FormEvent) => {
-    event.preventDefault();
-    const hex = readHex(text);
-    setError(hex ? "" : "Type a HEX code of 3 or 6 digits, such as 3b82f6.");
-    if (!hex) return;
-    setIsSending(true);
-    try {
-      const response = await fetch(`${start}closest?hex=${hex.slice(1)}`);
-      if (!response.ok) throw new Error();
-      setAnswer(await response.json());
-      onAnswer(hex);
-    } catch {
-      setError(REFUSED);
-    }
-    setIsSending(false);
-  };
-
-  return (
-    <section aria-label="Try it" className="-mx-4 grid grid-cols-[minmax(0,1fr)] desk:-mx-8 desk:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+const TryApi = ({ example, start, onColorChange }: TryApiProps) =>
+  example === "closest" ? (
+    <TryRequest
+      key={example}
+      start={start}
+      prefix="closest?hex="
+      initialText={EXAMPLE}
+      initialAnswer={findClosest(`#${EXAMPLE}`)}
+      getPath={(text) => readHex(text)?.replace("#", "closest?hex=")}
+      getColor={({ hex }) => hex}
+      onColorChange={onColorChange}
+    >
       {/* The color is the frame of its matches: the harder an edge is to see, the closer they are */}
-      <div
-        className="flex flex-col gap-4 p-4 transition-colors duration-150 motion-reduce:transition-none desk:p-8"
-        style={{ backgroundColor: answer.hex, color: ink }}
-      >
-        <form onSubmit={send} className="flex gap-2">
-          <label className="flex h-12 min-w-0 flex-1 items-center rounded-md bg-field px-3.5 font-mono text-base text-ink focus-within:outline focus-within:outline-[3px] focus-within:outline-offset-2">
-            <span translate="no" className="shrink-0">
-              closest?hex=
-            </span>
-            <input
-              type="text"
-              aria-label="HEX code"
-              aria-describedby="try-error"
-              autoComplete="off"
-              autoCapitalize="none"
-              spellCheck={false}
-              value={text}
-              onChange={(event) => setText(event.target.value)}
-              className="h-12 min-w-0 flex-1 bg-transparent font-bold outline-none"
-            />
-          </label>
-          <button
-            type="submit"
-            disabled={isSending}
-            className="button min-h-12 min-w-[92px] text-base"
-            style={{ backgroundColor: ink, color: ink === "#000000" ? "#ffffff" : "#000000" }}
-          >
-            {isSending ? "Sending…" : "Send"}
-          </button>
-        </form>
-        <p id="try-error" role="alert" className="text-base font-semibold empty:hidden">
-          {error}
-        </p>
+      {({ closest }) => (
         <ol aria-label="Closest colors" className="flex flex-col">
-          {answer.closest.map(({ id, name, hex, framework, match }) => (
+          {closest.map(({ name, hex, framework, match }) => (
             <li
               key={framework}
               className="flex h-10 items-center gap-2 whitespace-nowrap px-3.5 text-[15px]"
-              style={{ backgroundColor: hex, color: getContrastColor(hex) }}
+              style={paint(hex)}
             >
               <strong translate="no">{name}</strong>
               <span translate="no" className="mr-auto min-w-0 truncate">
@@ -96,31 +63,47 @@ const TryApi = ({ start, initialHex, onAnswer }: TryApiProps) => {
             </li>
           ))}
         </ol>
-      </div>
-      <div className="flex flex-col bg-field max-desk:h-[360px]">
-        {/* Too long for a phone, where the field already shows its end */}
-        <div className="flex items-center gap-3 px-6 pt-5 max-desk:hidden">
-          <code translate="no" className="mr-auto min-w-0 truncate font-mono text-[13px] font-bold">
-            {address.replace(/^https?:\/\//, "")}
-          </code>
-          <CopyButton key={address} text={address} label="Copy the address" className="button min-w-24 shrink-0 bg-ink text-field">
-            {(isCopied) => (isCopied ? "Copied" : "Copy")}
-          </CopyButton>
-        </div>
-        {/* As tall as the colors next to it */}
-        <div className="relative min-h-0 flex-1">
-          <pre
-            translate="no"
-            tabIndex={0}
-            aria-label="Answer"
-            className="absolute inset-0 overflow-auto px-4 py-3 font-mono text-sm leading-[1.6] [scrollbar-width:thin] focus-visible:-outline-offset-[3px] desk:px-6"
-          >
-            {JSON.stringify(answer, null, 2)}
-          </pre>
-        </div>
-      </div>
-    </section>
+      )}
+    </TryRequest>
+  ) : (
+    <TryRequest
+      key={example}
+      start={start}
+      prefix="palette?hex="
+      initialText={EXAMPLE}
+      initialAnswer={describePalette(EXAMPLE_PALETTE.map(findColor), window.location.origin)}
+      // Without a color, the API chooses all five
+      getPath={(text) => (text.trim() ? readHex(text)?.replace("#", "palette?hex=") : "palette")}
+      getColor={({ colors }) => colors[2].hex}
+      onColorChange={onColorChange}
+    >
+      {({ colors }) => (
+        <ol aria-label="Palette" className="flex flex-col">
+          {colors.map(({ name, hex, framework, role }, i) => (
+            <li
+              key={role}
+              className="flex h-[72px] items-center justify-between gap-3 whitespace-nowrap px-3.5 leading-snug desk:h-[120px] desk:px-5"
+              style={paint(hex)}
+            >
+              <span className="min-w-0">
+                <strong translate="no" className="block truncate text-lg desk:text-[22px]">
+                  {name}
+                </strong>
+                <span translate="no" className="block truncate">
+                  {getFrameworkName(framework)}
+                </span>
+              </span>
+              <span className="shrink-0 text-right">
+                <span className="block font-semibold">{ROLES[i]}</span>
+                <span translate="no" className="block tabular-nums">
+                  {hex}
+                </span>
+              </span>
+            </li>
+          ))}
+        </ol>
+      )}
+    </TryRequest>
   );
-};
 
 export default TryApi;

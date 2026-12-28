@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { useNavigate } from "react-router";
-import TryApi from "@/components/api/TryApi";
+import TryApi, { EXAMPLES, type Example } from "@/components/api/TryApi";
 import CodeTabs from "@/components/CodeTabs";
 import CopyButton from "@/components/CopyButton";
 import Footer from "@/components/Footer";
@@ -12,8 +12,6 @@ import { frameworks } from "@/data/colors";
 import { SOURCE_URL } from "@/data/links";
 import { API_PAGE } from "@/data/pages";
 import { usePageTitle } from "@/hooks/usePageTitle";
-
-const EXAMPLE = "#3b82f6";
 
 const getSamples = (start: string) => [
   {
@@ -43,7 +41,16 @@ print(color["name"], color["hex"])  # Blue 500 #2b7fff`,
   },
 ];
 
-const FIELDS: { title: string; fields: [name: string, example: string, meaning: string][] }[] = [
+type Row = [name: string, example: string, meaning: string];
+
+const PALETTE_OPTIONS: Row[] = [
+  ["framework", "tailwind", "Takes the colors from one framework. Without it, they come from all of them."],
+  ["hex", "3b82f6", "Your own color. It becomes the main one, and the others are chosen to go with it."],
+  ["colors", "open-red-5,fff", "Checks 2 to 10 colors of yours instead: ids or HEX codes, in the order of their roles."],
+  ["format", "css", "css, tailwind, tailwind3 or scss give code that is ready to paste, in place of JSON."],
+];
+
+const FIELDS: { title: string; fields: Row[] }[] = [
   {
     title: "Every color",
     fields: [
@@ -73,10 +80,42 @@ const FIELDS: { title: string; fields: [name: string, example: string, meaning: 
       ["match", "Very close", "Same color under 0.002, Very close under 0.02, Close under 0.05, then Visibly different."],
     ],
   },
+  {
+    title: "In a palette",
+    fields: [
+      ["colors", "5 colors", "Colors with one more field, their role. For a HEX code of yours, the framework is custom."],
+      ["role", "main", "One of background, text, main, accent and detail. It is null after the fifth color."],
+      ["pairs", "10 pairs", "Every pair of these colors, the most readable first."],
+      ["pairs.colors", "2 ids", "The two colors of the pair."],
+      ["pairs.contrast", "9.27", "Their WCAG contrast, from 1 to 21."],
+      ["pairs.readable", "true", "Whether text can be read, which takes a contrast of 4.5."],
+      ["pairs.fix", "null", "The id to replace, and the shade to use with it. It is null when the pair is readable or no close shade helps."],
+      ["link", "https://…", "The palette on FrameHex, on a website and a phone app."],
+    ],
+  },
 ];
 
 const linkClass = "font-semibold underline underline-offset-[3px]";
 const rowClass = "border-t border-[color-mix(in_srgb,var(--ink)_30%,transparent)] py-2.5";
+
+const Rows = ({ rows }: { rows: Row[] }) => (
+  <dl>
+    {rows.map(([name, example, meaning]) => (
+      <div
+        key={name}
+        className={`${rowClass} grid grid-cols-[128px_minmax(0,1fr)] gap-x-3 gap-y-1 desk:grid-cols-[180px_240px_minmax(0,1fr)] desk:gap-x-4`}
+      >
+        <dt translate="no" className="font-mono text-sm font-bold">
+          {name}
+        </dt>
+        <dd translate="no" className="font-mono text-sm">
+          {example}
+        </dd>
+        <dd className="max-desk:col-span-2">{meaning}</dd>
+      </div>
+    ))}
+  </dl>
+);
 
 const Note = ({ title, children }: { title: string; children: ReactNode }) => (
   <div className="flex flex-col gap-1">
@@ -87,7 +126,8 @@ const Note = ({ title, children }: { title: string; children: ReactNode }) => (
 
 const ApiPage = () => {
   const navigate = useNavigate();
-  const [hex, setHex] = useState(EXAMPLE);
+  const [example, setExample] = useState<Example>("closest");
+  const [hex, setHex] = useState("#000000");
   const start = `${window.location.origin}${import.meta.env.BASE_URL}${API_PATH}`;
 
   usePageTitle(API_PAGE.title);
@@ -99,14 +139,29 @@ const ApiPage = () => {
   return (
     <main className="flex min-h-screen min-w-0 flex-col gap-5 px-4 pb-7 pt-4 desk:px-8 desk:pt-6">
       <Header color={hex} onViewChange={(view) => navigate(view === "browse" ? "/" : `/?view=${view}`)} />
-      <div className="flex flex-col gap-1.5 pt-1">
-        <PageTitle>Color API</PageTitle>
-        <p className="text-balance text-base">
-          Use every color of FrameHex in your own code. It is free, and needs no key and no account.
-        </p>
+      <div className="flex flex-wrap items-end gap-x-6 gap-y-3 pt-1">
+        <div className="mr-auto flex min-w-0 flex-col gap-1.5">
+          <PageTitle>Color API</PageTitle>
+          <p className="text-balance text-base">
+            Use every color of FrameHex in your own code. It is free, and needs no key and no account.
+          </p>
+        </div>
+        <div role="group" aria-label="Example" className="flex gap-1">
+          {EXAMPLES.map(({ id, label }) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={example === id}
+              onClick={() => setExample(id)}
+              className={`button ${example === id ? "bg-ink text-ground" : ""}`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
       </div>
 
-      <TryApi start={start} initialHex={EXAMPLE} onAnswer={setHex} />
+      <TryApi example={example} start={start} onColorChange={setHex} />
 
       <div className="flex max-w-[1200px] flex-col gap-9 pt-4">
         <section aria-label="Addresses" className="flex flex-col gap-3.5">
@@ -145,27 +200,17 @@ const ApiPage = () => {
 
         <CodeTabs title="Use it in your code" tabsLabel="Language" tabs={getSamples(start)} />
 
+        <section aria-label="Options of a palette" className="flex flex-col gap-3.5">
+          <SectionTitle title="Options of a palette" />
+          <Rows rows={PALETTE_OPTIONS} />
+        </section>
+
         <section aria-label="What you get" className="flex flex-col gap-3.5">
           <SectionTitle title="What you get" />
           {FIELDS.map(({ title, fields }) => (
             <div key={title} className="pb-3">
               <h3 className="pb-2 font-semibold">{title}</h3>
-              <dl>
-                {fields.map(([name, example, meaning]) => (
-                  <div
-                    key={name}
-                    className={`${rowClass} grid grid-cols-[128px_minmax(0,1fr)] gap-x-3 gap-y-1 desk:grid-cols-[180px_240px_minmax(0,1fr)] desk:gap-x-4`}
-                  >
-                    <dt translate="no" className="font-mono text-sm font-bold">
-                      {name}
-                    </dt>
-                    <dd translate="no" className="font-mono text-sm">
-                      {example}
-                    </dd>
-                    <dd className="max-desk:col-span-2">{meaning}</dd>
-                  </div>
-                ))}
-              </dl>
+              <Rows rows={fields} />
             </div>
           ))}
         </section>
@@ -173,16 +218,20 @@ const ApiPage = () => {
         <section aria-label="Good to know" className="flex flex-col gap-3.5">
           <SectionTitle title="Good to know" />
           <div className="grid gap-x-12 gap-y-5 desk:grid-cols-2">
-            <Note title="One address has a daily limit">
+            <Note title="Two addresses have a daily limit">
               <code translate="no" className="font-mono text-sm">
                 closest
               </code>{" "}
-              answers 100,000 requests a day, for all its users together. After that it stops until midnight UTC. Keep the
-              answers you already have. The other addresses are files without a limit.
+              and{" "}
+              <code translate="no" className="font-mono text-sm">
+                palette
+              </code>{" "}
+              answer 100,000 requests a day together, for all their users. After that they stop until midnight UTC. Keep
+              the answers you already have. The other addresses are files without a limit.
             </Note>
             <Note title="Errors">
-              An address or a color that does not exist answers with the status 404. A wrong HEX code answers with 400,
-              and an error that says what to change.
+              An address or a color that does not exist answers with the status 404. A wrong option answers with 400, and
+              an error that says what to change.
             </Note>
             <Note title="It works from any website">
               You can call it from a page as well as from a server. Python&apos;s own urllib is refused unless you give it

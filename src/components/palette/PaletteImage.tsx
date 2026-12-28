@@ -6,12 +6,11 @@ import type { BankColor } from "@/lib/bank";
 import { getContrastColor, getContrastRatio, mixColors } from "@/lib/color";
 import { IMAGE_HEIGHT, IMAGE_WIDTH } from "@/lib/image";
 import { LOGO_BAR, LOGO_TILES } from "@/lib/logo";
-import { paint } from "@/lib/palette";
 import { fitText, splitName } from "@/lib/text";
 
 export const IMAGE_STYLES = [
   { id: "wall", label: "Wall" },
-  { id: "fan", label: "Fan" },
+  { id: "stack", label: "Stack" },
   { id: "mosaic", label: "Mosaic" },
 ] as const;
 
@@ -60,6 +59,8 @@ const Brand = ({ x = MARGIN, y, ink, bar }: { x?: number; y: number; ink: string
 
 interface SwatchTextProps {
   color: BankColor;
+  /** Black or white on the color itself, unless the text is next to it */
+  ink?: string;
   x: number;
   /** Baselines of the name and of the HEX code */
   y: number;
@@ -67,15 +68,26 @@ interface SwatchTextProps {
   width: number;
   nameSize: number;
   size: number;
+  /** For a name that already fits */
+  isOneLine?: boolean;
 }
 
 /** Name, framework and HEX code. A long name takes two lines instead of leaving its tile */
-const SwatchText = ({ color, x, y, hexY, width, nameSize, size }: SwatchTextProps) => {
+const SwatchText = ({
+  color,
+  ink = getContrastColor(color.hex),
+  x,
+  y,
+  hexY,
+  width,
+  nameSize,
+  size,
+  isOneLine,
+}: SwatchTextProps) => {
   const isCustom = color.framework === CUSTOM_FRAMEWORK;
-  const lines = splitName(color.name);
+  const lines = isOneLine ? [color.name] : splitName(color.name);
   const source = isCustom ? "Custom color" : getFrameworkName(color.framework);
   const fontSize = Math.min(...lines.map((line) => fitText(line, width, nameSize)));
-  const ink = getContrastColor(color.hex);
   return (
     <>
       {lines.map((line, i) => (
@@ -151,60 +163,77 @@ const WallImage = ({ colors, title }: ImageProps) => {
   );
 };
 
-/** The closest shades of the same family, from light to dark */
-const getNeighbors = (color: BankColor, count: number) => {
-  const shades = getShades(color);
-  const step = shades.indexOf(color);
-  return shades
-    .filter((shade) => shade !== color)
-    .sort((a, b) => Math.abs(shades.indexOf(a) - step) - Math.abs(shades.indexOf(b) - step))
-    .slice(0, count)
-    .sort((a, b) => shades.indexOf(a) - shades.indexOf(b));
+/** Half of the width and of the height of the top of a slab, and where its center is */
+const SLAB = { x: 376, width: 320, height: 185 };
+
+/** A slab seen from above. Its top has the exact color, its sides are in the shade */
+const Slab = ({ hex, y, thickness }: { hex: string; y: number; thickness: number }) => {
+  const { x, width, height } = SLAB;
+  // Darker sides would vanish on a color that is almost black
+  const isDark = getContrastRatio(hex, "#000000") < 1.6;
+  const left = isDark ? mixColors(hex, "#ffffff", 0.18) : mixColors(hex, "#000000", 0.14);
+  const right = isDark ? mixColors(hex, "#ffffff", 0.1) : mixColors(hex, "#000000", 0.3);
+  return (
+    <>
+      {/* Under the other faces, so that no line shows between them */}
+      <path
+        d={`M${x} ${y - height}L${x + width} ${y}v${thickness}L${x} ${y + height + thickness}L${x - width} ${y + thickness}v${-thickness}z`}
+        fill={left}
+      />
+      <path d={`M${x + width} ${y}L${x} ${y + height}v${thickness}L${x + width} ${y + thickness}z`} fill={right} />
+      <path
+        d={`M${x} ${y - height}L${x + width} ${y}L${x} ${y + height}L${x - width} ${y}z`}
+        fill={hex}
+        stroke={isDark ? left : "none"}
+        strokeWidth={2}
+        strokeLinejoin="round"
+      />
+    </>
+  );
 };
 
-/** Paint chips: every strip carries a color, and its official neighbors below */
-const FanImage = ({ colors, title }: ImageProps) => {
-  const colorsOfScene = paint(colors.map(({ hex }) => hex));
-  // Two colors stay as close as five
-  const spread = Math.min(56, 16 * (colors.length - 1));
-  const chipHeight = 590;
+/** One slab per color, the background on top */
+const StackImage = ({ colors, title }: ImageProps) => {
+  const top = 276;
+  const bottom = 1306;
+  const slabHeight = 2 * SLAB.height;
+  /** Part of the distance between two slabs that they fill */
+  const fill = 0.36;
+  // Fewer slabs are thicker and further apart, up to a point
+  const step = Math.min(250, (bottom - top - slabHeight) / (colors.length - 1 + fill));
+  const thickness = step * fill;
+  const start = (top + bottom - step * (colors.length - 1) - thickness) / 2;
+  const slabs = colors.map((color, i) => ({ color, y: start + i * step }));
+  const textX = SLAB.x + SLAB.width + 40;
+  const textWidth = IMAGE_WIDTH - MARGIN - textX;
+  // One size for all the names, set by the longest one
+  const nameSize = Math.min(...colors.map(({ name }) => fitText(name, textWidth, 40)));
 
   return (
-    <Canvas background={colorsOfScene.main}>
-      <defs>
-        <filter id="fan-shadow" x="-30%" y="-10%" width="160%" height="120%">
-          <feDropShadow dx={0} dy={6} stdDeviation={12} floodColor="#000" floodOpacity={0.32} />
-        </filter>
-        <clipPath id="fan-strip">
-          <rect x={-96} y={-950} width={192} height={1000} rx={12} />
-        </clipPath>
-      </defs>
-      <Title y={142} color={colorsOfScene.onMain}>
+    <Canvas background="#000000">
+      <Title y={142} color="#ffffff">
         {title}
       </Title>
-      <Brand y={218} ink={colorsOfScene.onMain} bar={colorsOfScene.main} />
-      {colors.map((color, i) => {
-        const neighbors = getNeighbors(color, 5);
-        const angle = colors.length > 1 ? (i / (colors.length - 1) - 0.5) * spread : 0;
+      <Brand y={218} ink="#ffffff" bar={(colors[2] ?? colors[0]).hex} />
+      {/* From the bottom up */}
+      {[...slabs].reverse().map(({ color, y }) => (
+        <Slab key={color.id} hex={color.hex} y={y} thickness={thickness} />
+      ))}
+      {slabs.map(({ color, y }) => {
+        const center = y + thickness / 2;
         return (
-          <g key={color.id} transform={`translate(${IMAGE_WIDTH / 2} 1345) rotate(${angle})`}>
-            <rect x={-106} y={-960} width={212} height={1020} rx={20} fill="#fff" filter="url(#fan-shadow)" />
-            <g clipPath="url(#fan-strip)">
-              <rect x={-106} y={-960} width={212} height={1020} fill={color.hex} />
-              {neighbors.length > 0 && <rect x={-106} y={-588} width={212} height={650} fill="#fff" />}
-              {neighbors.map((shade, k) => (
-                <rect
-                  key={shade.id}
-                  x={-106}
-                  y={-580 + (k * chipHeight) / neighbors.length}
-                  width={212}
-                  height={chipHeight / neighbors.length - 8}
-                  fill={shade.hex}
-                />
-              ))}
-            </g>
-            <SwatchText color={color} x={-78} y={-898} hexY={-612} width={156} nameSize={36} size={20} />
-          </g>
+          <SwatchText
+            key={color.id}
+            color={color}
+            ink="#ffffff"
+            x={textX}
+            y={center - 10}
+            hexY={center + 52}
+            width={textWidth}
+            nameSize={nameSize}
+            size={21}
+            isOneLine
+          />
         );
       })}
     </Canvas>
@@ -244,7 +273,7 @@ const MosaicImage = ({ colors, title }: ImageProps) => {
   );
 };
 
-const IMAGES = { wall: WallImage, fan: FanImage, mosaic: MosaicImage };
+const IMAGES = { wall: WallImage, stack: StackImage, mosaic: MosaicImage };
 
 const PaletteImage = ({ style, ...props }: ImageProps & { style: ImageStyle }) => {
   const Image = IMAGES[style];

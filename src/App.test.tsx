@@ -381,11 +381,18 @@ describe("the page of my palette", () => {
     // The pool belongs to the examples: an image to share only shows the palette
     expect(images.getAllByRole("button").map((button) => button.getAttribute("aria-label"))).toEqual([
       "Wall image",
-      "Fan image",
+      "Stack image",
       "Mosaic image",
     ]);
-    await click("Fan image");
-    expect(images.getByRole("button", { pressed: true })).toHaveAccessibleName("Fan image");
+    await click("Stack image");
+    expect(images.getByRole("button", { pressed: true })).toHaveAccessibleName("Stack image");
+  });
+
+  it("keeps a long name on one line on the stack image", async () => {
+    await openPalette("&colors=uswds-indigo-cool-vivid-80,tailwind-sky-50");
+    const stack = within(screen.getByRole("button", { name: "Stack image" }));
+    const size = (name: string) => stack.getByText(name).getAttribute("font-size");
+    expect(size("Indigo Cool Vivid 80")).toBe(size("Sky 50"));
   });
 
   it("explains when the image cannot be created", async () => {

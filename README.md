@@ -177,6 +177,8 @@ The page that does it is `.github/pages/index.html`.
 - Do you want to change something yourself? Read the
   [contribution guide](CONTRIBUTING.md).
 - Do you find FrameHex useful? Star the repository, so that others can find it.
+- Do you want to support its development?
+  [Become a sponsor](https://github.com/sponsors/HabibSay).
 
 ## License
 
